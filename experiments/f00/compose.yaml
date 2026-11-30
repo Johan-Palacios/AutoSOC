@@ -1,0 +1,39 @@
+name: autosoc-f00
+services:
+  postgres:
+    image: ${F00_POSTGRES_IMAGE:-postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7}
+    environment:
+      POSTGRES_DB: autosoc_f00
+      POSTGRES_USER: autosoc_f00
+      POSTGRES_PASSWORD: ${F00_POSTGRES_PASSWORD:?Generate .runtime/lab.env first}
+    ports:
+      - "127.0.0.1:${F00_DB_PORT:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U autosoc_f00 -d autosoc_f00"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  ollama:
+    profiles: [ai]
+    image: ${F00_OLLAMA_IMAGE:-ollama/ollama@sha256:926d40fd6eeeebd346b5c358a63de2a10ec995371cd93dd22f1843200694b1a6}
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    ports:
+      - "127.0.0.1:${F00_OLLAMA_PORT:-51143}:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    mem_limit: 8g
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+volumes:
+  postgres_data:
+  ollama_models:

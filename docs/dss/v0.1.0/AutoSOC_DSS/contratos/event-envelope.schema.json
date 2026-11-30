@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "type": {
+      "enum": [
+        "asset.registered",
+        "asset.disconnected",
+        "event.received",
+        "event.normalized",
+        "alert.created",
+        "alert.correlated",
+        "alert.escalated",
+        "incident.created",
+        "incident.updated",
+        "investigation.requested",
+        "investigation.completed",
+        "agent.task.created",
+        "agent.task.failed",
+        "response.proposed",
+        "approval.requested",
+        "response.authorized",
+        "response.executed",
+        "response.failed",
+        "notification.sent",
+        "system.degraded"
+      ]
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "organization_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "external_id": {
+          "type": "string",
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "external_id"
+      ],
+      "additionalProperties": false
+    },
+    "correlation_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "causation_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "priority": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "event_id",
+    "type",
+    "schema_version",
+    "occurred_at",
+    "received_at",
+    "organization_id",
+    "source",
+    "correlation_id",
+    "priority",
+    "payload",
+    "evidence_refs"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "alert.created"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "alert_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "source_rule_id": {
+                "type": "string"
+              },
+              "source_level": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "normalized_severity": {
+                "enum": [
+                  "INFO",
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH",
+                  "CRITICAL"
+                ]
+              },
+              "asset_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            },
+            "required": [
+              "alert_id",
+              "source_rule_id",
+              "source_level",
+              "normalized_severity",
+              "title",
+              "references"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

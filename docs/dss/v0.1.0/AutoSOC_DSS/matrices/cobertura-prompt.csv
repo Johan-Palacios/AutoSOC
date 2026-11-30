@@ -1,0 +1,48 @@
+﻿apartado,titulo,ubicacion,estado
+1,Rol y responsabilidades,V00/V14,Línea base; validar y ampliar en fase aplicable
+2,Contexto general del proyecto,V00,Línea base; validar y ampliar en fase aplicable
+3,Objetivos estratégicos,V00,Línea base; validar y ampliar en fase aplicable
+4,Público objetivo y perfiles de organizaciones,V00,Línea base; validar y ampliar en fase aplicable
+5,Principios obligatorios de arquitectura,V00/V02,Línea base; validar y ampliar en fase aplicable
+6,Alcance funcional de AutoSOC,V01–V13,Línea base; validar y ampliar en fase aplicable
+7,Selección y evaluación del stack tecnológico,V15,Línea base; validar y ampliar en fase aplicable
+8,Arquitectura de infraestructura escalable,V03/V11,Línea base; validar y ampliar en fase aplicable
+9,Diseño de redes e infraestructura física,V03,Línea base; validar y ampliar en fase aplicable
+10,Arquitectura de software mediante el modelo 4+1,V02/diagramas,Línea base; validar y ampliar en fase aplicable
+11,Diseño de AutoSOC Core,V02,Línea base; validar y ampliar en fase aplicable
+12,Gestión de activos y agentes de endpoints,V04,Línea base; validar y ampliar en fase aplicable
+13,Diseño del equipo SOC virtual basado en IA,V05,Línea base; validar y ampliar en fase aplicable
+14,Motor de inteligencia artificial local,V05,Línea base; validar y ampliar en fase aplicable
+15,Base de conocimiento y arquitectura RAG,V05,Línea base; validar y ampliar en fase aplicable
+16,Arquitectura de eventos y procesamiento,V06/contratos,Línea base; validar y ampliar en fase aplicable
+17,Integración con Wazuh,V04,Línea base; validar y ampliar en fase aplicable
+18,Seguridad de redes y gestión de firewall,V03/V07,Línea base; validar y ampliar en fase aplicable
+19,Gestión de incidentes,V07,Línea base; validar y ampliar en fase aplicable
+20,Automatización y motor SOAR,V07,Línea base; validar y ampliar en fase aplicable
+21,Niveles de autonomía,V07,Línea base; validar y ampliar en fase aplicable
+22,Sistema de notificaciones mediante Telegram,V07,Línea base; validar y ampliar en fase aplicable
+23,Dashboard y experiencia de usuario,V09,Línea base; validar y ampliar en fase aplicable
+24,Modelo de datos,V08,Línea base; validar y ampliar en fase aplicable
+25,Especificación de APIs e integraciones,V08/contratos,Línea base; validar y ampliar en fase aplicable
+26,Arquitectura de extensibilidad y plugins,V08,Línea base; validar y ampliar en fase aplicable
+27,Escalabilidad real de AutoSOC,V11,Línea base; validar y ampliar en fase aplicable
+28,Despliegue mediante Docker e infraestructura como código,V03,Línea base; validar y ampliar en fase aplicable
+29,Seguridad de la propia plataforma,V10,Línea base; validar y ampliar en fase aplicable
+30,Seguridad específica de inteligencia artificial,V10,Línea base; validar y ampliar en fase aplicable
+31,Operación diaria del SOC,V12,Línea base; validar y ampliar en fase aplicable
+32,Observabilidad y salud del sistema,V12,Línea base; validar y ampliar en fase aplicable
+33,"Resiliencia, disponibilidad y recuperación",V12,Línea base; validar y ampliar en fase aplicable
+34,"Cumplimiento, privacidad y gobernanza",V10,Línea base; validar y ampliar en fase aplicable
+35,Especificación de requisitos,V01/matrices,Línea base; validar y ampliar en fase aplicable
+36,Casos de uso y escenarios,V01/diagramas,Línea base; validar y ampliar en fase aplicable
+37,Estrategia de pruebas,V13/matrices,Línea base; validar y ampliar en fase aplicable
+38,DevSecOps y desarrollo seguro,V13,Línea base; validar y ampliar en fase aplicable
+39,Estructura del repositorio,V02,Línea base; validar y ampliar en fase aplicable
+40,Plan de implementación por fases,V14,Línea base; validar y ampliar en fase aplicable
+41,Estimación económica y factibilidad,V15,Línea base; validar y ampliar en fase aplicable
+42,Licenciamiento y estrategia de sostenibilidad,V15,Línea base; validar y ampliar en fase aplicable
+43,Entregables documentales,V00,Línea base; validar y ampliar en fase aplicable
+44,Formato y calidad de la documentación,V00/REFERENCIAS,Línea base; validar y ampliar en fase aplicable
+45,Restricciones fundamentales,V00/V01/V10,Línea base; validar y ampliar en fase aplicable
+46,Criterios generales de aceptación,V01/matrices,Línea base; validar y ampliar en fase aplicable
+47,Instrucción final de ejecución,V00,Línea base; validar y ampliar en fase aplicable

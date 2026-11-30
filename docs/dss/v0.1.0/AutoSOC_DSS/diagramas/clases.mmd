@@ -1,0 +1,44 @@
+classDiagram
+ class AssetRegistry {
+   +enroll(request)
+   +reconcile(source)
+   +revoke(id)
+ }
+ class IncidentEngine {
+   +create_candidate(alert)
+   +transition(id, expectedVersion)
+   +attach_evidence(ref)
+ }
+ class Connector {
+   <<interface>>
+   +capabilities()
+   +health()
+   +query_evidence(request)
+ }
+ class ModelProvider {
+   <<interface>>
+   +infer(request)
+   +health()
+ }
+ class ModelGateway {
+   +route(task)
+   +validate(result)
+ }
+ class PolicyEngine {
+   +evaluate(action, principal)
+ }
+ class ActionExecutor {
+   +apply(authorization)
+   +verify(receipt)
+   +revert(receipt)
+ }
+ class AIOrchestrator {
+   +schedule(task)
+   +validate_evidence(result)
+ }
+ IncidentEngine --> AssetRegistry
+ AssetRegistry --> Connector
+ AIOrchestrator --> ModelGateway
+ ModelGateway --> ModelProvider
+ AIOrchestrator --> IncidentEngine
+ ActionExecutor --> PolicyEngine

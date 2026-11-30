@@ -1,0 +1,2 @@
+# Diagramas editables
+Fuentes Mermaid (.mmd) para contexto, contenedores, componentes, clases, secuencias, estados, ER y topología de despliegue. Son diagramas lógicos de referencia, no evidencia de instalación. Abrir en editor compatible Mermaid; no se ha ejecutado un renderizador Mermaid en esta entrega. Los límites de confianza y puertos detallados están en V03/V10; el ER es parcial para claridad, el diccionario de V08 es canónico. Casos de uso y actividades se especifican en V01; los diagramas UML/C4 formales completos se refinan en F00/F01.

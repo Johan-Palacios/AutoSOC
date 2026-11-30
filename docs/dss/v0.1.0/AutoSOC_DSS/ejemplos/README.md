@@ -1,0 +1,2 @@
+# Ejemplos declarativos
+YAML de agente L1, playbook dry-run y conector de lectura. Son plantillas de diseño, no configuración directamente ejecutable. El manifiesto del conector contiene campos pendientes que deben definirse antes de publicar. Los binarios de AutoSOC todavía no existen; no se proporciona un compose que simule imágenes funcionales. V03 define el stack y los contratos de instalación; F02 debe producir compose.yaml probado, secretos, scripts y perfiles, usando las versiones validadas. 

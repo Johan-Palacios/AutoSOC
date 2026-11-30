@@ -1,0 +1,2 @@
+# Matrices iniciales
+CSV UTF-8 con BOM para compatibilidad. `requisitos.csv` contiene 57 requisitos con IDs únicos, prioridad, fase, actor, excepción y aceptación. `trazabilidad-pruebas.csv` vincula cada requisito a una prueba y caso de uso. `cobertura-prompt.csv` vincula los 47 apartados originales con volúmenes, no implica completitud de cada subapartado. Matrices de controles y riesgos están en V10. Todos los resultados de prueba están pendientes.

@@ -1,0 +1,27 @@
+apiVersion: autosoc/v1alpha1
+kind: AIAgent
+metadata:
+  key: soc-l1
+  version: 0.1.0
+  status: Draft
+spec:
+  role: Clasificar alertas; no cerrar ni ejecutar acciones. Citar evidencia y abstenerse
+    cuando falte.
+  modelPolicy: local-triage-approved
+  tools:
+  - get_alert
+  - get_asset
+  - list_related_alerts
+  permissions:
+  - alert:read
+  - asset:read
+  knowledgeScopes: []
+  outputSchema: ../contratos/triage-output.schema.json
+  maxContextTokens: 4096
+  maxOutputTokens: 600
+  timeoutSeconds: 120
+  maxToolCalls: 2
+  maxRetries: 1
+  maxConcurrency: 1
+  escalateTo: soc-l2
+  approvalRequiredForPublish: true

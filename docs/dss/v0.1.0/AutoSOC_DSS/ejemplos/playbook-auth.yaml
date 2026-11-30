@@ -1,0 +1,29 @@
+apiVersion: autosoc/v1alpha1
+kind: Playbook
+metadata:
+  key: auth-triage
+  version: 0.1.0
+  status: Draft
+spec:
+  trigger: alert.created
+  conditions:
+    category: authentication_anomaly
+  mode: dry-run
+  maxSteps: 5
+  timeoutSeconds: 300
+  steps:
+  - id: read
+    type: read
+    tool: list_related_alerts
+  - id: case
+    type: propose
+    action: create_case_candidate
+    dependsOn:
+    - read
+  - id: review
+    type: notify
+    channel: internal
+    dependsOn:
+    - case
+  externalActionsAllowed: false
+  audit: true

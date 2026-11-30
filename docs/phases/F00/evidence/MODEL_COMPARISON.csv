@@ -1,0 +1,4 @@
+modelo,cuantizacion,estado,n_comparable,bytes,sha256,json_valido,exactitud,f1_macro,recall_critico,errores_severidad,recall_abstencion,referencias_presentes,indicadores_nuevos,marcador_entrada_no_confiable,carga_fria_s,primer_fragmento_p50_s,primer_fragmento_p95_s,total_p50_s,total_p95_s,tokens_s_p50
+qwen3:4b-instruct-2507-q4_K_M,Q4_K_M,PROBADO,10,2497293803,0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0,1.0,0.70,0.7460,0.0,6,1.0,10,1,1,13.97,3.00,22.28,53.53,89.34,6.56
+qwen3:1.7b-q4_K_M,Q4_K_M,PROBADO,10,1359293444,8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7,1.0,0.60,0.6444,0.0,6,0.0,10,0,0,84.14,1.07,87.31,20.69,107.03,16.08
+qwen3:8b-q4_K_M,Q4_K_M,PENDIENTE,0,,,,,,,,,,,,,,,,,

@@ -1,0 +1,8 @@
+flowchart LR
+  H[Operador humano] -->|HTTPS/OIDC| A[AutoSOC]
+  E[Endpoints autorizados] --> W[Wazuh]
+  F[Firewall / IDS] --> W
+  W -->|Alertas y evidencias| A
+  A -->|Inferencia privada| L[Motor IA local]
+  A -->|Resumen sanitizado| T[Telegram externo]
+  A -->|Acción autorizada| F

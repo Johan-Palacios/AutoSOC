@@ -1,0 +1,22 @@
+flowchart TB
+ subgraph A[Lite: un host, sin HA]
+  W[Wazuh] --> C[Core + workers]
+  C --> D[(PG)]
+  C --> L[IA opcional]
+ end
+ subgraph B[Business: varios hosts]
+  WB[Wazuh host] --> CB[Core + PG]
+  CB --> LB[Host IA CPU/GPU]
+ end
+ subgraph Z[Enterprise / Distributed]
+  S1[Colector sede 1] -->|VPN mTLS| WI[Cluster Wazuh / indexer]
+  S2[Colector sede 2] -->|VPN mTLS| WI
+  WI --> I[Ingesta + balanceador]
+  I --> P[(PG dedicado)]
+  P --> X[Pool workers]
+  X --> G[Model Gateway]
+  G --> N1[Nodo IA 1]
+  G --> N2[Nodo IA N]
+ end
+ A -. migración .-> B
+ B -. migración .-> Z

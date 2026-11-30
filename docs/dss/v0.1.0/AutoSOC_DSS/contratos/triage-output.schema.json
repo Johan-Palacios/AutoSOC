@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "classification": {
+      "enum": [
+        "suspicious",
+        "benign_candidate",
+        "unknown"
+      ]
+    },
+    "severity_proposed": {
+      "enum": [
+        "INFO",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ]
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "statement": {
+            "type": "string",
+            "maxLength": 1500
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "statement",
+          "evidence_ids"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 10
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "maxItems": 5
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10
+    },
+    "abstain": {
+      "type": "boolean"
+    },
+    "escalate": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "classification",
+    "severity_proposed",
+    "facts",
+    "hypotheses",
+    "missing_information",
+    "abstain",
+    "escalate"
+  ],
+  "additionalProperties": false
+}

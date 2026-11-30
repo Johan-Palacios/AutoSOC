@@ -1,0 +1,24 @@
+apiVersion: autosoc/v1alpha1
+kind: Connector
+metadata:
+  id: wazuh-read
+  version: 0.1.0
+  author: AutoSOC
+  license: pending-review
+spec:
+  compatibleApi: 1.x
+  capabilities:
+  - ingest_alert
+  - query_evidence
+  - health
+  permissions:
+  - ingest:write
+  - evidence:read
+  secretRefs:
+  - wazuh_read_credential
+  resources:
+    timeoutSeconds: 15
+    maxConcurrency: 2
+  configSchema: to-be-defined-before-publish
+  health: provider-readiness
+  artifactDigest: REQUIRED_BEFORE_PUBLISH

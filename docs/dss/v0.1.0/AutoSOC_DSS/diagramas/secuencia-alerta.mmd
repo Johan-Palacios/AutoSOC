@@ -1,0 +1,27 @@
+sequenceDiagram
+ participant E as Endpoint
+ participant W as Wazuh
+ participant C as Connector spool
+ participant A as AutoSOC API
+ participant P as PostgreSQL
+ participant K as Worker
+ participant L as Model Gateway
+ participant N as Notification
+ E->>W: Telemetry
+ W->>C: Alert JSON
+ C->>A: Authenticated event + idempotency key
+ A->>P: Commit inbox
+ alt Commit successful
+  A-->>C: 202 receipt
+  K->>P: Claim lease and deduplicate
+  K->>P: Commit case + outbox + ledger
+  K->>N: Critical sanitized alert (without IA)
+  opt IA enabled and capacity available
+   K->>L: Task + authorized references
+   L-->>K: Structured output or error
+   K->>P: Validate and store analysis or degraded state
+  end
+ else Commit failed
+  A-->>C: 503
+  Note over C: Preserve spool and retry
+ end

@@ -1,0 +1,22 @@
+flowchart TD
+ API[API / authz] --> AR[Asset Registry]
+ API --> CR[Connector Registry]
+ API --> IR[Incident Engine]
+ API --> AG[Agent Registry]
+ API --> IN[Ingestion]
+ IN --> IO[(Inbox / Outbox)]
+ IO --> NO[Normalization]
+ NO --> CO[Correlation]
+ CO --> IR
+ IR --> AO[AI Orchestrator]
+ AO --> MG[Model Gateway]
+ AO --> KS[Knowledge Service]
+ IR --> NS[Notification Service]
+ IR --> PB[Playbook Engine]
+ PB --> PO[Policy Engine]
+ PO -->|Allow + approval| EX[Action Executor]
+ AR --> AU[Audit Service]
+ IR --> AU
+ AG --> AU
+ PO --> AU
+ EX --> AU

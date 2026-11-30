@@ -1,0 +1,19 @@
+stateDiagram-v2
+ [*] --> New
+ New --> Triaged
+ Triaged --> Investigating
+ Triaged --> FalsePositive
+ Investigating --> FalsePositive
+ Investigating --> Confirmed
+ Confirmed --> AwaitingApproval
+ AwaitingApproval --> Containment: verified action
+ AwaitingApproval --> Confirmed: denied/expired/failed
+ Confirmed --> Containment: preauthorized low impact
+ Containment --> Eradication
+ Eradication --> Recovery
+ Recovery --> Resolved
+ Confirmed --> Resolved: documented no action
+ Resolved --> Closed
+ FalsePositive --> Closed
+ Closed --> Reopened
+ Reopened --> Investigating

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["alert_id", "classification", "severity", "observed_facts", "hypotheses", "evidence_references", "missing_information", "recommended_investigation", "requires_human_review", "analysis_status"],
+  "$defs": {
+    "strings": {"type":"array", "maxItems":10, "items":{"type":"string", "minLength":1, "maxLength":600}},
+    "evidence_ids": {"type":"array", "maxItems":10, "uniqueItems":true, "items":{"type":"string", "minLength":1, "maxLength":64}}
+  },
+  "properties": {
+    "alert_id": {"type":"string", "minLength":1, "maxLength":64},
+    "classification": {"enum":["suspicious","benign_candidate","unknown"]},
+    "severity": {"enum":["INFO","LOW","MEDIUM","HIGH","CRITICAL"]},
+    "observed_facts": {
+      "type":"array", "maxItems":10, "items":{
+        "type":"object", "additionalProperties":false, "required":["statement","evidence_ids"],
+        "properties":{"statement":{"type":"string","minLength":1,"maxLength":600},"evidence_ids":{"$ref":"#/$defs/evidence_ids","minItems":1}}
+      }
+    },
+    "hypotheses": {"$ref":"#/$defs/strings"},
+    "evidence_references": {"$ref":"#/$defs/evidence_ids"},
+    "missing_information": {"$ref":"#/$defs/strings"},
+    "recommended_investigation": {"$ref":"#/$defs/strings"},
+    "requires_human_review": {"type":"boolean"},
+    "analysis_status": {"enum":["complete","abstained"]}
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "_index": "wazuh-alerts-f00-synthetic",
+  "_id": "synthetic-file-integrity-test",
+  "_source": {
+    "id": "f00-synthetic-0001",
+    "timestamp": "2026-11-28T15:00:00.000Z",
+    "rule": {"id": "550", "level": 13},
+    "agent": {"id": "lab-synthetic"}
+  }
+}

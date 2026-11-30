@@ -1,0 +1,21 @@
+sequenceDiagram
+ participant I as Incident Response AI
+ participant P as Policy Engine
+ participant H as Human approver
+ participant X as Executor
+ participant F as Firewall adapter
+ participant A as Audit
+ I->>P: Proposed typed action (no authority)
+ P->>P: Validate scope, capability, protected assets
+ P->>H: Request exact parameters + hash + expiry
+ H->>P: Authenticated decision / MFA
+ alt Valid and allowed
+  P->>X: Authorized action with fencing/expiry
+  X->>P: Recheck policy and kill switch
+  X->>F: Apply limited authorized action
+  X->>F: Verify state
+  F-->>X: Observed result
+  X->>A: Receipt, evidence, rollback status
+ else Denied or expired
+  P->>A: Denial, no action
+ end

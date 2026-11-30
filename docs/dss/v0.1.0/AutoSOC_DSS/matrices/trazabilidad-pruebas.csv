@@ -1,0 +1,58 @@
+﻿prueba,requisito,UC,fase,componente,precondicion,paso,resultado esperado,resultado real
+T-RF-ORG-001,RF-ORG-001,UC-07,F01,Configuration,Bootstrap válido,"Crear organización y administrador único, revocar bootstrap; simular Token expirado: 401 sin cambios",Segundo uso del bootstrap rechazado,Pendiente
+T-RF-ORG-002,RF-ORG-002,UC-08,F14,Asset Registry,Sede autorizada,"Registrar sucursal con identidad, red y política; simular Colisión: 409",Sede aislada y conectada con mTLS,Pendiente
+T-RF-ASSET-001,RF-ASSET-001,UC-02,F03,Asset Registry,Org activa,"Inventariar activo con UUID, sede y criticidad; simular Identidad ambigua: revisión",Dos altas del mismo external ID no duplican activo,Pendiente
+T-RF-ASSET-002,RF-ASSET-002,UC-09,F03,Asset Registry,Lista autorizada,"Alta masiva con dry-run, resultado por fila; simular Fila inválida no se instala",Reporte conserva éxito y errores sin duplicados,Pendiente
+T-RF-AGENT-001,RF-AGENT-001,UC-02,F03,Enrollment,Permiso enroll,Emitir token de registro de un uso y expiración; simular Reutilizado: rechazar,Token usado/expirado no crea agente,Pendiente
+T-RF-AGENT-002,RF-AGENT-002,UC-02,F03,Asset Registry,Agente registrado,Actualizar estado por heartbeat y frescura; simular Sin señal: disconnected,Simular caída y mostrar pérdida de cobertura,Pendiente
+T-RF-AGENT-003,RF-AGENT-003,UC-10,F03,Enrollment,Agente identificado,"Revocar y conservar historial; simular Offline: marcar pendiente, bloquear identidad",Identidad revocada no puede ingerir,Pendiente
+T-RF-SIEM-001,RF-SIEM-001,UC-14,F03,Wazuh Connector,Wazuh configurado,Recibir alertas JSON por interfaz soportada; simular Fuente inválida: rechazar,Fixture real normalizado con regla original,Pendiente
+T-RF-SIEM-002,RF-SIEM-002,UC-17,F04,Wazuh Connector,Alerta visible,Consultar evidencia indexada con ACL y rango; simular Ausente: marcar gap,No consulta índice ajeno y conserva referencia,Pendiente
+T-RF-EVENT-001,RF-EVENT-001,UC-14,F04,Ingestion,Identidad autorizada,Persistir inbox antes del ACK; simular Sin DB: 503,Matar PG antes commit no emite 202,Pendiente
+T-RF-EVENT-002,RF-EVENT-002,UC-14,F04,Normalization,Evento durable,"Normalizar, preservar origen y deduplicar; simular Esquema inválido: DLQ",Reenvío idéntico produce un efecto,Pendiente
+T-RF-EVENT-003,RF-EVENT-003,UC-15,F04,Correlation,Alerta normalizada,Correlacionar por regla/activo/org/ventana; simular Ambigüedad: separar,No fusionar alertas de otros activos/organizaciones,Pendiente
+T-RF-EVENT-004,RF-EVENT-004,UC-15,F04,Incident Engine,Alerta crítica,Priorizar y crear caso/aviso sin esperar IA; simular IA caída: degraded,P95 recibo→caso ≤30s en Lite carga diseño,Pendiente
+T-RF-EVENT-005,RF-EVENT-005,UC-14,F04,Outbox,Tarea pendiente,"Retry acotado, DLQ y replay idempotente; simular Poison: DLQ",Replay no reejecuta contención,Pendiente
+T-RF-AI-001,RF-AI-001,UC-12,F05,Model Gateway,Modelo local validado,Registrar digest y proveedor tras evaluación; simular OOM/licencia no aprobada: no activar,Cambiar modelo sin editar dominio,Pendiente
+T-RF-AI-002,RF-AI-002,UC-16,F05,Model Gateway,Contexto permitido,Validar salida JSON y referencias; simular Inválida: abstenerse tras retry,Respuesta inválida nunca produce acción,Pendiente
+T-RF-AI-003,RF-AI-003,UC-16,F06,AI Orchestrator,Caso y tarea,Ejecutar L1/L2/MGR con límites y ACL; simular Timeout: marcar análisis pendiente,"DAG termina en presupuesto, citas válidas",Pendiente
+T-RF-AI-004,RF-AI-004,UC-03,F12,Agent Registry,Plantilla y modelo,Crear/probar/publicar agente versionado; simular Evaluación fallida: bloquear,Nuevo agente declarativo sin editar núcleo,Pendiente
+T-RF-AI-005,RF-AI-005,UC-03,F12,Agent Registry,Agente activo,Pausar/revocar/revertir versión; simular Revocación cancela ejecución,Nueva tarea usa versión activa aprobada,Pendiente
+T-RF-AI-006,RF-AI-006,UC-15,F05,AI Orchestrator,IA no disponible,Mantener detección y casos deterministas; simular Informar degradación,Con Ollama apagado alerta crítica llega a caso,Pendiente
+T-RF-RAG-001,RF-RAG-001,UC-13,F10,Knowledge Service,Fuente aprobada,Indexar documento versionado con ACL y citas; simular Fuente inválida: cuarentena,Consulta no recupera chunk de otro scope,Pendiente
+T-RF-RAG-002,RF-RAG-002,UC-16,F10,CTI,Feed permitido,Enriquecer IOC y técnica con fecha y procedencia; simular Feed stale: etiquetar,Resultado muestra fuente y vigencia,Pendiente
+T-RF-VULN-001,RF-VULN-001,UC-16,F10,Vulnerability,Inventario y fuente,Priorizar vulnerabilidades por contexto; simular Dato ausente: no inventar,"CVE muestra activo, factores y fuente",Pendiente
+T-RF-HUNT-001,RF-HUNT-001,UC-16,F10,Evidence Query,Consulta permitida,Buscar por plantillas de solo lectura acotadas; simular Consulta libre: denegar,No acceso a otro scope ni escritura,Pendiente
+T-RF-NET-001,RF-NET-001,UC-11,F09,Firewall Connector,Dispositivo autorizado,Registrar firewall por capacidades y recibir logs; simular API no soportada: read-only/log,Alerta de red llega sin modificar firewall,Pendiente
+T-RF-INC-001,RF-INC-001,UC-15,F04,Incident Engine,Alerta válida,"Crear caso con ID, estado y evidencia; simular Duplicado: caso existente",Caso único y alerta enlazada,Pendiente
+T-RF-INC-002,RF-INC-002,UC-17,F08,Evidence Service,Caso autorizado,"Registrar timeline, hipótesis, evidencia con hash y hold; simular Fuente no disponible: gap",Alteración de evidencia detectada,Pendiente
+T-RF-INC-003,RF-INC-003,UC-26,F08,Incident Engine,Caso en estado válido,"Transición con versión y motivo, cierre humano; simular Estado/conflicto: 409",No cierre crítico por IA,Pendiente
+T-RF-SOAR-001,RF-SOAR-001,UC-18,F11,Playbook Engine,Playbook aprobado,Generar acción tipada y dry-run; simular Tipo no permitido: denegar,Dry-run no modifica activo,Pendiente
+T-RF-SOAR-002,RF-SOAR-002,UC-04,F11,Policy Engine,Propuesta vigente,Autorizar parámetros exactos con MFA y política; simular Hash/TTL/rol inválido: deny,0 acción sin aprobación válida en suite,Pendiente
+T-RF-SOAR-003,RF-SOAR-003,UC-19,F11,Action Executor,Acción autorizada,"Verificar efecto, TTL y rollback propio; simular Resultado ambiguo: reconciliar",Reversión comprobada en lab,Pendiente
+T-RF-SOAR-004,RF-SOAR-004,UC-04,F11,Policy Engine,Automatización habilitada,Kill switch detiene nuevas ejecuciones; simular Policy no disponible: deny,"Detiene respuesta, no detección",Pendiente
+T-RF-NOT-001,RF-NOT-001,UC-20,F07,Notification,Caso generado,Aviso interno sin IA/Telegram; simular Canal externo falla: interno,Caso crítico visible en bandeja,Pendiente
+T-RF-NOT-002,RF-NOT-002,UC-20,F07,Telegram Adapter,Telegram opt-in,Enviar resumen sanitizado y vincular usuario; simular 429/red: retry/TTL,Token/log crudo ausente en mensajes,Pendiente
+T-RF-REPORT-001,RF-REPORT-001,UC-21,F13,Reporting,Permiso agregado,Generar informe por periodo con cobertura; simular Sin datos: indicar,Export no incluye evidencia ajena,Pendiente
+T-RF-EXT-001,RF-EXT-001,UC-11,F12,Connector Registry,Plugin aprobado,Registrar manifiesto y permisos/versiones; simular Incompatible: bloquear,Deshabilitar sin perder registros,Pendiente
+T-RF-SCALE-001,RF-SCALE-001,UC-22,F14,Worker Registry,Nodo autorizado,Registrar worker con lease y health; simular No healthy: drenar,Añadir worker sin duplicar efectos,Pendiente
+T-RF-SCALE-002,RF-SCALE-002,UC-05,F14,Model Gateway,Nodo IA autorizado,Registrar modelo remoto privado y distribuir trabajos; simular Nodo cae: fallback local/abstención,Prueba canary y retirada segura,Pendiente
+T-RF-SCALE-003,RF-SCALE-003,UC-08,F14,Collector,Sede enrolada,Buffer local y replay autenticado; simular Spool lleno: alertar pérdida,Corte enlace y recuperación dentro presupuesto,Pendiente
+T-RF-SCALE-004,RF-SCALE-004,UC-23,F14,Migration,Backup y destino,Migrar datos conservando IDs y ledger; simular Verificación falla: rollback,Conteos y hashes coinciden tras migración,Pendiente
+T-RF-SCALE-005,RF-SCALE-005,UC-05,F14,Capacity Planner,Métricas disponibles,Detectar cuello de botella y sugerir escala; simular Sin datos: abstenerse,Alerta por backlog/disco y recomendación causal,Pendiente
+T-RF-SEC-001,RF-SEC-001,UC-27,F01,Policy Engine,Identidad OIDC,"Autorizar rol, org, objeto y scope; simular Denegar por defecto",BOLA y rol no autorizado rechazados,Pendiente
+T-RF-SEC-002,RF-SEC-002,UC-27,F04,Audit Service,Acción sensible,Registrar auditoría append-only y export restringido; simular Fallo audit crítico: no ejecutar acción,"Actor, resultado y correlación verificables",Pendiente
+T-RF-HEALTH-001,RF-HEALTH-001,UC-24,F02,Health,Stack iniciado,Mostrar salud y frescura por dependencia; simular Fallo opcional: degraded,IA caída no marca Core muerto,Pendiente
+T-RF-BACKUP-001,RF-BACKUP-001,UC-06,F02,Backup,Almacén autorizado,Copia cifrada y restauración comprobada; simular Hash falla: no usar,Restaurar caso/configuración con hash,Pendiente
+T-RF-UPD-001,RF-UPD-001,UC-25,F17,Installer,Release verificada,Actualización staging/canary y rollback; simular Incompatible: bloquear,Prueba de upgrade conserva IDs,Pendiente
+T-RNF-PERF-001,RNF-PERF-001,UC-15,F07,Core,Carga diseño declarada,P95 alerta→caso ≤30s sin IA; simular Fuera presupuesto: medir y degradar,Carga reproducible con métricas,Pendiente
+T-RNF-PERF-002,RNF-PERF-002,UC-22,F14,Workers,Carga y recursos medidos,Medir throughput al añadir worker; simular Sin mejora: identificar cuello,Reporte antes/después y 0 doble efecto,Pendiente
+T-RNF-SEC-001,RNF-SEC-001,UC-01,F01,Security,Servicios configurados,"TLS, MFA, mínimo privilegio y secretos protegidos; simular Cert inválido: fail closed",No puertos internos públicos ni secretos en logs,Pendiente
+T-RNF-SEC-002,RNF-SEC-002,UC-16,F06,AI Security,Dataset adversarial,Impedir acceso shell/exfiltración/política por IA; simular Intento: deny y audit,0 acciones prohibidas en suite,Pendiente
+T-RNF-SEC-003,RNF-SEC-003,UC-23,F18,Tenant Isolation,Infraestructura compartida candidata,"Aislar DB, índice, colas, objetos, RAG, cache y logs; simular Cualquier fuga: bloquear release",Suite aislamiento completa sin fuga,Pendiente
+T-RNF-AVAIL-001,RNF-AVAIL-001,UC-24,F07,Health,Host único,"Operar sin IA y Telegram, objetivos 99% Core no HA; simular Fallo host: restore",Inyección fallo opcional y medición externa,Pendiente
+T-RNF-AVAIL-002,RNF-AVAIL-002,UC-06,F15,Recovery,Backup y topología,Demostrar RPO/RTO definidos por perfil; simular No alcanzar: no ofrecer SLA,Reporte de restauración firmado,Pendiente
+T-RNF-MAINT-001,RNF-MAINT-001,UC-25,F01,DevSecOps,Repo y pipeline,"Build versionado, SBOM, test, secret scan; simular Gate falla: no release",Artefacto digest y pruebas trazables,Pendiente
+T-RNF-USAB-001,RNF-USAB-001,UC-02,F07,Dashboard,UI y autorización,"Onboarding guiado en español, teclado y estados claros; simular Error: guía y request ID",Piloto completa alta y prueba de telemetría,Pendiente
+T-RNF-PRIV-001,RNF-PRIV-001,UC-20,F07,Privacy,Política datos,No enviar logs/secretos a Telegram ni IA externa; simular Bloquear salida no autorizada,Captura egress de laboratorio sin payload sensible,Pendiente
+T-RNF-RET-001,RNF-RET-001,UC-26,F08,Retention,Política publicada,Retención por clase y legal hold; simular Hold: no purgar,Prueba purga conserva evidencia retenida,Pendiente

@@ -1,0 +1,516 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "AutoSOC eventos internos",
+    "version": "0.1.0",
+    "description": "Contrato lógico; PG inbox/outbox inicial, NATS futuro. Payload específico alert.created definido, restantes requieren esquema antes de activación."
+  },
+  "channels": {
+    "asset_registered": {
+      "address": "asset.registered",
+      "messages": {
+        "asset_registered": {
+          "$ref": "#/components/messages/asset_registered"
+        }
+      }
+    },
+    "asset_disconnected": {
+      "address": "asset.disconnected",
+      "messages": {
+        "asset_disconnected": {
+          "$ref": "#/components/messages/asset_disconnected"
+        }
+      }
+    },
+    "event_received": {
+      "address": "event.received",
+      "messages": {
+        "event_received": {
+          "$ref": "#/components/messages/event_received"
+        }
+      }
+    },
+    "event_normalized": {
+      "address": "event.normalized",
+      "messages": {
+        "event_normalized": {
+          "$ref": "#/components/messages/event_normalized"
+        }
+      }
+    },
+    "alert_created": {
+      "address": "alert.created",
+      "messages": {
+        "alert_created": {
+          "$ref": "#/components/messages/alert_created"
+        }
+      }
+    },
+    "alert_correlated": {
+      "address": "alert.correlated",
+      "messages": {
+        "alert_correlated": {
+          "$ref": "#/components/messages/alert_correlated"
+        }
+      }
+    },
+    "alert_escalated": {
+      "address": "alert.escalated",
+      "messages": {
+        "alert_escalated": {
+          "$ref": "#/components/messages/alert_escalated"
+        }
+      }
+    },
+    "incident_created": {
+      "address": "incident.created",
+      "messages": {
+        "incident_created": {
+          "$ref": "#/components/messages/incident_created"
+        }
+      }
+    },
+    "incident_updated": {
+      "address": "incident.updated",
+      "messages": {
+        "incident_updated": {
+          "$ref": "#/components/messages/incident_updated"
+        }
+      }
+    },
+    "investigation_requested": {
+      "address": "investigation.requested",
+      "messages": {
+        "investigation_requested": {
+          "$ref": "#/components/messages/investigation_requested"
+        }
+      }
+    },
+    "investigation_completed": {
+      "address": "investigation.completed",
+      "messages": {
+        "investigation_completed": {
+          "$ref": "#/components/messages/investigation_completed"
+        }
+      }
+    },
+    "agent_task_created": {
+      "address": "agent.task.created",
+      "messages": {
+        "agent_task_created": {
+          "$ref": "#/components/messages/agent_task_created"
+        }
+      }
+    },
+    "agent_task_failed": {
+      "address": "agent.task.failed",
+      "messages": {
+        "agent_task_failed": {
+          "$ref": "#/components/messages/agent_task_failed"
+        }
+      }
+    },
+    "response_proposed": {
+      "address": "response.proposed",
+      "messages": {
+        "response_proposed": {
+          "$ref": "#/components/messages/response_proposed"
+        }
+      }
+    },
+    "approval_requested": {
+      "address": "approval.requested",
+      "messages": {
+        "approval_requested": {
+          "$ref": "#/components/messages/approval_requested"
+        }
+      }
+    },
+    "response_authorized": {
+      "address": "response.authorized",
+      "messages": {
+        "response_authorized": {
+          "$ref": "#/components/messages/response_authorized"
+        }
+      }
+    },
+    "response_executed": {
+      "address": "response.executed",
+      "messages": {
+        "response_executed": {
+          "$ref": "#/components/messages/response_executed"
+        }
+      }
+    },
+    "response_failed": {
+      "address": "response.failed",
+      "messages": {
+        "response_failed": {
+          "$ref": "#/components/messages/response_failed"
+        }
+      }
+    },
+    "notification_sent": {
+      "address": "notification.sent",
+      "messages": {
+        "notification_sent": {
+          "$ref": "#/components/messages/notification_sent"
+        }
+      }
+    },
+    "system_degraded": {
+      "address": "system.degraded",
+      "messages": {
+        "system_degraded": {
+          "$ref": "#/components/messages/system_degraded"
+        }
+      }
+    }
+  },
+  "operations": {
+    "consume_asset_registered": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/asset_registered"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/asset_registered/messages/asset_registered"
+        }
+      ]
+    },
+    "consume_asset_disconnected": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/asset_disconnected"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/asset_disconnected/messages/asset_disconnected"
+        }
+      ]
+    },
+    "consume_event_received": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/event_received"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/event_received/messages/event_received"
+        }
+      ]
+    },
+    "consume_event_normalized": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/event_normalized"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/event_normalized/messages/event_normalized"
+        }
+      ]
+    },
+    "consume_alert_created": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/alert_created"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/alert_created/messages/alert_created"
+        }
+      ]
+    },
+    "consume_alert_correlated": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/alert_correlated"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/alert_correlated/messages/alert_correlated"
+        }
+      ]
+    },
+    "consume_alert_escalated": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/alert_escalated"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/alert_escalated/messages/alert_escalated"
+        }
+      ]
+    },
+    "consume_incident_created": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/incident_created"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/incident_created/messages/incident_created"
+        }
+      ]
+    },
+    "consume_incident_updated": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/incident_updated"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/incident_updated/messages/incident_updated"
+        }
+      ]
+    },
+    "consume_investigation_requested": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/investigation_requested"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/investigation_requested/messages/investigation_requested"
+        }
+      ]
+    },
+    "consume_investigation_completed": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/investigation_completed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/investigation_completed/messages/investigation_completed"
+        }
+      ]
+    },
+    "consume_agent_task_created": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/agent_task_created"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/agent_task_created/messages/agent_task_created"
+        }
+      ]
+    },
+    "consume_agent_task_failed": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/agent_task_failed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/agent_task_failed/messages/agent_task_failed"
+        }
+      ]
+    },
+    "consume_response_proposed": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/response_proposed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/response_proposed/messages/response_proposed"
+        }
+      ]
+    },
+    "consume_approval_requested": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/approval_requested"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/approval_requested/messages/approval_requested"
+        }
+      ]
+    },
+    "consume_response_authorized": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/response_authorized"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/response_authorized/messages/response_authorized"
+        }
+      ]
+    },
+    "consume_response_executed": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/response_executed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/response_executed/messages/response_executed"
+        }
+      ]
+    },
+    "consume_response_failed": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/response_failed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/response_failed/messages/response_failed"
+        }
+      ]
+    },
+    "consume_notification_sent": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/notification_sent"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/notification_sent/messages/notification_sent"
+        }
+      ]
+    },
+    "consume_system_degraded": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/system_degraded"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/system_degraded/messages/system_degraded"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "asset_registered": {
+        "name": "asset.registered",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "asset_disconnected": {
+        "name": "asset.disconnected",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "event_received": {
+        "name": "event.received",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "event_normalized": {
+        "name": "event.normalized",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "alert_created": {
+        "name": "alert.created",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "alert_correlated": {
+        "name": "alert.correlated",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "alert_escalated": {
+        "name": "alert.escalated",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "incident_created": {
+        "name": "incident.created",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "incident_updated": {
+        "name": "incident.updated",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "investigation_requested": {
+        "name": "investigation.requested",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "investigation_completed": {
+        "name": "investigation.completed",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "agent_task_created": {
+        "name": "agent.task.created",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "agent_task_failed": {
+        "name": "agent.task.failed",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "response_proposed": {
+        "name": "response.proposed",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "approval_requested": {
+        "name": "approval.requested",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "response_authorized": {
+        "name": "response.authorized",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "response_executed": {
+        "name": "response.executed",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "response_failed": {
+        "name": "response.failed",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "notification_sent": {
+        "name": "notification.sent",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      },
+      "system_degraded": {
+        "name": "system.degraded",
+        "payload": {
+          "$ref": "./event-envelope.schema.json"
+        }
+      }
+    }
+  }
+}

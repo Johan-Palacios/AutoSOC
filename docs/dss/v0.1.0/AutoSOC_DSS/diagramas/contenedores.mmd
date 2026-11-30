@@ -1,0 +1,24 @@
+flowchart LR
+  U[Operador] --> PX[Proxy TLS]
+  subgraph SOC[Host SOC / plano de control]
+    PX --> UI[Web UI]
+    PX --> API[API FastAPI]
+    API --> IDP[OIDC]
+    API --> PG[(PostgreSQL: inbox/outbox)]
+    WK[Workers] --> PG
+    WK --> GW[Model Gateway]
+    WK --> PE[Policy Engine]
+    PE --> EX[Ejecutor aislado opcional]
+    WK --> N[Adaptador notificaciones]
+  end
+  subgraph DET[Plano de detección]
+    E[Wazuh Agents] --> WM[Manager]
+    WM --> WI[(Indexer)]
+    WD[Wazuh Dashboard] --> WI
+    WM --> C[Integración + spool]
+    C --> API
+    WK -->|Solo lectura| WI
+  end
+  GW --> OL[Ollama red privada]
+  N --> TG[Telegram externo]
+  EX --> FW[Firewall autorizado]
