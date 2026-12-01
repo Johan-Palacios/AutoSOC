@@ -1,0 +1,1 @@
+"""AutoSOC application foundation."""

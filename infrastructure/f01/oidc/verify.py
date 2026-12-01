@@ -1,0 +1,151 @@
+"""Real OIDC integration over HTTPS using a loopback authorization callback.
+
+The human flow uses an HTTP user-agent harness with cookies, redirects and the
+Keycloak login form. It exercises Authorization Code with PKCE, without a UI.
+"""
+import argparse
+import base64
+import hashlib
+import http.cookiejar
+import json
+import secrets
+import ssl
+import subprocess
+import sys
+import threading
+import time
+from html.parser import HTMLParser
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.request import HTTPSHandler, HTTPCookieProcessor, Request, build_opener
+
+ISSUER = "https://localhost:58443/realms/autosoc-lab"
+API = "https://localhost:58001/api/v1/auth/me"
+
+
+def request(opener, url, data=None, token=None):
+    headers = {}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    if data is not None:
+        headers["Content-Type"] = "application/x-www-form-urlencoded"
+    req = Request(url, data=urlencode(data).encode() if data is not None else None, headers=headers)
+    try:
+        with opener.open(req,timeout=15) as response:
+            return response.status, response.read().decode()
+    except HTTPError as error:
+        return error.code, error.read().decode()
+
+
+class LoginForm(HTMLParser):
+    action = None
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "form" and values.get("id") == "kc-form-login":
+            self.action = values.get("action")
+
+
+def human_token(opener, credentials):
+    state = secrets.token_urlsafe(32)
+    verifier = secrets.token_urlsafe(48)
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+    class Callback(BaseHTTPRequestHandler):
+        code = None
+        received_state = None
+        def do_GET(self):
+            query = parse_qs(urlsplit(self.path).query)
+            Callback.code = query.get("code",[None])[0]
+            Callback.received_state = query.get("state",[None])[0]
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"Laboratory authorization completed.")
+        def log_message(self,*args):
+            pass
+    with HTTPServer(("127.0.0.1",58002),Callback) as server:
+        thread = threading.Thread(target=server.serve_forever,daemon=True)
+        thread.start()
+        try:
+            status, html = request(opener, ISSUER+"/protocol/openid-connect/auth?"+urlencode({
+                "client_id":"autosoc-human","response_type":"code","scope":"openid",
+                "redirect_uri":"http://127.0.0.1:58002/callback","state":state,
+                "code_challenge":challenge,"code_challenge_method":"S256"}))
+            form = LoginForm()
+            form.feed(html)
+            if status != 200 or not form.action:
+                raise RuntimeError("human login form unavailable")
+            target = urlsplit(form.action)
+            if target.scheme != "https" or target.netloc != "localhost:58443":
+                raise RuntimeError("human login form origin mismatch")
+            request(opener,form.action,{"username":credentials["username"],"password":credentials["password"],"credentialId":""})
+            if not Callback.code or Callback.received_state != state:
+                raise RuntimeError("authorization callback invalid")
+            status, body = request(opener, ISSUER+"/protocol/openid-connect/token",{
+                "grant_type":"authorization_code","client_id":"autosoc-human","code":Callback.code,
+                "redirect_uri":"http://127.0.0.1:58002/callback","code_verifier":verifier})
+            if status != 200:
+                raise RuntimeError("human code exchange rejected")
+            return json.loads(body)
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+def verify(runtime):
+    context = ssl.create_default_context(cafile=str(runtime/"ca.pem"))
+    opener = build_opener(HTTPSHandler(context=context),HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    credentials = json.loads((runtime/"secrets.json").read_text())
+    root = Path(__file__).resolve().parents[3]
+    process = subprocess.Popen([sys.executable,str(Path(__file__).with_name("run_api.py")),str(runtime)],
+                               cwd=root,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    try:
+        for attempt in range(60):
+            try:
+                status,_ = request(opener,"https://localhost:58001/api/v1/health/live")
+                if status == 200: break
+            except OSError:
+                pass
+            if process.poll() is not None:
+                raise RuntimeError("lab API process exited")
+            time.sleep(1)
+        else:
+            raise RuntimeError("lab API did not start")
+        results = {}
+        tokens = {}
+        for client, secret in (("autosoc-service","service_secret"),("autosoc-wrong","wrong_secret")):
+            status, body = request(opener,ISSUER+"/protocol/openid-connect/token",
+                                   {"grant_type":"client_credentials","client_id":client,"client_secret":credentials[secret]})
+            if status != 200:
+                raise RuntimeError("service token request rejected")
+            tokens[client] = json.loads(body)["access_token"]
+        status,body = request(opener,API,token=tokens["autosoc-service"])
+        results["service"] = {"status":status,"identity_type":json.loads(body).get("identity_type")}
+        results["anonymous"] = request(opener,API)[0]
+        pieces = tokens["autosoc-service"].split(".")
+        signature = pieces[2]
+        altered = ".".join(pieces[:2]+[("A" if signature[0] != "A" else "B")+signature[1:]])
+        results["altered_signature"] = request(opener,API,token=altered)[0]
+        results["wrong_audience"] = request(opener,API,token=tokens["autosoc-wrong"])[0]
+        human = human_token(opener,credentials)
+        status,body = request(opener,API,token=human["access_token"])
+        results["human"] = {"status":status,"identity_type":json.loads(body).get("identity_type")}
+        results["id_token_as_access"] = request(opener,API,token=human["id_token"])[0]
+        assert results == {"service":{"status":200,"identity_type":"service"},"anonymous":401,
+                           "altered_signature":401,"wrong_audience":401,
+                           "human":{"status":200,"identity_type":"human"},"id_token_as_access":401},results
+        print(json.dumps(results,indent=2))
+    finally:
+        process.terminate()
+        try:
+            process.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
+
+
+if __name__ == "__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("runtime",type=Path)
+    args=parser.parse_args()
+    verify(args.runtime)

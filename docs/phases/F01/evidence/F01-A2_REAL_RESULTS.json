@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-30",
+  "provider": "Keycloak 26.8.2",
+  "database": "PostgreSQL 17.12",
+  "mode": "real HTTPS HTTP user-agent; disposable PostgreSQL schema",
+  "a1": {
+    "service": {
+      "status": 200,
+      "identity_type": "service"
+    },
+    "anonymous": 401,
+    "altered_signature": 401,
+    "wrong_audience": 401,
+    "human": {
+      "status": 200,
+      "identity_type": "human"
+    },
+    "id_token_as_access": 401
+  },
+  "a2": {
+    "unregistered_human": 401,
+    "bootstrap_idempotent": true,
+    "human_session": 200,
+    "session_after_api_restart": 200,
+    "specific_revocation": 401,
+    "logout": 200,
+    "after_logout": 401,
+    "absolute_expiry": 401,
+    "second_verified_administrator": true,
+    "disabled_existing_session": 401,
+    "disabled_new_login": 401,
+    "unregistered_service": 401,
+    "registered_service": 200,
+    "service_as_human_session": 401,
+    "service_bootstrap_denied": true,
+    "disabled_service": 401,
+    "wrong_audience_service": 401,
+    "audit_sanitized": true
+  }
+}
