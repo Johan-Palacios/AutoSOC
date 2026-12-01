@@ -13,3 +13,6 @@ models/
 secrets/
 volumes/
 evidence/raw/
+
+*.egg-info/
+.pytest_cache/
