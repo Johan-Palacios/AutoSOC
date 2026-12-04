@@ -54,3 +54,7 @@ El generador y los scripts comprueban errores sin imprimir tokens. Evitar sesion
 ## F01-A.2 · Sesiones e identidad interna
 
 El ensayo anterior corresponde a A.1. El cliente BFF, el CLI administrativo, las sesiones locales persistentes y el recorrido real de A.2 se documentan en [SESSION_RUNBOOK.md](SESSION_RUNBOOK.md). Su implementación conserva /auth/me y separa identidad externa de reconocimiento operacional local.
+
+## F01-A.3 · Autorización
+
+[RBAC_RUNBOOK.md](RBAC_RUNBOOK.md) documenta permisos persistentes, recursos por organización, asignaciones, revocación, validación real y preparación de main local.

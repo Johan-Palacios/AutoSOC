@@ -21,7 +21,7 @@ CLIENT = "autosoc-a2-provision"
 BASE = "https://localhost:58443"
 
 
-def configure(runtime):
+def configure(runtime, rbac=False):
     compose = ["docker", "compose", "-f", str(runtime / "compose.json")]
     image = json.loads((runtime / "compose.json").read_text())["services"]["keycloak"]["image"]
     for name, value in (("bff-secret", secrets.token_urlsafe(32)),
@@ -35,6 +35,9 @@ def configure(runtime):
     credentials = json.loads(credentials_path.read_text())
     if "backup_password" not in credentials:
         credentials.update(backup_username="f01-recovery-lab-user", backup_password=secrets.token_urlsafe(32))
+        credentials_path.write_text(json.dumps(credentials))
+    if rbac and "a3_password" not in credentials:
+        credentials.update(a3_username="f01-a3-orgb", a3_password=secrets.token_urlsafe(32))
         credentials_path.write_text(json.dumps(credentials))
     env = dict(os.environ, AUTOSOC_TEMP_ADMIN_SECRET=secrets.token_urlsafe(32))
     subprocess.run(compose + ["stop", "keycloak"], check=True, stdout=subprocess.DEVNULL)
@@ -100,6 +103,15 @@ def configure(runtime):
                 "email": "f01-recovery@example.invalid", "emailVerified": True,
                 "credentials": [{"type": "password", "value": credentials["backup_password"], "temporary": False}],
             })
+        if rbac:
+            extra = admin("GET", "autosoc-lab/users?exact=true&username=" + credentials["a3_username"])
+            if not extra:
+                admin("POST", "autosoc-lab/users", {
+                    "username": credentials["a3_username"], "enabled": True,
+                    "firstName": "Synthetic A3", "lastName": "Organization B",
+                    "email": "a3-orgb@example.invalid", "emailVerified": True,
+                    "credentials": [{"type": "password", "value": credentials["a3_password"], "temporary": False}],
+                })
     finally:
         for client in temporary:
             admin("DELETE", "master/clients/" + client["id"])
@@ -117,4 +129,6 @@ def configure(runtime):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runtime", type=Path)
-    configure(parser.parse_args().runtime)
+    parser.add_argument("--rbac", action="store_true")
+    args = parser.parse_args()
+    configure(args.runtime, args.rbac)

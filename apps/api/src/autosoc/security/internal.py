@@ -75,17 +75,8 @@ def bootstrap(session: Session, identity: TokenIdentity, *, approved_issuer: str
     user = User(id=uuid4(), issuer=identity.issuer, subject=identity.subject, active=True)
     session.add_all([org, user])
     session.flush()
-    for role in ROLE_PERMISSIONS:
-        if not session.get(RoleDefinition, str(role)):
-            session.add(RoleDefinition(name=str(role)))
-    for permission in set().union(*ROLE_PERMISSIONS.values()):
-        if not session.get(PermissionDefinition, permission):
-            session.add(PermissionDefinition(name=permission))
-    session.flush()
-    for role, permissions in ROLE_PERMISSIONS.items():
-        for permission in permissions:
-            if not session.get(RoleGrant, (str(role), permission)):
-                session.add(RoleGrant(role=str(role), permission=permission))
+    from .authorization import initialize_catalog
+    initialize_catalog(session)
     session.add(Membership(user_id=user.id, organization_id=org.id, role=str(Role.ADMINISTRATOR)))
     session.add(BootstrapState(id=1, organization_id=org.id, user_id=user.id))
     identity_audit(session, "bootstrap.completed", correlation, organization=org.id, resource=user.id)
@@ -119,6 +110,8 @@ def resolve_service(session, identity: TokenIdentity, service_clients):
 
 def provision_user(session, identity, organization, role, human_clients, correlation):
     lock_administration(session)
+    from .authorization import initialize_catalog
+    initialize_catalog(session)
     if identity.client_id not in human_clients or not session.get(Organization, organization):
         raise LocalAccessDenied("human_provisioning_invalid")
     user = session.scalar(select(User).where(User.issuer == identity.issuer, User.subject == identity.subject))
@@ -137,6 +130,8 @@ SERVICE_PERMISSIONS = frozenset({"status:read", "alerts:ingest", "cases:read"})
 
 def provision_service(session, identity, organization, permissions, service_clients, correlation):
     lock_administration(session)
+    from .authorization import initialize_catalog
+    initialize_catalog(session)
     if (identity.client_id not in service_clients or not session.get(Organization, organization)
             or not set(permissions) <= SERVICE_PERMISSIONS):
         raise LocalAccessDenied("service_provisioning_invalid")

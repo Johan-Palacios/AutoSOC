@@ -16,9 +16,9 @@ class Role(StrEnum):
 
 ROLE_PERMISSIONS: dict[Role, frozenset[str]] = {
     Role.ADMINISTRATOR: frozenset({"status:read", "organization:read", "users:manage", "roles:manage",
-                                   "alerts:read", "cases:read", "settings:manage"}),
+                                   "alerts:read", "cases:read", "settings:manage", "users:read", "services:read", "roles:read", "settings:read"}),
     Role.SECURITY_MANAGER: frozenset({"status:read", "organization:read", "alerts:read", "cases:read",
-                                     "settings:manage"}),
+                                     "settings:manage", "settings:read"}),
     Role.SOC_ANALYST: frozenset({"status:read", "organization:read", "alerts:read", "cases:read"}),
     Role.OPERATOR: frozenset({"status:read", "organization:read", "alerts:read", "cases:read"}),
     Role.APPROVER: frozenset({"status:read", "organization:read", "alerts:read", "cases:read"}),

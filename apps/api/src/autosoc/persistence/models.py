@@ -40,7 +40,7 @@ class Membership(Base):
     __tablename__ = "memberships"
     user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), primary_key=True)
     organization_id: Mapped[UUID] = mapped_column(ForeignKey("organizations.id"), primary_key=True)
-    role: Mapped[str] = mapped_column(String(40), nullable=False)
+    role: Mapped[str | None] = mapped_column(ForeignKey("identity_roles.name"), nullable=True)
 
 
 class ServiceIdentity(Base):
@@ -115,6 +115,7 @@ class AuditLog(Base):
     result: Mapped[str] = mapped_column(String(20), nullable=False)
     correlation_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     reason: Mapped[str | None] = mapped_column(String(100))
+    details: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict, server_default="{}")
 
 # Register identity extension tables in the shared metadata.
 from . import identity_models  # noqa: E402,F401

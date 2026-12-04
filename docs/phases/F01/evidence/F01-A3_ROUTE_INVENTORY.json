@@ -1,0 +1,356 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/login",
+    "authentication": "OIDC lifecycle",
+    "permission": "self/lifecycle",
+    "scope": "self or public lifecycle",
+    "policy": "OIDC entry/callback; state, browser binding, nonce, PKCE and local registration enforced",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/callback",
+    "authentication": "OIDC lifecycle",
+    "permission": "self/lifecycle",
+    "scope": "self or public lifecycle",
+    "policy": "OIDC entry/callback; state, browser binding, nonce, PKCE and local registration enforced",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/session",
+    "authentication": "BFF session",
+    "permission": "self/lifecycle",
+    "scope": "self or public lifecycle",
+    "policy": "Own local identity/session lifecycle; logout requires CSRF and exact Origin",
+    "csrf": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "authentication": "BFF session",
+    "permission": "self/lifecycle",
+    "scope": "self or public lifecycle",
+    "policy": "Own local identity/session lifecycle; logout requires CSRF and exact Origin",
+    "csrf": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/context",
+    "authentication": "registered service or BFF session",
+    "permission": "self/lifecycle",
+    "scope": "self or public lifecycle",
+    "policy": "Own local identity/session lifecycle; logout requires CSRF and exact Origin",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}/alerts",
+    "authentication": [
+      {
+        "SessionCookie": []
+      },
+      {
+        "HTTPBearer": []
+      }
+    ],
+    "permission": "alerts:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}/alerts/{resource_id}",
+    "authentication": [
+      {
+        "SessionCookie": []
+      },
+      {
+        "HTTPBearer": []
+      }
+    ],
+    "permission": "alerts:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}/cases",
+    "authentication": [
+      {
+        "SessionCookie": []
+      },
+      {
+        "HTTPBearer": []
+      }
+    ],
+    "permission": "cases:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}/cases/{resource_id}",
+    "authentication": [
+      {
+        "SessionCookie": []
+      },
+      {
+        "HTTPBearer": []
+      }
+    ],
+    "permission": "cases:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}/users",
+    "authentication": [
+      {
+        "SessionCookie": []
+      }
+    ],
+    "permission": "users:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}/users/{resource_id}",
+    "authentication": [
+      {
+        "SessionCookie": []
+      }
+    ],
+    "permission": "users:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}/services",
+    "authentication": [
+      {
+        "SessionCookie": []
+      }
+    ],
+    "permission": "services:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}/services/{resource_id}",
+    "authentication": [
+      {
+        "SessionCookie": []
+      }
+    ],
+    "permission": "services:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}/audit",
+    "authentication": [
+      {
+        "SessionCookie": []
+      }
+    ],
+    "permission": "audit:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}/audit/{resource_id}",
+    "authentication": [
+      {
+        "SessionCookie": []
+      }
+    ],
+    "permission": "audit:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/system/status",
+    "authentication": [
+      {
+        "SessionCookie": []
+      },
+      {
+        "HTTPBearer": []
+      }
+    ],
+    "permission": "status:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations",
+    "authentication": [
+      {
+        "SessionCookie": []
+      },
+      {
+        "HTTPBearer": []
+      }
+    ],
+    "permission": "organization:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}",
+    "authentication": [
+      {
+        "SessionCookie": []
+      },
+      {
+        "HTTPBearer": []
+      }
+    ],
+    "permission": "organization:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}/roles",
+    "authentication": [
+      {
+        "SessionCookie": []
+      }
+    ],
+    "permission": "roles:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}/users/{user_id}/role",
+    "authentication": [
+      {
+        "SessionCookie": []
+      }
+    ],
+    "permission": "roles:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/organizations/{org_id}/users/{user_id}/role",
+    "authentication": [
+      {
+        "SessionCookie": []
+      }
+    ],
+    "permission": "roles:manage",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/organizations/{org_id}/users/{user_id}/role",
+    "authentication": [
+      {
+        "SessionCookie": []
+      }
+    ],
+    "permission": "roles:manage",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/organizations/{org_id}/settings",
+    "authentication": [
+      {
+        "SessionCookie": []
+      }
+    ],
+    "permission": "settings:read",
+    "scope": "organization",
+    "policy": "Explicit permission; server organization scope; writes require CSRF for cookie sessions",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "authentication": "Bearer",
+    "permission": "self/lifecycle",
+    "scope": "self or public lifecycle",
+    "policy": "Verified external identity only; no operational authorization",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/health/live",
+    "authentication": "public",
+    "permission": "self/lifecycle",
+    "scope": "self or public lifecycle",
+    "policy": "Public minimal health; no credentials or configuration disclosed",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/health/ready",
+    "authentication": "public",
+    "permission": "self/lifecycle",
+    "scope": "self or public lifecycle",
+    "policy": "Public minimal health; no credentials or configuration disclosed",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/docs",
+    "authentication": "public schema (existing laboratory)",
+    "permission": "none",
+    "scope": "API metadata",
+    "policy": "No resource data; deployment restriction remains for operational hardening",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/redoc",
+    "authentication": "public schema (existing laboratory)",
+    "permission": "none",
+    "scope": "API metadata",
+    "policy": "No resource data; deployment restriction remains for operational hardening",
+    "csrf": false
+  },
+  {
+    "method": "GET",
+    "path": "/openapi.json",
+    "authentication": "public schema (existing laboratory)",
+    "permission": "none",
+    "scope": "API metadata",
+    "policy": "No resource data; deployment restriction remains for operational hardening",
+    "csrf": false
+  }
+]

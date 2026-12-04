@@ -106,6 +106,8 @@ def current_session(request: Request):
     try:
         with Session(request.app.state.engine) as db, db.begin():
             context, row = request.app.state.session_manager.current(db, request.cookies.get(SESSION))
+            from .authorization import effective_permissions
+            context = effective_permissions(db, context)
             payload = context_payload(context)
             payload["expires_at"] = row.expires_at.isoformat()
     except LocalAccessDenied:

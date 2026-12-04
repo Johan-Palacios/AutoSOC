@@ -57,6 +57,9 @@ def internal_identity(request: Request) -> "IdentityContext":
                     raise LocalAccessDenied("session_unavailable")
                 context, _ = request.app.state.session_manager.current(
                     db, request.cookies.get("__Host-autosoc_session"))
+            from .authorization import effective_permissions
+            with Session(request.app.state.engine) as db:
+                context = effective_permissions(db, context)
             return context
     except (ValueError, AuthenticationError, LocalAccessDenied, ProviderUnavailable) as error:
         with Session(request.app.state.engine) as db, db.begin():

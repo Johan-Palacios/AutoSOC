@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     bff_client_secret_file: str | None = None
     bff_redirect_uri: str | None = None
     session_key_file: str | None = None
+    pagination_key_file: str | None = None
     session_absolute_seconds: int = Field(default=900, ge=60, le=3600)
     session_idle_seconds: int = Field(default=300, ge=30, le=900)
     ai_enabled: bool = False

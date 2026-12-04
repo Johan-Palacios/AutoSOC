@@ -1,15 +1,15 @@
 # Estado F01
 
-Actualizado el 30 de noviembre de 2026. Rama `feature/f01-engineering-foundation` sobre el commit F00 `bbf9704`. F01 permanece **IN_PROGRESS**.
+Actualizado el 3 de diciembre de 2026. Rama activa `main`, creada por petición del mantenedor desde `d9621b4`; base histórica F00 `bbf9704`. F01 permanece **IN_PROGRESS**.
 
 | Actividad | Estado | Evidencia |
 |---|---|---|
-| Puertos de dominio y controles de salud | IN_PROGRESS | Ocho puertos y API preservados. Liveness y readiness diferenciados; readiness comprueba PostgreSQL y revisión 0002. |
+| Puertos de dominio y controles de salud | IN_PROGRESS | Ocho puertos y API preservados. Liveness y readiness diferenciados; readiness comprueba PostgreSQL y revisión 0003. |
 | Dependencias y TestClient | IN_PROGRESS | `uv.lock` del backend generado. `httpx2` elimina la advertencia previa. Falta el lockfile del frontend. |
-| PostgreSQL y migración | IN_PROGRESS | Base y volumen exclusivos F01. Migraciones 0001/0002, drift y reversión temporal verificados. Roles operativos y protección avanzada de auditoría pendientes de A.4. |
+| PostgreSQL y migración | IN_PROGRESS | Base y volumen exclusivos F01. Migraciones 0001/0002/0003, drift y reversión temporal verificados. Roles operativos y protección avanzada de auditoría pendientes de A.4. |
 | Ingesta y cola | IN_PROGRESS | Implementados como servicios Python. Pruebas sobre PostgreSQL real cubren replay concurrente, rollback, workers, leases y reintentos. Falta exposición autenticada por API y recuperación tras reinicio. |
-| Permisos | IN_PROGRESS | Matriz y pruebas de ámbito implementadas. Falta conectarla a identidad y a los endpoints. |
-| Identidad, sesiones y auditoría | IN_PROGRESS | A.1 y A.2 verificados: OIDC, bootstrap, BFF, revocación, servicios y auditoría básica. RBAC por recurso A.3 y restricciones de escritura de auditoría A.4 pendientes. |
+| Permisos | IN_PROGRESS | A.3 GO: permisos PostgreSQL, 18 operaciones protegidas, ámbitos, asignación y revocación comprobados. A.4/A.5 y otros controles F01 pendientes. |
+| Identidad, sesiones y auditoría | IN_PROGRESS | A.1, A.2 y A.3 verificados: OIDC, BFF, servicios, RBAC por recurso y auditoría de decisiones. Roles PostgreSQL/protección avanzada de auditoría A.4 y A.5 pendientes. |
 | Frontend | PENDING | No implementado. |
 | DevSecOps y CI | PENDING | Falta pipeline, escaneos y verificación integral. |
 | Documentación y cierre | IN_PROGRESS | Se conservan las excepciones de F00. Faltan criterios, evidencia completa y veredicto de F01. |
@@ -43,3 +43,17 @@ Migración nueva 0002 aplicada en F01, metadata sin drift y reversión verificad
 Keycloak y PostgreSQL F01 saludables; procesos API de prueba detenidos. F00 conserva sus dieciséis volúmenes y cinco servicios detenidos. No se realizaron commits, push ni merge. La instalación sigue siendo de laboratorio; faltan RBAC por recurso (A.3), roles mínimos y protección avanzada de auditoría PostgreSQL (A.4), además de los otros bloques F01.
 
 [Aceptación A.2](F01-A2_ACCEPTANCE.md) · [Informe](F01-A2_REPORT.md) · [ADR-015](../../adr/ADR-015-local-identity-and-bff-sessions.md) · [Runbook](../../../infrastructure/f01/oidc/SESSION_RUNBOOK.md)
+
+## F01-A.3 · RBAC efectivo y recursos
+
+Actualización del 3 de diciembre de 2026. **GO para F01-A.3**, 20/20 criterios PASSED. F01 y F01-A permanecen **IN_PROGRESS**. Se conservan los resultados y excepciones históricas.
+
+Permisos resueltos desde PostgreSQL, dependencias centrales FastAPI, SQL por ámbito en listados/detalles/relaciones/conteos y asignación/revocación transaccional de un rol por usuario/organización. Revocación conserva la sesión pero deniega la siguiente operación. CSRF, separación humano/servicio, autoasignación y escalamiento rechazados; último administrador protegido frente a concurrencia. Nueva migración 0003 sin drift; la reversión insegura con roles revocados se bloquea.
+
+Suite final: **134 PASSED, 0 FAILED, 0 SKIPPED**, sin advertencias. Se conservan las 97 anteriores. Keycloak real: A.1 seis escenarios; A.2 dieciocho comprobaciones; A.3 veinte comprobaciones de los seis escenarios de autorización. Gitleaks sin secretos en candidatos a Git. Inventario de 29 operaciones, 18 nuevas con autorización explícita.
+
+Por petición del mantenedor se deja **main activa**, preservando las ramas feature y los commits previos. Cambios A.3 sin commit; no se hizo push ni merge. PostgreSQL y Keycloak F01 saludables; API de prueba detenida. F00 sigue detenido con dieciséis volúmenes presentes.
+
+Roles mínimos PostgreSQL y protección avanzada de auditoría A.4, seguridad restante A.5 y otros bloques F01 siguen pendientes; no se declara producción ni multi-tenancy empresarial.
+
+[Informe A.3](F01-A3_REPORT.md) · [Aceptación](F01-A3_ACCEPTANCE.md) · [RBAC](evidence/RBAC_VALIDATION.md) · [Recursos](evidence/RESOURCE_AUTHORIZATION.md) · [Runbook](../../../infrastructure/f01/oidc/RBAC_RUNBOOK.md)
