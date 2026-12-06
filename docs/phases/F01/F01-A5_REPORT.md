@@ -25,7 +25,7 @@ Paradas reales controladas: Keycloak impide nuevo login y verificación con JWKS
 
 ## Secretos y reproducibilidad
 
-Gitleaks sobre candidatos finales y cuatro commits locales, con redacción; resultado detallado en [validación](evidence/SECURITY_VALIDATION.md). Se excluyen únicamente runtimes privados ignorados, nunca evidencia pública a conveniencia.
+Gitleaks sobre candidatos finales y los cinco commits locales hasta `d33ad625`, con redacción y sin red; resultado detallado en [validación](evidence/SECURITY_VALIDATION.md). Se excluyen únicamente runtimes privados ignorados, nunca evidencia pública a conveniencia.
 
 pip-audit 2.10.1 aislado, con herramientas fijadas por hashes, informa cero vulnerabilidades Python conocidas después de las dos correcciones. El reporte previo contiene dos avisos únicos y una entrada duplicada de pytest, no tres defectos distintos. [Antes](evidence/F01-A5_DEPENDENCY_AUDIT_BEFORE.json) · [Después](evidence/F01-A5_DEPENDENCY_AUDIT.json).
 
@@ -43,4 +43,4 @@ Persisten H2/start-dev, autoridad OS compartida, DBA/owner privilegiados, límit
 
 F00 mantiene CONDITIONAL GO 17/20, sus excepciones, cinco contenedores apagados y dieciséis volúmenes. Siete registros históricos y tres trabajos persistentes conservados; fixtures retirados. [Estado y recursos](evidence/F01-A5_ENVIRONMENT.json).
 
-main sobre a173125 conserva las ramas históricas. [Archivos y separación A4/A5](evidence/F01-A5_FILE_INVENTORY.json) · [Runbook](../../../infrastructure/f01/SECURITY_RUNBOOK.md). El mantenedor puede decidir el cierre formal y avanzar después a F01-B.
+La aceptación y los harness se ejecutaron antes del commit `d33ad625` sobre `a173125`; las 69 huellas de código y herramientas siguen coincidiendo. Al iniciar esta reconciliación, `main` estaba en `d33ad625` con árbol limpio y el historial completo de cinco commits pasó Gitleaks. Esta actualización deja ocho rutas documentales/de evidencia modificadas y sin stage; HEAD no cambió. [Archivos y estados pre/postcommit](evidence/F01-A5_FILE_INVENTORY.json) · [Runbook](../../../infrastructure/f01/SECURITY_RUNBOOK.md). El mantenedor puede decidir el cierre formal y avanzar después a F01-B.

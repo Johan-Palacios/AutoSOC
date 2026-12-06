@@ -16,7 +16,7 @@ Fecha: 2026-12-05. Veredicto técnico: F01-A.5 GO (15/15), F01-A GO (15 original
 | Rutas | PASSED | 26 operaciones API, 34 método/ruta incluyendo documentación; 18 protegidas, cero sin clasificar. Cada entrada declara política Origin, exposición pública, motivo y restricción de producción. Las cuatro rutas de documentación siguen públicas por defecto y deben restringirse antes de producción. [Inventario](F01-A5_ROUTE_INVENTORY.json) |
 | Reproducibilidad | PASSED | Lock validado, instalación limpia y segunda limpia offline; compatibilidad satisfactoria. [Registro](F01-A5_REPRODUCIBILITY.json) |
 | Dependencias Python | PASSED | pip-audit 2.10.1, cero vulnerabilidades conocidas después de dos parches dirigidos. [Antes](F01-A5_DEPENDENCY_AUDIT_BEFORE.json) · [Después](F01-A5_DEPENDENCY_AUDIT.json) |
-| Gitleaks historial | PASSED | Cuatro commits locales escaneados con red deshabilitada y redacción total; sin hallazgos. |
+| Gitleaks historial | PASSED | Cinco commits locales hasta `d33ad625` escaneados con red deshabilitada y redacción total; sin hallazgos. |
 | Gitleaks candidatos finales | PASSED | Reescaneo final de 282 archivos, cero hallazgos; red deshabilitada y 100% de redacción. [Recibo](F01-A5_SECRET_SCAN.json) |
 | Docker Scout imágenes | BLOCKED | Ambas imágenes locales requieren login Docker Hub. Sin SARIF ni conclusión de ausencia de CVE OS. [Intentos](F01-A5_IMAGE_ANALYSIS.json) |
 | CI remoto/pipeline completo | No ejecutado en A5 | Conserva F01-D; no se presenta como PASSED. |

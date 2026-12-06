@@ -3,7 +3,7 @@
 Fecha: 2026-12-05. **GO técnico, 15/15 criterios PASSED.** Alcance: identidad y seguridad de aplicación de F01-A. No constituye preparación productiva ni cierre de F01.
 
 | ID | Comprobación | Método | Resultado esperado | Resultado observado | Estado | Evidencia | Limitación / riesgo residual |
-|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|
 | A5-001 | Regresión completa | Pytest con PostgreSQL descartable y roles operativos | Suite completa sin fallo ni omisión | 230 PASSED, 0 FAILED, 0 SKIPPED; 146,682 s JUnit (146,69 s CLI) | PASSED | [Registro](evidence/F01-A5_TEST_RESULTS.xml) | Ejecución local; no CI remoto |
 | A5-002 | Recorridos reales A.1–A.4 | Harness separados y repetición integrada con Keycloak/PG reales | Cada harness requerido termina con código cero y sus aserciones pasan | A1 6, A2 18, A3 20, A4 15 observaciones; A5 integrado PASS | PASSED | [Registro](evidence/F01-A5_REAL_RESULTS.json) | Los 15 valores A4 son campos observados, no 15 escenarios; recorrido integrado repetido no se suma |
 | A5-003 | OIDC y BFF | PKCE, MFA, sesiones y JWT positivos/negativos | Token/flujo válido permitido; OTP ausente, incorrecto o reutilizado rechazado | OTP ausente/incorrecto/reutilizado rechazado; OTP válido aceptado | PASSED | [Registro](evidence/F01-A5_REAL_RESULTS.json) | JWT/SSO del proveedor y sesión local tienen revocaciones distintas |

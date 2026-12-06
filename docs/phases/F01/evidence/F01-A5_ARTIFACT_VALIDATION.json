@@ -1,7 +1,7 @@
 {
   "date": "2026-12-05",
   "status": "PASSED",
-  "source_fingerprint": "69 source/manifest/tool paths SHA-256 rechecked",
+  "source_fingerprint": "69 source/manifest/tool paths SHA-256 rechecked; unchanged after commit d33ad625",
   "utf8_files": [
     "docs/phases/F01/F01-A5_REPORT.md",
     "docs/phases/F01/F01-A5_ACCEPTANCE.md",
@@ -14,9 +14,12 @@
   "local_markdown_links": "PASSED",
   "git_diff_check": "PASSED",
   "staged_changes": false,
-  "head_unchanged": true,
+  "head_unchanged_since_postcommit_snapshot": true,
   "branch": "main",
-  "head": "a1731250a370026759c28657af4aa2bd672ef427",
+  "head": "d33ad625824c97a0df7ccb798a1c388358aefd63",
+  "worktree_clean_at_reconciliation": false,
+  "post_commit_reconciliation_paths_modified": 8,
+  "history_gitleaks": "PASSED; five commits through d33ad625; zero findings",
   "private_runtime_ignored": true,
   "acceptance_rows": 15,
   "finding_detail_records": 6,

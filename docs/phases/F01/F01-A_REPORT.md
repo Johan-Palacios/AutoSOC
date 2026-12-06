@@ -18,4 +18,4 @@ No se declara producción: TLS PostgreSQL e instalación final van a F02 según 
 
 [15 criterios originales](F01-A_ACCEPTANCE.md) · [A5](F01-A5_ACCEPTANCE.md) · [Informe detallado](F01-A5_REPORT.md) · [Trazabilidad](evidence/F01-A_TRACEABILITY.json) · [Hallazgos detallados](evidence/SECURITY_FINDINGS.json).
 
-Se recomienda avanzar a F01-B después de aprobar formalmente el cierre de F01-A. No se avanzó automáticamente ni se hizo commit, push o merge.
+Se recomienda avanzar a F01-B después de aprobar formalmente el cierre de F01-A. No se avanzó automáticamente. La aceptación se ejecutó antes del commit `d33ad625`; las huellas de código validadas siguen coincidiendo. La reconciliación posterior registra ocho rutas documentales/de evidencia modificadas, sin stage, sobre `main` en ese commit.

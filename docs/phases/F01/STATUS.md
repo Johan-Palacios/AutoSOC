@@ -1,6 +1,6 @@
 # Estado F01
 
-Actualizado el 5 de diciembre de 2026. Rama activa `main` sobre `a173125`; base histórica F00 `bbf9704`. F01 permanece **IN_PROGRESS**.
+Actualizado el 5 de diciembre de 2026. Rama activa `main` en `d33ad625`; base histórica F00 `bbf9704`. La revalidación A5 y sus evidencias se ejecutaron antes de ese commit sobre `a173125`; las huellas de los 69 archivos de código/herramientas siguen coincidiendo. La reconciliación posterior deja ocho rutas documentales/de evidencia modificadas, sin stage. F01 permanece **IN_PROGRESS**.
 
 | Actividad | Estado | Evidencia |
 |---|---|---|
@@ -93,4 +93,4 @@ Corregidos 503/correlación de identidad, MFA humano obligatorio, dos dependenci
 
 F00 conserva CONDITIONAL GO 17/20, cinco contenedores apagados y dieciséis volúmenes. Siete registros históricos y tres trabajos persistentes intactos; fixtures limpios y servicios F01 saludables. TLS PG productivo va a F02 según V14; permanecen límites de laboratorio y otros bloques F01.
 
-main continúa sobre a173125, sin commits, push ni merge. No se inició F01-B. [Informe A5](F01-A5_REPORT.md) · [Aceptación original](F01-A_ACCEPTANCE.md) · [Validación](evidence/SECURITY_VALIDATION.md) · [Runbook](../../../infrastructure/f01/SECURITY_RUNBOOK.md).
+La aceptación se ejecutó antes del commit `d33ad625` sobre `a173125`; al iniciar la reconciliación, `main` estaba en ese commit con árbol limpio y huellas válidas. Gitleaks volvió a escanear los cinco commits y pasó. La actualización documental posterior tiene ocho rutas sin stage. No se inició F01-B. [Informe A5](F01-A5_REPORT.md) · [Aceptación original](F01-A_ACCEPTANCE.md) · [Validación](evidence/SECURITY_VALIDATION.md) · [Runbook](../../../infrastructure/f01/SECURITY_RUNBOOK.md).
