@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-05",
+  "findings": [
+    {
+      "id": "F01-A5-F001",
+      "severity": "MEDIUM",
+      "component": "Identity HTTP persistence",
+      "analysis": {
+        "description": "Identity and authorization persistence failures could escape through several HTTP lifecycle routes as uncorrelated internal errors.",
+        "impact": "Clients received an unexpected server error without a request correlation identifier; diagnostics could not be reliably connected to a request.",
+        "conditions": "A database connection or runtime database identity check fails while handling login, callback, session, context, protected status, or logout.",
+        "reproduction": "The preserved initial A5 real-results artifact records a 500 without X-Request-ID; the regression parametrizes both connection and identity-security failures across the affected lifecycle paths.",
+        "mitigation": "Return a generic 503 problem response with Cache-Control no-store and correlation ID; log a sanitized event without exception, SQL, or credential details.",
+        "applied_fix": "Typed DatabaseSecurityError and centralized persistence/provider 503 handlers; programming errors are not broadly suppressed.",
+        "regression": "apps/api/tests/test_identity_failures.py; current JUnit; real PG outage checks in F01-A5_REAL_RESULTS.json.",
+        "residual_risk": "Covered dependency failures now fail closed. A total database outage still prevents durable audit storage, as documented in the A5-008 limitation and the operational risk register."
+      },
+      "status": "RESOLVED",
+      "blocking": true,
+      "evidence": "HTTP reproduction returned 500 without X-Request-ID; 13 added regressions and real outages now return correlated 503",
+      "fix": "Typed DatabaseSecurityError and common persistence/provider 503 handlers; no broad suppression of programming errors",
+      "tests": [
+        "test_identity_failures.py",
+        "F01-A5_REAL_RESULTS.json"
+      ]
+    },
+    {
+      "id": "F01-A5-F002",
+      "severity": "HIGH",
+      "component": "Human MFA",
+      "analysis": {
+        "description": "Prior evidence established password login but did not establish a required second factor for human identities.",
+        "impact": "A stolen or guessed password could otherwise be sufficient for provider authentication.",
+        "conditions": "A human account authenticates through either configured human OIDC client.",
+        "reproduction": "Review of the prior Keycloak flow and A1/A2 evidence showed no verified required OTP challenge.",
+        "mitigation": "Require a provider-managed TOTP challenge and temporary lockout after repeated password failures; do not add a custom authentication provider.",
+        "applied_fix": "The supported Keycloak flow requires password plus TOTP for both human clients; enrollment uses provider forms and the prior SSO state was invalidated.",
+        "regression": "Real MFA checks in F01-A5_REAL_RESULTS.json and policy snapshot F01-A5_IDP_POLICY.json.",
+        "residual_risk": "MFA and brute-force handling are verified in the isolated Keycloak lab; production provider storage, operations, recovery, and availability remain F02 work."
+      },
+      "status": "RESOLVED",
+      "blocking": true,
+      "evidence": "Existing flow/evidence only established password authentication; maintainer chose MFA for every human",
+      "fix": "Keycloak required password plus TOTP flow for both human clients, enrollment through supported provider forms, SSO invalidated and absence of prior local sessions verified",
+      "tests": [
+        "F01-A5_IDP_POLICY.json",
+        "F01-A5_REAL_RESULTS.json"
+      ]
+    },
+    {
+      "id": "F01-A5-F003",
+      "severity": "MEDIUM",
+      "component": "pydantic-settings",
+      "analysis": {
+        "description": "The selected pydantic-settings version had a published symlink handling advisory in NestedSecretsSettingsSource.",
+        "impact": "The affected optional source could follow an unexpected symlink when loading nested secrets.",
+        "conditions": "Applications use the affected NestedSecretsSettingsSource behavior; AutoSOC does not enable that source.",
+        "reproduction": "pip-audit identified CVE-2026-58203 / GHSA-4xgf-cpjx-pc3j against the locked 2.13.1 version.",
+        "mitigation": "Use the fixed release and keep secrets-file access restricted.",
+        "applied_fix": "Pinned pydantic-settings 2.14.2 and regenerated the uv lock.",
+        "regression": "Locked installation, current 230-test JUnit, and post-fix pip-audit evidence.",
+        "residual_risk": "No known Python advisory remains in the audited dependency set; the issue was not reachable through AutoSOC's configured settings sources."
+      },
+      "status": "RESOLVED",
+      "blocking": false,
+      "advisory": "CVE-2026-58203 / GHSA-4xgf-cpjx-pc3j",
+      "applicability": "NestedSecretsSettingsSource is not used by AutoSOC; targeted defense-in-depth patch",
+      "fix": "2.13.1 → 2.14.2",
+      "source": "https://github.com/pydantic/pydantic-settings/security/advisories/GHSA-4xgf-cpjx-pc3j",
+      "tests": [
+        "F01-A5_DEPENDENCY_AUDIT_BEFORE.json",
+        "F01-A5_DEPENDENCY_AUDIT.json",
+        "F01-A5_TEST_RESULTS.xml"
+      ]
+    },
+    {
+      "id": "F01-A5-F004",
+      "severity": "MEDIUM",
+      "component": "pytest development dependency",
+      "analysis": {
+        "description": "The prior pytest development dependency version was covered by a temporary-directory security advisory.",
+        "impact": "Test tooling could be exposed to the advisory's local temporary-path behavior when using the affected code path.",
+        "conditions": "The affected pytest temporary-directory handling is exercised by test tooling.",
+        "reproduction": "pip-audit reported PYSEC-2026-1845 / CVE-2025-71176 for pytest 9.0.2; the duplicate scanner row referred to the same advisory.",
+        "mitigation": "Use the fixed pytest release in the locked test environment.",
+        "applied_fix": "Pinned pytest 9.0.3 and updated uv.lock.",
+        "regression": "Current 230-test JUnit and locked reproducibility evidence.",
+        "residual_risk": "No known pytest advisory remains in the scanned Python dependency set; Docker image and OS package analysis is separately BLOCKED."
+      },
+      "status": "RESOLVED",
+      "blocking": false,
+      "advisory": "PYSEC-2026-1845 / CVE-2025-71176",
+      "applicability": "Local temporary-directory risk in test tooling; scanner repeated the same advisory twice, not two distinct defects",
+      "fix": "9.0.2 → 9.0.3",
+      "source": "https://docs.pytest.org/en/stable/changelog.html#pytest-9-0-3-2026-04-07",
+      "tests": [
+        "F01-A5_DEPENDENCY_AUDIT_BEFORE.json",
+        "F01-A5_DEPENDENCY_AUDIT.json"
+      ]
+    },
+    {
+      "id": "F01-A5-F005",
+      "severity": "LOW",
+      "component": "Dependency-outage test coordinator",
+      "analysis": {
+        "description": "A previous integrated outage run completed its assertions but its cleanup failed because a stale coordinator pool retained a PostgreSQL connection after database restart.",
+        "impact": "The incomplete cleanup left a disposable synthetic schema and made that run unsuitable as acceptance evidence.",
+        "conditions": "A real PostgreSQL stop/restart occurs while the coordinator retains a pooled maintenance connection.",
+        "reproduction": "F01-A5_REAL_RESULTS_INITIAL_FAILED.json preserves the AdminShutdown during cleanup and the observed fixture identifiers.",
+        "mitigation": "Use pool pre-ping and dispose the maintenance pool before schema cleanup; rerun from a fresh disposable schema.",
+        "applied_fix": "Coordinator pool_pre_ping and explicit disposal before cleanup; the orphaned synthetic schema was checked and removed, then a clean run passed.",
+        "regression": "Independent A4 and integrated A5 harnesses both completed cleanup successfully in the current run.",
+        "residual_risk": "No residual coordinator defect was observed; future interrupted disposable runs still require checking for their own uniquely named schema."
+      },
+      "status": "RESOLVED",
+      "blocking": true,
+      "evidence": "Scenario assertions completed but cleanup failed with AdminShutdown on a stale maintenance pool; first attempt remains FAILED",
+      "fix": "Coordinator pool_pre_ping and explicit disposal before cleanup; verified synthetic schema removed; clean rerun required and passed",
+      "tests": [
+        "F01-A5_REAL_RESULTS_INITIAL_FAILED.json",
+        "F01-A5_REAL_RESULTS.json"
+      ]
+    },
+    {
+      "id": "F01-A5-F006",
+      "severity": "LOW",
+      "component": "Route inventory coverage",
+      "analysis": {
+        "description": "The previous route inventory omitted FastAPI lazy-router endpoints and documentation HEAD/oauth redirect method-path pairs.",
+        "impact": "The recorded inventory was incomplete even though no unprotected operational endpoint was found.",
+        "conditions": "FastAPI defers included routers and exposes default documentation routes/methods.",
+        "reproduction": "Recursive runtime route inspection found 34 method/path pairs compared with the prior 29-entry inventory and matched all API operations against OpenAPI.",
+        "mitigation": "Classify every runtime route and method, then separately identify origin behavior, unauthenticated exposure, reason, and required production restriction.",
+        "applied_fix": "Inventory recursively flattens lazy routers and records explicit Origin/public-exposure policy and production restrictions; docs are recorded as public by default.",
+        "regression": "Current route inventory: 26 API operations, 34 method/path entries, 18 protected, zero unclassified; cross-checked against OpenAPI.",
+        "residual_risk": "OpenAPI/Swagger/ReDoc remain public in current app configuration and must be disabled or restricted before production; no operational unauthenticated data route was discovered."
+      },
+      "status": "RESOLVED",
+      "blocking": false,
+      "evidence": "Previous 29-entry inventory omitted documentation HEAD methods and oauth2 redirect; no unprotected operational endpoint discovered",
+      "fix": "Recursively inspect FastAPI lazy routers and cross-check all 26 API operations against OpenAPI; 34 method/path combinations and 18 protected operations classified",
+      "tests": [
+        "F01-A5_ROUTE_INVENTORY.json"
+      ]
+    }
+  ],
+  "unresolved_blocking_findings": 0,
+  "blocked_supplemental_checks": [
+    {
+      "check": "Docker Scout OS/image packages",
+      "status": "BLOCKED",
+      "reason": "Docker Hub login required; both local-image attempts exited 1",
+      "evidence": "F01-A5_IMAGE_ANALYSIS.json",
+      "impact": "No full image/OS vulnerability conclusion; retain before production and DevSecOps F01-D"
+    }
+  ],
+  "execution_incidents": [
+    {
+      "incident": "Cold offline cache lacked the pinned h11 wheel",
+      "initial": "FAILED",
+      "resolution": "Download exact locked artifacts over verified HTTPS, then repeat clean offline installation",
+      "evidence": "F01-A5_REPRODUCIBILITY_INITIAL_FAILED.json",
+      "final": "PASSED"
+    },
+    {
+      "incident": "Gitleaks generic-api-key matched four source fingerprints",
+      "initial": "FAILED",
+      "resolution": "Each value verified against SHA-256 of its file, then represented as explicit hash/path records; all files and rules retained",
+      "evidence": "F01-A5_SECRET_SCAN_FALSE_POSITIVES.json",
+      "final": "PASSED strict full rescan, no exclusions or disabled rules"
+    }
+  ],
+  "residual_risks": [
+    {
+      "id": "F01-A5-R01",
+      "risk": "PostgreSQL laboratory transport has no TLS",
+      "target": "F02",
+      "condition": "Trusted CA, valid certificates, server identity, rejection of plaintext where required, API/worker/migrator/bootstrap configuration and certificate rotation; production loaders already require verify-full"
+    },
+    {
+      "id": "F01-A5-R02",
+      "risk": "Keycloak H2/start-dev and temporary laboratory CA",
+      "target": "F02 production deployment",
+      "condition": "Supported provider storage, backup/recovery and production TLS/operations acceptance"
+    },
+    {
+      "id": "F01-A5-R03",
+      "risk": "Processes share the laboratory OS account",
+      "target": "F02 service isolation",
+      "condition": "Separate process identities and secrets; current private-file loading is not isolation from arbitrary code as the same OS user"
+    },
+    {
+      "id": "F01-A5-R04",
+      "risk": "Privileged DBA/owner can change audit records or ACL",
+      "target": "Operational trust boundary",
+      "condition": "Restricted maintenance and oversight; append-only is proven only against operational roles, not WORM"
+    },
+    {
+      "id": "F01-A5-R05",
+      "risk": "Image/OS package scan not executed because Docker Scout needs Docker Hub login",
+      "target": "F01-D and before production promotion",
+      "condition": "Execute image/SBOM analysis with an authorized scanner and assess findings; no clean OS claim"
+    },
+    {
+      "id": "F01-A5-R06",
+      "risk": "Global HTTP rate limiting and periodic expired-attempt/session cleanup are outside the verified identity controls",
+      "target": "Operational API/edge deployment in remaining F01/F02",
+      "condition": "Bound resource use and retention before broader exposure; password/OTP brute-force blocking in Keycloak is already verified"
+    },
+    {
+      "id": "F01-A5-R07",
+      "risk": "Local logout/revocation does not invalidate every already-issued provider JWT or all SSO sessions",
+      "target": "Documented identity contract",
+      "condition": "Use local disable/revoke for immediate Core access removal; external JWT validity remains bounded by exp"
+    },
+    {
+      "id": "F01-A5-R08",
+      "risk": "No remote CI execution, full ASVS audit or enterprise multi-tenancy certification",
+      "target": "Remaining F01 and later validation",
+      "condition": "Complete the appropriate phase gates; F01 remains IN_PROGRESS"
+    }
+  ]
+}

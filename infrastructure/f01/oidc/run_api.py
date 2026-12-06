@@ -13,18 +13,20 @@ if __name__ == "__main__":
     parser.add_argument("--bff", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
-    password = (root / "infrastructure/f01/.runtime/lab.env").read_text().strip().split("=",1)[1]
-    configured_database = os.environ.get("AUTOSOC_DATABASE_URL")
+    from autosoc.database import load_url
+    for key in list(os.environ):
+        if ("DATABASE_URL" in key and key not in ("AUTOSOC_DATABASE_URL", "AUTOSOC_DATABASE_URL_FILE")) or key == "PGPASSWORD":
+            del os.environ[key]
+    if not os.environ.get("AUTOSOC_DATABASE_URL") and not os.environ.get("AUTOSOC_DATABASE_URL_FILE"):
+        os.environ["AUTOSOC_DATABASE_URL_FILE"] = str(root/"infrastructure/f01/.runtime/api.url")
+    load_url("api")
     os.environ.update({
-        "AUTOSOC_DATABASE_URL": "postgresql+psycopg://autosoc_f01:"+password+"@127.0.0.1:55433/autosoc_f01",
         "AUTOSOC_OIDC_ISSUER": "https://localhost:58443/realms/autosoc-lab",
-        "AUTOSOC_OIDC_AUDIENCE":"autosoc-api",
-        "AUTOSOC_OIDC_HUMAN_CLIENTS":'["autosoc-human"]',
-        "AUTOSOC_OIDC_SERVICE_CLIENTS":'["autosoc-service","autosoc-wrong"]',
-        "AUTOSOC_OIDC_CA_FILE":str(args.runtime/"ca.pem"),
+        "AUTOSOC_OIDC_AUDIENCE": "autosoc-api",
+        "AUTOSOC_OIDC_HUMAN_CLIENTS": '["autosoc-human"]',
+        "AUTOSOC_OIDC_SERVICE_CLIENTS": '["autosoc-service","autosoc-wrong"]',
+        "AUTOSOC_OIDC_CA_FILE": str(args.runtime/"ca.pem"),
     })
-    if configured_database:
-        os.environ["AUTOSOC_DATABASE_URL"] = configured_database
     if args.bff:
         os.environ.update({
             "AUTOSOC_OIDC_HUMAN_CLIENTS": '["autosoc-human","autosoc-bff"]',

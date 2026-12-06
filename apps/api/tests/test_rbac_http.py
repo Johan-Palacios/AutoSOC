@@ -146,7 +146,7 @@ def test_admin_assignment_revocation_and_scope(lab):
     login(http)
     endpoint = f"/api/v1/organizations/{org}/users/{target}/role"
     # A second user has an already valid session; permission changes must affect it.
-    with Session(engine) as db, db.begin():
+    with Session(engine.api_engine) as db, db.begin():
         token, csrf = app.state.session_manager.create(
             db, TokenIdentity(IDENTITY.issuer, "target", "bff", frozenset()), uuid4())
     with TestClient(app, base_url="https://testserver") as target_http:
@@ -181,6 +181,8 @@ def test_assignment_body_cannot_supply_authority(lab, body):
     login(http)
     assert http.put(f"/api/v1/organizations/{org}/users/{target}/role",
                     json=body, headers=headers(http)).status_code == 422
+    with Session(engine) as db:
+        assert db.get(Membership, (target, org)).role == str(Role.SOC_ANALYST)
 
 
 def test_limited_user_cannot_escalate_and_audit_correlates(lab):
@@ -198,13 +200,33 @@ def test_limited_user_cannot_escalate_and_audit_correlates(lab):
 
 
 def test_readonly_management_surfaces(lab):
+    from autosoc.security.internal import provision_service
     http, _, engine, uid, org, other, _, _, _, _ = lab
     set_role(engine, uid, Role.ADMINISTRATOR)
+    with Session(engine) as db, db.begin():
+        provision_service(db, TokenIdentity(IDENTITY.issuer, "projection-service", "service", frozenset()),
+                          org, {"cases:read"}, frozenset({"service"}), uuid4())
     login(http)
     assert http.get("/api/v1/system/status").status_code == 200
     assert http.get("/api/v1/organizations").json()["total"] == 1
     assert http.get(f"/api/v1/organizations/{other}").status_code == 404
-    for suffix in ("users", "services", "roles", "settings"):
+    users = http.get(f"/api/v1/organizations/{org}/users")
+    services = http.get(f"/api/v1/organizations/{org}/services")
+    assert users.status_code == services.status_code == 200
+    assert users.json()["total"] >= 2 and services.json()["total"] == 1
+    user = users.json()["items"][0]
+    service = services.json()["items"][0]
+    assert set(user) == {"id", "active", "role", "created_at"}
+    assert set(service) == {"id", "organization_id", "active", "permissions", "created_at"}
+    assert {"issuer", "subject", "client_id", "secret", "token"}.isdisjoint(user)
+    assert {"issuer", "subject", "client_id", "secret", "token"}.isdisjoint(service)
+    user_detail = http.get(f"/api/v1/organizations/{org}/users/{user['id']}")
+    service_detail = http.get(f"/api/v1/organizations/{org}/services/{service['id']}")
+    assert user_detail.status_code == service_detail.status_code == 200
+    assert set(user_detail.json()) == set(user)
+    assert set(service_detail.json()) == set(service)
+    assert service["permissions"] == ["cases:read"]
+    for suffix in ("roles", "settings"):
         assert http.get(f"/api/v1/organizations/{org}/{suffix}").status_code == 200
     assert http.get(f"/api/v1/organizations/{org}/audit").status_code == 403
     set_role(engine, uid, Role.AUDITOR)
@@ -233,7 +255,7 @@ def test_concurrent_administrators_cannot_remove_each_other(lab):
         actor_id, target_id = pair
         context = IdentityContext(actor_id, "human", org, IdentityState.ACTIVE, str(Role.ADMINISTRATOR))
         try:
-            with Session(engine) as db, db.begin():
+            with Session(engine.api_engine) as db, db.begin():
                 change_role(db, context, org, target_id, None, uuid4())
             return 200
         except AuthorizationDenied:
@@ -241,7 +263,7 @@ def test_concurrent_administrators_cannot_remove_each_other(lab):
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(change, ((uid, target), (target, uid))))
     assert sorted(results) == [200, 403]
-    with Session(engine) as db:
+    with Session(engine.api_engine) as db:
         remaining = db.scalars(select(Membership).where(Membership.organization_id == org,
                                                        Membership.role == str(Role.ADMINISTRATOR))).all()
         assert len(remaining) == 1
@@ -318,6 +340,60 @@ def test_cursor_scope_expiry_and_disabled_account(lab, monkeypatch):
     assert http.get(base).status_code == 401
 
 
+def test_cursor_cannot_be_reused_by_another_actor_in_same_organization(lab):
+    http, app, engine, _, org, *_ = lab
+    login(http)
+    base = f"/api/v1/organizations/{org}/cases"
+    cursor = http.get(base, params={"limit": 1}).json()["next_cursor"]
+    with Session(engine.api_engine) as db, db.begin():
+        token, _ = app.state.session_manager.create(
+            db, TokenIdentity(IDENTITY.issuer, "target", "bff", frozenset()), uuid4())
+    with TestClient(app, base_url="https://testserver") as other_actor:
+        other_actor.cookies.set(SESSION, token, domain="testserver.local", path="/")
+        response = other_actor.get(base, params={"limit": 1, "cursor": cursor})
+    assert response.status_code == 422
+    assert response.json()["detail"] == "Invalid request"
+
+
+def test_human_bearer_identity_does_not_authorize_bff_operations(lab):
+    import json
+    import time
+    import jwt
+    from cryptography.hazmat.primitives.asymmetric import rsa
+
+    http, app, _, _, org, *_ = lab
+    private = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    public = json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(private.public_key()))
+    public.update(kid="human-bearer-key", use="sig", alg="RS256")
+    app.state.oidc_verifier._fetch = lambda url: (
+        {"issuer": IDENTITY.issuer, "jwks_uri": IDENTITY.issuer + "/keys"}
+        if url.endswith("openid-configuration") else {"keys": [public]})
+    token = jwt.encode(dict(iss=IDENTITY.issuer, sub=IDENTITY.subject, azp="bff", typ="Bearer", aud="api",
+                            iat=int(time.time()), exp=int(time.time()) + 120), private,
+                       algorithm="RS256", headers={"kid": "human-bearer-key"})
+    bearer = {"Authorization": "Bearer " + token}
+    assert http.get("/api/v1/auth/me", headers=bearer).status_code == 200
+    operation = http.get(f"/api/v1/organizations/{org}/cases", headers=bearer)
+    assert operation.status_code == 401
+    assert "items" not in operation.json()
+
+
+def test_sql_injection_filters_are_literal_and_remain_organization_scoped(lab):
+    http, _, _, _, org, *_ = lab
+    login(http)
+    cases = f"/api/v1/organizations/{org}/cases"
+    alerts = f"/api/v1/organizations/{org}/alerts"
+    assert http.get(cases).json()["total"] == 3
+    assert http.get(alerts).json()["total"] == 3
+    injection = "' OR 1=1 --"
+    case_query = http.get(cases, params={"q": injection})
+    case_status = http.get(cases, params={"status": injection})
+    alert_query = http.get(alerts, params={"q": injection})
+    assert case_query.status_code == case_status.status_code == alert_query.status_code == 200
+    assert case_query.json()["total"] == case_status.json()["total"] == alert_query.json()["total"] == 0
+    assert case_query.json()["items"] == case_status.json()["items"] == alert_query.json()["items"] == []
+
+
 def test_all_operational_routes_have_explicit_permissions(lab):
     _, app, *_ = lab
     from fastapi.routing import APIRoute
@@ -357,11 +433,11 @@ def test_role_assignment_and_audit_rollback_together(lab):
     _, _, engine, uid, org, _, target, *_ = lab
     set_role(engine, uid, Role.ADMINISTRATOR)
     correlation = uuid4()
-    with pytest.raises(RuntimeError), Session(engine) as db, db.begin():
+    with pytest.raises(RuntimeError), Session(engine.api_engine) as db, db.begin():
         context = IdentityContext(uid, "human", org, IdentityState.ACTIVE, str(Role.ADMINISTRATOR))
         change_role(db, context, org, target, str(Role.AUDITOR), correlation)
         raise RuntimeError("simulated transaction failure")
-    with Session(engine) as db:
+    with Session(engine.api_engine) as db:
         assert db.get(Membership, (target, org)).role == str(Role.SOC_ANALYST)
         assert db.scalar(select(AuditLog.id).where(AuditLog.correlation_id == correlation)) is None
 
@@ -373,7 +449,7 @@ def test_deactivation_and_role_revocation_share_admin_invariant(lab):
     set_role(engine, target, Role.ADMINISTRATOR)
     def run(mode):
         try:
-            with Session(engine) as db, db.begin():
+            with Session(engine.bootstrap_engine if mode == "disable" else engine.api_engine) as db, db.begin():
                 if mode == "disable":
                     disable_identity(db, target, "human", uuid4())
                 else:

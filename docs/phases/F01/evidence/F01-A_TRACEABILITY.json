@@ -1,0 +1,1017 @@
+{
+  "date": "2026-12-05",
+  "historical_complementary_count": 74,
+  "historical": [
+    {
+      "id": "A1-001",
+      "criterion": "23 pruebas anteriores conservadas",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A1_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A1-002",
+      "criterion": "Proveedor real operativo",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A1_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A1-003",
+      "criterion": "Verificador conectado a FastAPI",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A1_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A1-004",
+      "criterion": "Endpoint protegido disponible",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A1_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A1-005",
+      "criterion": "Token de servicio real aceptado",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A1_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A1-006",
+      "criterion": "Token humano real aceptado",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A1_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A1-007",
+      "criterion": "Solicitudes anónimas rechazadas",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A1_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A1-008",
+      "criterion": "Tokens inválidos rechazados",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A1_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A1-009",
+      "criterion": "Audiencia incorrecta rechazada",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A1_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A1-010",
+      "criterion": "Configuración y secretos protegidos",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A1_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A1-011",
+      "criterion": "Despliegue reproducible",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A1_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A1-012",
+      "criterion": "Evidencia real registrada",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A1_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-001",
+      "criterion": "Las 43 pruebas anteriores continúan pasando",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-002",
+      "criterion": "Seis escenarios reales A.1 conservados",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-003",
+      "criterion": "Modelo interno persistente",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-004",
+      "criterion": "Asociación externa segura",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-005",
+      "criterion": "Organización inicial creada",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-006",
+      "criterion": "Bootstrap administrativo autorizado",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-007",
+      "criterion": "Bootstrap idempotente y concurrente",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-008",
+      "criterion": "Sesión humana real Keycloak",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-009",
+      "criterion": "Expiración de sesiones",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-010",
+      "criterion": "Logout y revocación local",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-011",
+      "criterion": "Usuario desactivado/no registrado rechazado",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-012",
+      "criterion": "Identidades de servicio persistentes",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-013",
+      "criterion": "Servicios no registrados/desactivados rechazados",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-014",
+      "criterion": "Separación humanos/servicios",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-015",
+      "criterion": "Auditoría identidad/sesiones",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-016",
+      "criterion": "Secretos protegidos",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A2-017",
+      "criterion": "Recorridos reproducibles/documentados",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A2_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-001",
+      "criterion": "Regresión 97 pruebas",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-002",
+      "criterion": "Seis escenarios reales A.1",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-003",
+      "criterion": "18 comprobaciones reales A.2",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-004",
+      "criterion": "Matriz integrada",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-005",
+      "criterion": "Autoridad PostgreSQL",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-006",
+      "criterion": "Autorización central FastAPI",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-007",
+      "criterion": "Denegación por defecto",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-008",
+      "criterion": "Recursos propios",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-009",
+      "criterion": "Aislamiento entre organizaciones",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-010",
+      "criterion": "Listados, filtros, conteos",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-011",
+      "criterion": "Asignaciones protegidas",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-012",
+      "criterion": "Escalamiento rechazado",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-013",
+      "criterion": "Revocación con misma sesión",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-014",
+      "criterion": "Servicios limitados",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-015",
+      "criterion": "Último administrador",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-016",
+      "criterion": "Auditoría de decisiones",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-017",
+      "criterion": "Recorridos reales A–F",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-018",
+      "criterion": "Secretos y Gitleaks",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-019",
+      "criterion": "Inventario de rutas",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A3-020",
+      "criterion": "Trazabilidad y cierre",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A3_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-001",
+      "criterion": "Regresión de 134 pruebas",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-002",
+      "criterion": "Regresión real A.1/A.2/A.3",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-003",
+      "criterion": "Inventario inicial",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-004",
+      "criterion": "Propietario separado",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-005",
+      "criterion": "API restringida",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-006",
+      "criterion": "Worker restringido",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-007",
+      "criterion": "Migraciones independientes",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-008",
+      "criterion": "Bootstrap delimitado",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-009",
+      "criterion": "Sin atributos admin runtime",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-010",
+      "criterion": "SET ROLE/herencia denegados",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-011",
+      "criterion": "Esquema/search_path",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-012",
+      "criterion": "Defaults seguros",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-013",
+      "criterion": "INSERT auditoría autorizado",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-014",
+      "criterion": "UPDATE auditoría rechazado",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-015",
+      "criterion": "DELETE auditoría rechazado",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-016",
+      "criterion": "TRUNCATE auditoría rechazado",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-017",
+      "criterion": "Vías directas/indirectas",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-018",
+      "criterion": "Lectura y RBAC conservados",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-019",
+      "criterion": "Atomicidad/rollback/correlación",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-020",
+      "criterion": "Worker sin administración identidad",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-021",
+      "criterion": "Durabilidad restringida",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-022",
+      "criterion": "Reproducibilidad/recuperación",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-023",
+      "criterion": "Secretos/Gitleaks",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-024",
+      "criterion": "Escenarios reales A.4",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    },
+    {
+      "id": "A4-025",
+      "criterion": "Docs y matriz completas",
+      "historical_status": "PASSED",
+      "source": "docs/phases/F01/F01-A4_ACCEPTANCE.md",
+      "current_verification": [
+        "F01-A5_TEST_RESULTS.xml",
+        "F01-A5_REAL_RESULTS.json",
+        "F01-A5_PRIVILEGES.json"
+      ],
+      "note": "Existing criterion retained; evidence may be shared and is not counted as a distinct new test."
+    }
+  ],
+  "original": [
+    {
+      "id": "F01-A-001",
+      "criterion": "Proveedor seleccionado y justificado",
+      "status": "PASSED",
+      "observed": "ADR-014 y ADR-018; proveedor único, licencia y MFA",
+      "links": "A1-002, A1-010, A1-011",
+      "limitation": "Keycloak de laboratorio; H2/start-dev"
+    },
+    {
+      "id": "F01-A-002",
+      "criterion": "Integración OIDC real",
+      "status": "PASSED",
+      "observed": "Keycloak HTTPS → PKCE → BFF → API; A1 6/6 y A2 18/18",
+      "links": "A1-003, A1-005, A1-006, A2-008",
+      "limitation": "Harness HTTP, sin frontend"
+    },
+    {
+      "id": "F01-A-003",
+      "criterion": "Validación criptográfica y semántica",
+      "status": "PASSED",
+      "observed": "Firma RS256, issuer/audience/exp/algoritmo y perfiles; JWKS/rotación simulados y tokens reales",
+      "links": "A1-008, A1-009, A2-004",
+      "limitation": "Rotación de claves del verificador simulada; no se afirma rotación real del IdP"
+    },
+    {
+      "id": "F01-A-004",
+      "criterion": "Bootstrap seguro e idempotente",
+      "status": "PASSED",
+      "observed": "CLI restringido, aprobación local, transacción, replay y concurrencia PostgreSQL",
+      "links": "A2-005, A2-006, A2-007, A4-008",
+      "limitation": "Autoridad OS local separada de RBAC empresarial"
+    },
+    {
+      "id": "F01-A-005",
+      "criterion": "Sesiones verificadas",
+      "status": "PASSED",
+      "observed": "Expiración, logout/CSRF, revocación, cuenta desactivada y reinicios reales",
+      "links": "A2-008, A2-009, A2-010, A2-011",
+      "limitation": "Logout local no revoca todos los JWT ni SSO del proveedor"
+    },
+    {
+      "id": "F01-A-006",
+      "criterion": "Servicios limitados",
+      "status": "PASSED",
+      "observed": "Client Credentials y registro local/ámbito; administración y sesión humana rechazadas",
+      "links": "A2-012, A2-013, A2-014, A3-014, A4-020",
+      "limitation": "Integraciones futuras no implementadas"
+    },
+    {
+      "id": "F01-A-007",
+      "criterion": "Matriz RBAC conectada a API",
+      "status": "PASSED",
+      "observed": "18 operaciones con dependencia central y permisos desde PostgreSQL; revocación sin fallback",
+      "links": "A3-004, A3-005, A3-006, A3-007, A3-011",
+      "limitation": "Aprovisionar/desactivar humanos se realiza por CLI local; no CRUD empresarial HTTP"
+    },
+    {
+      "id": "F01-A-008",
+      "criterion": "Autorización por recurso",
+      "status": "PASSED",
+      "observed": "Casos propios, listados, filtros y cursores vinculados al ámbito",
+      "links": "A3-008, A3-010",
+      "limitation": "Sin RLS ni certificación multi-tenant"
+    },
+    {
+      "id": "F01-A-009",
+      "criterion": "Rechazo entre organizaciones",
+      "status": "PASSED",
+      "observed": "Dos organizaciones reales de fixture; IDs y rutas ajenas 404",
+      "links": "A3-009, A3-012, A3-014",
+      "limitation": "Ámbito inicial, no aislamiento empresarial validado"
+    },
+    {
+      "id": "F01-A-010",
+      "criterion": "Roles PostgreSQL mínimos",
+      "status": "PASSED",
+      "observed": "Owner NOLOGIN; API/worker/bootstrap/migrator independientes; SQL real y defaults privados",
+      "links": "A4-004, A4-005, A4-006, A4-007, A4-009, A4-010, A4-011, A4-012",
+      "limitation": "DBA y migrator son frontera de confianza"
+    },
+    {
+      "id": "F01-A-011",
+      "criterion": "Auditoría protegida",
+      "status": "PASSED",
+      "observed": "Append autorizado, mutaciones/DDL/escalamiento rechazados y rollback sin auditoría",
+      "links": "A4-013, A4-014, A4-015, A4-016, A4-017, A4-019",
+      "limitation": "No WORM ni inmutabilidad absoluta"
+    },
+    {
+      "id": "F01-A-012",
+      "criterion": "Configuración y secretos",
+      "status": "PASSED",
+      "observed": "MFA humano obligatorio, TLS OIDC, archivos privados, errores sanitizados y Gitleaks",
+      "links": "A1-010, A2-016, A4-023",
+      "limitation": "TLS PostgreSQL productivo corresponde a F02; análisis OS Scout BLOCKED"
+    },
+    {
+      "id": "F01-A-013",
+      "criterion": "Pruebas negativas",
+      "status": "PASSED",
+      "observed": "JWT/CSRF/replay/OTP, servicios, recursos, privilegios y fallos reales",
+      "links": "A1-007, A1-008, A3-012, A4-017",
+      "limitation": "No auditoría ASVS exhaustiva"
+    },
+    {
+      "id": "F01-A-014",
+      "criterion": "Regresión existente",
+      "status": "PASSED",
+      "observed": "230 PASSED; 214 anteriores, 13 regresiones de errores y 3 nuevas pruebas HTTP de seguridad; cero fallos y omisiones",
+      "links": "A4-001",
+      "limitation": "CI remoto no ejecutado"
+    },
+    {
+      "id": "F01-A-015",
+      "criterion": "Documentación y evidencias",
+      "status": "PASSED",
+      "observed": "74 criterios conservados, 15 originales y 15 A5 trazados; hallazgos y riesgos explícitos",
+      "links": "A1-012, A2-017, A3-020, A4-025",
+      "limitation": "Cierre formal corresponde al mantenedor"
+    }
+  ],
+  "no_new_redundant_criteria": true
+}

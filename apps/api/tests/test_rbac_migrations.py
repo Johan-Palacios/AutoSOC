@@ -13,12 +13,16 @@ pytestmark = pytest.mark.skipif(not URL, reason="dedicated PostgreSQL URL requir
 
 
 def test_catalog_withdrawals_and_null_role_rollback_guard(monkeypatch):
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]/"infrastructure/f01"))
+    from database import role_url
     admin = create_engine(URL)
     schema = "rbac_migration_" + uuid4().hex
     with admin.begin() as conn:
-        conn.execute(text('CREATE SCHEMA "' + schema + '"'))
+        conn.execute(text('CREATE SCHEMA "' + schema + '" AUTHORIZATION autosoc_f01_owner'))
     url = make_url(URL).update_query_dict({"options": "-csearch_path=" + schema})
-    monkeypatch.setenv("AUTOSOC_DATABASE_URL", url.render_as_string(hide_password=False))
+    monkeypatch.setenv("AUTOSOC_MIGRATION_DATABASE_URL", role_url("migrator", admin.url.database, schema).render_as_string(hide_password=False))
     engine = create_engine(url)
     try:
         cfg = Config("alembic.ini")

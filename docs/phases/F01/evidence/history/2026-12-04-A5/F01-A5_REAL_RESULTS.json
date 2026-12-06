@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-04",
+  "method": "Real Keycloak password plus required TOTP, HTTPS BFF and restricted PostgreSQL identities; disposable schemas",
+  "steps": {
+    "A1": {
+      "exit_code": 0,
+      "seconds": 5.992,
+      "status": "PASSED"
+    },
+    "A2": {
+      "exit_code": 0,
+      "seconds": 63.747,
+      "status": "PASSED"
+    },
+    "A3_A4_A5": {
+      "exit_code": 0,
+      "seconds": 122.177,
+      "status": "PASSED"
+    }
+  },
+  "A1": {
+    "service": {
+      "status": 200,
+      "identity_type": "service"
+    },
+    "anonymous": 401,
+    "altered_signature": 401,
+    "wrong_audience": 401,
+    "human": {
+      "status": 200,
+      "identity_type": "human"
+    },
+    "id_token_as_access": 401
+  },
+  "A2": {
+    "unregistered_human": 401,
+    "bootstrap_idempotent": true,
+    "human_session": 200,
+    "session_after_api_restart": 200,
+    "specific_revocation": 401,
+    "logout": 200,
+    "after_logout": 401,
+    "absolute_expiry": 401,
+    "second_verified_administrator": true,
+    "disabled_existing_session": 401,
+    "disabled_new_login": 401,
+    "unregistered_service": 401,
+    "registered_service": 200,
+    "service_as_human_session": 401,
+    "service_bootstrap_denied": true,
+    "disabled_service": 401,
+    "wrong_audience_service": 401,
+    "audit_sanitized": true
+  },
+  "A3": {
+    "authorized_case": 200,
+    "missing_permission": 403,
+    "cross_organization": 404,
+    "other_organization_path": 404,
+    "organization_b_own_case": 200,
+    "organization_b_cross_access": 404,
+    "scoped_listing": true,
+    "limited_escalation": 403,
+    "administrator_delegation": 200,
+    "duplicate_assignment": 200,
+    "role_revoked": 200,
+    "same_session_valid": 200,
+    "case_after_revocation": 403,
+    "session_cookie_unchanged": true,
+    "auditor_read": 200,
+    "service_case": 200,
+    "service_administration": 403,
+    "service_role_assignment": 403,
+    "service_cross_access": 404,
+    "audit_correlation_and_sanitization": true
+  },
+  "A4": {
+    "authorization": {
+      "authorized_case": 200,
+      "missing_permission": 403,
+      "cross_organization": 404,
+      "other_organization_path": 404,
+      "organization_b_own_case": 200,
+      "organization_b_cross_access": 404,
+      "scoped_listing": true,
+      "limited_escalation": 403,
+      "administrator_delegation": 200,
+      "duplicate_assignment": 200,
+      "role_revoked": 200,
+      "same_session_valid": 200,
+      "case_after_revocation": 403,
+      "session_cookie_unchanged": true,
+      "auditor_read": 200,
+      "service_case": 200,
+      "service_administration": 403,
+      "service_role_assignment": 403,
+      "service_cross_access": 404,
+      "audit_correlation_and_sanitization": true
+    },
+    "database": {
+      "fastapi_backend_role": "autosoc_f01_api",
+      "bootstrap_connection_separate": true,
+      "worker_process": {
+        "processed": true,
+        "database_role": "autosoc_f01_worker"
+      },
+      "api_update": "DENIED",
+      "api_delete": "DENIED",
+      "api_truncate": "DENIED",
+      "api_set_owner": "DENIED",
+      "worker_update": "DENIED",
+      "worker_delete": "DENIED",
+      "worker_truncate": "DENIED",
+      "worker_set_owner": "DENIED",
+      "audit_preserved_after_attacks": true,
+      "rotation_old_password_rejected": true,
+      "worker_after_rotation": {
+        "processed": true,
+        "database_role": "autosoc_f01_worker"
+      },
+      "all_fixture_jobs_complete": true
+    }
+  },
+  "A5": {
+    "mfa": {
+      "reused_otp_rejected": true,
+      "missing_otp_rejected": true,
+      "wrong_otp_rejected": true,
+      "valid_otp_after_rejections": true,
+      "correct_password_temporarily_locked_after_repeated_failures": true,
+      "lockout_identity_has_no_local_registration": true
+    },
+    "other_disposable_database_checks_drained": true,
+    "keycloak_down_new_login": 503,
+    "keycloak_down_existing_local_session": 200,
+    "keycloak_down_cold_jwks": 503,
+    "api_restart_preserves_local_session": true,
+    "postgres_down_identity_and_authorization": 503,
+    "postgres_down_liveness": 200,
+    "postgres_down_readiness": 503,
+    "postgres_down_errors_sanitized_and_correlated": true,
+    "postgres_restart_preserves_session": true,
+    "wrong_database_password_no_fallback": true,
+    "recovered_authorized_operation": 200,
+    "database_revision": "0003"
+  },
+  "shared_execution": "A3 authorization, A4 restricted SQL/worker and A5 failures share the same verified API/schema fixture"
+}

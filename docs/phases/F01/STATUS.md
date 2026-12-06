@@ -1,15 +1,15 @@
 # Estado F01
 
-Actualizado el 3 de diciembre de 2026. Rama activa `main`, creada por petición del mantenedor desde `d9621b4`; base histórica F00 `bbf9704`. F01 permanece **IN_PROGRESS**.
+Actualizado el 5 de diciembre de 2026. Rama activa `main` sobre `a173125`; base histórica F00 `bbf9704`. F01 permanece **IN_PROGRESS**.
 
 | Actividad | Estado | Evidencia |
 |---|---|---|
 | Puertos de dominio y controles de salud | IN_PROGRESS | Ocho puertos y API preservados. Liveness y readiness diferenciados; readiness comprueba PostgreSQL y revisión 0003. |
 | Dependencias y TestClient | IN_PROGRESS | `uv.lock` del backend generado. `httpx2` elimina la advertencia previa. Falta el lockfile del frontend. |
-| PostgreSQL y migración | IN_PROGRESS | Base y volumen exclusivos F01. Migraciones 0001/0002/0003, drift y reversión temporal verificados. Roles operativos y protección avanzada de auditoría pendientes de A.4. |
+| PostgreSQL y migración | IN_PROGRESS | Base y volumen exclusivos F01. Migraciones 0001/0002/0003 sin drift y recuperación descartable verificada. A.4 GO: owner NOLOGIN, identidades separadas, ACL/defaults y auditoría append-only operacionales. A.5 cerrado técnicamente; TLS e infraestructura productiva pendientes de F02. |
 | Ingesta y cola | IN_PROGRESS | Implementados como servicios Python. Pruebas sobre PostgreSQL real cubren replay concurrente, rollback, workers, leases y reintentos. Falta exposición autenticada por API y recuperación tras reinicio. |
-| Permisos | IN_PROGRESS | A.3 GO: permisos PostgreSQL, 18 operaciones protegidas, ámbitos, asignación y revocación comprobados. A.4/A.5 y otros controles F01 pendientes. |
-| Identidad, sesiones y auditoría | IN_PROGRESS | A.1, A.2 y A.3 verificados: OIDC, BFF, servicios, RBAC por recurso y auditoría de decisiones. Roles PostgreSQL/protección avanzada de auditoría A.4 y A.5 pendientes. |
+| Permisos | GO técnico F01-A | A.3 GO: permisos PostgreSQL, 18 operaciones protegidas, ámbitos, asignación y revocación comprobados. A.4/A.5 verificados; otros bloques F01 pendientes. |
+| Identidad, sesiones y auditoría | GO técnico F01-A | A.1, A.2 y A.3 verificados: OIDC, BFF, servicios, RBAC por recurso y auditoría de decisiones. A.4/A.5 verificados con credenciales restringidas y MFA humano; F01-A preparada para cierre formal. |
 | Frontend | PENDING | No implementado. |
 | DevSecOps y CI | PENDING | Falta pipeline, escaneos y verificación integral. |
 | Documentación y cierre | IN_PROGRESS | Se conservan las excepciones de F00. Faltan criterios, evidencia completa y veredicto de F01. |
@@ -57,3 +57,40 @@ Por petición del mantenedor se deja **main activa**, preservando las ramas feat
 Roles mínimos PostgreSQL y protección avanzada de auditoría A.4, seguridad restante A.5 y otros bloques F01 siguen pendientes; no se declara producción ni multi-tenancy empresarial.
 
 [Informe A.3](F01-A3_REPORT.md) · [Aceptación](F01-A3_ACCEPTANCE.md) · [RBAC](evidence/RBAC_VALIDATION.md) · [Recursos](evidence/RESOURCE_AUTHORIZATION.md) · [Runbook](../../../infrastructure/f01/oidc/RBAC_RUNBOOK.md)
+
+## F01-A.4 · PostgreSQL y auditoría protegida
+
+Actualización del 3 de diciembre de 2026. **GO técnico F01-A.4, 25/25 criterios PASSED.** F01 y F01-A continúan IN_PROGRESS; no se avanza a A.5/F01-B/F02.
+
+Owner NOLOGIN, migrator independiente con SET ROLE controlado, API, worker y bootstrap con credenciales/ACL por responsabilidad. Auditoría append-only frente a roles operativos; UPDATE/DELETE/TRUNCATE y escalamiento rechazados. API conserva SELECT/INSERT de auditoría bajo RBAC por decisión del mantenedor; worker/bootstrap sólo INSERT. Sin RLS ni nuevas funciones privilegiadas.
+
+Todas las conexiones ordinarias verifican identidad real y ausencia de privilegios administrativos; no hay fallback al superusuario. Migraciones/propiedad/defaults separados de secretos. Se conserva head 0003, sin revisión vacía de ACL. HBA F01 sin trust, SCRAM-SHA-256; PostgreSQL local sigue sin TLS y sólo en loopback. Production exige verify-full.
+
+Regresión: **214 PASSED, 0 FAILED, 0 SKIPPED**, sin advertencias; incluye las 134 anteriores. A.1/A.2/A.3 reales conservan 6/18/20 comprobaciones. A.4 valida HTTP restringido, asignación/revocación, ataques de auditoría, worker real y rotación con renovación de conexiones. Gitleaks sin hallazgos en candidatos a Git.
+
+La copia privada se restauró sólo en una base descartable. Los siete registros históricos y tres jobs persistentes se conservaron. F00 mantiene cinco contenedores detenidos y dieciséis volúmenes presentes. UTF-8 original A.3 correcto, sin conversión masiva. main continúa activa sobre a173125; cambios A.4 sin commit, push ni merge.
+
+[Informe](F01-A4_REPORT.md) · [Aceptación](F01-A4_ACCEPTANCE.md) · [Permisos](evidence/DATABASE_PERMISSIONS.md) · [Auditoría](evidence/AUDIT_PROTECTION.md) · [Runbook](../../../infrastructure/f01/DATABASE_RUNBOOK.md)
+
+## F01-A.4 · Revalidación del 4 de diciembre de 2026
+
+**GO técnico confirmado, 25/25 PASSED.** Se conserva la implementación A.4 existente, sin correcciones funcionales adicionales. main sobre a173125, cambios sin commit, push ni merge.
+
+La comprobación preliminar con servicios apagados dio 64 PASSED y 150 SKIPPED. Tras iniciar únicamente PostgreSQL y Keycloak F01, regresión completa: **214 PASSED, 0 FAILED, 0 SKIPPED**, sin advertencias, 120,342 s JUnit. A.1 6/6, A.2 18/18, A.3 20/20 y escenarios A.4 satisfactorios con API/worker/bootstrap restringidos.
+
+Nueva copia privada y restauración descartable verificadas; política idempotente y migraciones sin drift. UPDATE/DELETE/TRUNCATE de auditoría rechazados; rotación del worker comprobada. Se conservan siete registros históricos, tres trabajos persistentes y los dieciséis volúmenes F00 con sus cinco servicios apagados. Los dos contenedores F01 quedan saludables; los procesos HTTP/worker de ensayo terminaron.
+
+Las evidencias anteriores se preservan en history/2026-12-03. [Registro actual](evidence/F01-A4_REVALIDATION.json) · [Informe](F01-A4_REPORT.md) · [Aceptación](F01-A4_ACCEPTANCE.md). F01/F01-A siguen IN_PROGRESS; A.5, otras fases y TLS productivo PostgreSQL permanecen pendientes.
+
+
+## F01-A.5 · Consolidación del 5 de diciembre de 2026
+
+**F01-A.5 GO técnico (15/15). F01-A integral GO técnico, preparada para cierre formal. F01 general IN_PROGRESS.** Se mantienen los 15 originales y los 74 complementarios aprobados, sin sustituir requisitos.
+
+Revalidación: **230 PASSED, 0 FAILED, 0 SKIPPED**, 146,682 s JUnit (146,69 s en la salida de pytest); se preservan las 214 pruebas previas y las 13 regresiones de errores, con tres nuevos casos HTTP. Harness OIDC/seguridad separados: A1 seis observaciones, A2 dieciocho, A3 veinte y A4 quince campos de base/proceso (no quince escenarios independientes); el recorrido integrado A3/A4/A5 pasó y sus resultados repetidos no se suman. Inventario actualizado: 26 operaciones API, 34 método/ruta, 18 protegidas, cero sin clasificar; cada ruta incluye Origin, exposición pública, justificación y restricción de producción. Swagger/OpenAPI/ReDoc permanecen públicos por defecto en la configuración actual y deben restringirse antes de producción.
+
+Corregidos 503/correlación de identidad, MFA humano obligatorio, dos dependencias con avisos, pool de limpieza tras reinicio e inventario. Las pruebas dirigidas demuestran que un bearer humano no sustituye sesión BFF, cursores entre actores son rechazados, filtros SQL adversariales no amplían resultados y proyecciones de identidad omiten credenciales. El intento inicial integral FAILED y el fallo offline por caché incompleta se conservan; sus repeticiones pasan. Cero hallazgos bloqueantes abiertos. Docker Scout de imágenes BLOCKED por sesión Docker Hub; no se presenta como un resultado satisfactorio. Python y secretos sí se analizan; CI remoto no se ejecutó.
+
+F00 conserva CONDITIONAL GO 17/20, cinco contenedores apagados y dieciséis volúmenes. Siete registros históricos y tres trabajos persistentes intactos; fixtures limpios y servicios F01 saludables. TLS PG productivo va a F02 según V14; permanecen límites de laboratorio y otros bloques F01.
+
+main continúa sobre a173125, sin commits, push ni merge. No se inició F01-B. [Informe A5](F01-A5_REPORT.md) · [Aceptación original](F01-A_ACCEPTANCE.md) · [Validación](evidence/SECURITY_VALIDATION.md) · [Runbook](../../../infrastructure/f01/SECURITY_RUNBOOK.md).

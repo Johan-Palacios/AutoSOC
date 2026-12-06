@@ -40,14 +40,87 @@ def request(opener, url, data=None, token=None):
 
 
 class LoginForm(HTMLParser):
-    action = None
+    def __init__(self):
+        super().__init__()
+        self.action = None
+        self.fields = {}
+        self._active = False
+
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
-        if tag == "form" and values.get("id") == "kc-form-login":
+        if tag == "form" and values.get("id", "").startswith("kc-"):
             self.action = values.get("action")
+            self._active = True
+        if tag == "input" and self._active and values.get("name"):
+            self.fields[values["name"]] = values.get("value", "")
+
+    def handle_endtag(self, tag):
+        if tag == "form":
+            self._active = False
 
 
-def human_token(opener, credentials):
+MFA_RUNTIME = None
+
+
+def configure_mfa(runtime):
+    global MFA_RUNTIME
+    MFA_RUNTIME = Path(runtime)
+
+
+def mfa_code(username, secret=None):
+    """A client-side test authenticator; the IdP alone validates second factors."""
+    import pyotp
+    if MFA_RUNTIME is None:
+        raise RuntimeError("MFA test runtime not configured")
+    path = MFA_RUNTIME / "mfa.json"
+    records = json.loads(path.read_text()) if path.exists() else {}
+    item = records.setdefault(username, {})
+    if secret:
+        item["secret"] = secret.replace(" ", "")
+    if "secret" not in item:
+        raise RuntimeError("Synthetic OTP credential has not been enrolled")
+    counter = int(time.time()) // 30
+    if counter <= item.get("last_counter", -1):
+        delay = (item["last_counter"] + 1) * 30 - time.time() + 0.2
+        time.sleep(max(0, delay))
+        counter = int(time.time()) // 30
+    item["last_counter"] = counter
+    temporary = path.with_suffix(".new")
+    temporary.write_text(json.dumps(records))
+    temporary.chmod(0o600)
+    temporary.replace(path)
+    return pyotp.TOTP(item["secret"], digits=6, interval=30, digest=hashlib.sha256).at(counter * 30)
+
+
+def complete_login(opener, status, html, credentials, otp_probe=None):
+    """Handle the existing Keycloak forms, including supported OTP enrollment."""
+    for _ in range(5):
+        form = LoginForm()
+        form.feed(html)
+        if status != 200 or not form.action:
+            return status, html
+        target = urlsplit(form.action)
+        if target.scheme != "https" or target.netloc != "localhost:58443":
+            raise RuntimeError("Identity form origin mismatch")
+        if "username" in form.fields:
+            data = {"username": credentials["username"], "password": credentials["password"], "credentialId": ""}
+        elif "totpSecret" in form.fields:
+            data = dict(form.fields)
+            data.update(totp=mfa_code(credentials["username"], base64.b32encode(form.fields["totpSecret"].encode()).decode()),
+                        userLabel="Synthetic laboratory authenticator")
+        elif "otp" in form.fields:
+            if otp_probe is not None:
+                status, html = otp_probe(opener, form.action)
+                otp_probe = None
+                continue
+            data = {"otp": mfa_code(credentials["username"])}
+        else:
+            return status, html
+        status, html = request(opener, form.action, data)
+    raise RuntimeError("Identity flow exceeded its bounded form transitions")
+
+
+def human_token(opener, credentials, *, otp_probe=None):
     state = secrets.token_urlsafe(32)
     verifier = secrets.token_urlsafe(48)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
@@ -78,7 +151,7 @@ def human_token(opener, credentials):
             target = urlsplit(form.action)
             if target.scheme != "https" or target.netloc != "localhost:58443":
                 raise RuntimeError("human login form origin mismatch")
-            request(opener,form.action,{"username":credentials["username"],"password":credentials["password"],"credentialId":""})
+            complete_login(opener,status,html,credentials,otp_probe)
             if not Callback.code or Callback.received_state != state:
                 raise RuntimeError("authorization callback invalid")
             status, body = request(opener, ISSUER+"/protocol/openid-connect/token",{
@@ -93,6 +166,7 @@ def human_token(opener, credentials):
 
 
 def verify(runtime):
+    configure_mfa(runtime)
     context = ssl.create_default_context(cafile=str(runtime/"ca.pem"))
     opener = build_opener(HTTPSHandler(context=context),HTTPCookieProcessor(http.cookiejar.CookieJar()))
     credentials = json.loads((runtime/"secrets.json").read_text())

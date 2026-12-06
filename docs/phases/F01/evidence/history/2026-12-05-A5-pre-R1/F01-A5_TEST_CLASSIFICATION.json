@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-05",
+  "exclusive_scope_counts": {
+    "no PostgreSQL": 77,
+    "PostgreSQL-marked scope": 150
+  },
+  "overlapping_categories": {
+    "unit": "test_access, test_contracts, configuration and crypto verifier tests",
+    "HTTP": "test_health, test_auth_http, test_sessions_http, test_rbac_http, test_identity_failures",
+    "simulated_OIDC": "RSA/JWKS fixtures and simulated BFF exchanges; not real Keycloak",
+    "real_Keycloak": "Separate F01-A5_REAL_RESULTS.json HTTP user-agent over verified HTTPS",
+    "concurrency": "PostgreSQL bootstrap, replay, lease fencing and last-administrator tests",
+    "privileges": "test_database_security plus direct F01-A5_PRIVILEGES.json",
+    "negative": "Invalid JWT/CSRF/sessions/organizations/roles, SQL mutations, OTP and failure paths"
+  },
+  "note": "Categories overlap; never sum overlapping category labels as independent tests."
+}

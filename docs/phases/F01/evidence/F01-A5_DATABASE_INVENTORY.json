@@ -1,0 +1,2202 @@
+{
+  "policy_version": 1,
+  "expected": {
+    "api": {
+      "SELECT": [
+        "organizations",
+        "users",
+        "memberships",
+        "service_identities",
+        "security_alerts",
+        "incidents",
+        "audit_log",
+        "identity_roles",
+        "identity_permissions",
+        "identity_role_grants",
+        "login_attempts",
+        "user_sessions",
+        "alembic_version"
+      ],
+      "INSERT": [
+        "login_attempts",
+        "user_sessions",
+        "audit_log"
+      ],
+      "UPDATE": {
+        "memberships": [
+          "role"
+        ],
+        "login_attempts": [
+          "consumed_at",
+          "verifier_ciphertext"
+        ],
+        "user_sessions": [
+          "last_seen_at",
+          "revoked_at"
+        ]
+      }
+    },
+    "worker": {
+      "SELECT": [
+        "durable_jobs",
+        "outbox_events"
+      ],
+      "INSERT": [
+        "audit_log"
+      ],
+      "UPDATE": {
+        "durable_jobs": [
+          "state",
+          "attempts",
+          "due_at",
+          "lease_until",
+          "lease_token",
+          "last_error"
+        ]
+      }
+    },
+    "bootstrap": {
+      "SELECT": [
+        "organizations",
+        "users",
+        "memberships",
+        "service_identities",
+        "identity_roles",
+        "identity_permissions",
+        "identity_role_grants",
+        "bootstrap_state",
+        "user_sessions",
+        "alembic_version"
+      ],
+      "INSERT": [
+        "organizations",
+        "users",
+        "memberships",
+        "service_identities",
+        "identity_roles",
+        "identity_permissions",
+        "identity_role_grants",
+        "bootstrap_state",
+        "audit_log"
+      ],
+      "UPDATE": {
+        "users": [
+          "active",
+          "updated_at"
+        ],
+        "service_identities": [
+          "active",
+          "updated_at"
+        ],
+        "user_sessions": [
+          "revoked_at"
+        ]
+      }
+    }
+  },
+  "audit_reader_connection": "shared API + RBAC",
+  "after": {
+    "server": [
+      {
+        "version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+        "current_database": "autosoc_f01",
+        "current_user": "autosoc_f01",
+        "session_user": "autosoc_f01",
+        "ssl": "off",
+        "password_encryption": "scram-sha-256",
+        "search_path": "\"$user\", public"
+      }
+    ],
+    "roles": [
+      {
+        "rolname": "autosoc_f01",
+        "rolsuper": true,
+        "rolinherit": true,
+        "rolcreaterole": true,
+        "rolcreatedb": true,
+        "rolcanlogin": true,
+        "rolreplication": true,
+        "rolbypassrls": true
+      },
+      {
+        "rolname": "autosoc_f01_api",
+        "rolsuper": false,
+        "rolinherit": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": true,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "autosoc_f01_bootstrap",
+        "rolsuper": false,
+        "rolinherit": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": true,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "autosoc_f01_migrator",
+        "rolsuper": false,
+        "rolinherit": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": true,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "autosoc_f01_owner",
+        "rolsuper": false,
+        "rolinherit": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "autosoc_f01_worker",
+        "rolsuper": false,
+        "rolinherit": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": true,
+        "rolreplication": false,
+        "rolbypassrls": false
+      }
+    ],
+    "memberships": [
+      {
+        "role": "autosoc_f01_owner",
+        "member": "autosoc_f01_migrator",
+        "admin_option": false,
+        "inherit_option": false,
+        "set_option": true
+      }
+    ],
+    "database": [
+      {
+        "datname": "autosoc_f01",
+        "owner": "autosoc_f01_owner",
+        "datacl": [
+          "autosoc_f01_owner=CTc/autosoc_f01_owner",
+          "autosoc_f01_api=c/autosoc_f01_owner",
+          "autosoc_f01_worker=c/autosoc_f01_owner",
+          "autosoc_f01_migrator=c/autosoc_f01_owner",
+          "autosoc_f01_bootstrap=c/autosoc_f01_owner"
+        ]
+      }
+    ],
+    "schemas": [
+      {
+        "nspname": "public",
+        "owner": "autosoc_f01_owner",
+        "nspacl": [
+          "autosoc_f01_owner=UC/autosoc_f01_owner",
+          "autosoc_f01_api=U/autosoc_f01_owner",
+          "autosoc_f01_worker=U/autosoc_f01_owner",
+          "autosoc_f01_migrator=U/autosoc_f01_owner",
+          "autosoc_f01_bootstrap=U/autosoc_f01_owner"
+        ]
+      }
+    ],
+    "objects": [
+      {
+        "relname": "alembic_version",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_api=r/autosoc_f01_owner",
+          "autosoc_f01_bootstrap=r/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "alembic_version_pkc",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "audit_log",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_api=ar/autosoc_f01_owner",
+          "autosoc_f01_worker=a/autosoc_f01_owner",
+          "autosoc_f01_bootstrap=a/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "audit_log_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "bootstrap_state",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_bootstrap=ar/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "bootstrap_state_id_seq",
+        "relkind": "S",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=rwU/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "bootstrap_state_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "branches",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "branches_organization_id_name_key",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "branches_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "durable_jobs",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_worker=r/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "durable_jobs_event_id_key",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "durable_jobs_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "identity_permissions",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_api=r/autosoc_f01_owner",
+          "autosoc_f01_bootstrap=ar/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "identity_permissions_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "identity_role_grants",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_api=r/autosoc_f01_owner",
+          "autosoc_f01_bootstrap=ar/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "identity_role_grants_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "identity_roles",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_api=r/autosoc_f01_owner",
+          "autosoc_f01_bootstrap=ar/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "identity_roles_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "incidents",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_api=r/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "incidents_alert_id_key",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "incidents_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "ix_audit_log_organization_id",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "ix_branches_organization_id",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "ix_durable_jobs_state",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "ix_incidents_organization_id",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "ix_login_attempts_expires_at",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "ix_security_alerts_organization_id",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "ix_user_sessions_expires_at",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "ix_user_sessions_user_id",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "login_attempts",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_api=ar/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "login_attempts_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "memberships",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_api=r/autosoc_f01_owner",
+          "autosoc_f01_bootstrap=ar/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "memberships_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "organizations",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_api=r/autosoc_f01_owner",
+          "autosoc_f01_bootstrap=ar/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "organizations_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "outbox_events",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_worker=r/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "outbox_events_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "security_alerts",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_api=r/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "security_alerts_organization_id_source_id_key",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "security_alerts_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "service_identities",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_api=r/autosoc_f01_owner",
+          "autosoc_f01_bootstrap=ar/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "service_identities_issuer_subject_key",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "service_identities_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "user_sessions",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_api=ar/autosoc_f01_owner",
+          "autosoc_f01_bootstrap=r/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "user_sessions_id_key",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "user_sessions_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "users",
+        "relkind": "r",
+        "owner": "autosoc_f01_owner",
+        "relacl": [
+          "autosoc_f01_owner=arwdDxtm/autosoc_f01_owner",
+          "autosoc_f01_api=r/autosoc_f01_owner",
+          "autosoc_f01_bootstrap=ar/autosoc_f01_owner"
+        ]
+      },
+      {
+        "relname": "users_issuer_subject_key",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      },
+      {
+        "relname": "users_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01_owner",
+        "relacl": null
+      }
+    ],
+    "defaults": [
+      {
+        "creator": "autosoc_f01_owner",
+        "schema": "-",
+        "defaclobjtype": "f",
+        "defaclacl": [
+          "autosoc_f01_owner=X/autosoc_f01_owner"
+        ]
+      },
+      {
+        "creator": "autosoc_f01_owner",
+        "schema": "-",
+        "defaclobjtype": "T",
+        "defaclacl": [
+          "autosoc_f01_owner=U/autosoc_f01_owner"
+        ]
+      }
+    ],
+    "routines": [],
+    "hba": [
+      {
+        "line_number": 117,
+        "type": "local",
+        "database": [
+          "all"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": null,
+        "auth_method": "scram-sha-256",
+        "error": null
+      },
+      {
+        "line_number": 119,
+        "type": "host",
+        "database": [
+          "all"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": "127.0.0.1",
+        "auth_method": "scram-sha-256",
+        "error": null
+      },
+      {
+        "line_number": 121,
+        "type": "host",
+        "database": [
+          "all"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": "::1",
+        "auth_method": "scram-sha-256",
+        "error": null
+      },
+      {
+        "line_number": 124,
+        "type": "local",
+        "database": [
+          "replication"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": null,
+        "auth_method": "scram-sha-256",
+        "error": null
+      },
+      {
+        "line_number": 125,
+        "type": "host",
+        "database": [
+          "replication"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": "127.0.0.1",
+        "auth_method": "scram-sha-256",
+        "error": null
+      },
+      {
+        "line_number": 126,
+        "type": "host",
+        "database": [
+          "replication"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": "::1",
+        "auth_method": "scram-sha-256",
+        "error": null
+      },
+      {
+        "line_number": 128,
+        "type": "host",
+        "database": [
+          "all"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": "all",
+        "auth_method": "scram-sha-256",
+        "error": null
+      }
+    ],
+    "tls": [
+      {
+        "ssl": false,
+        "version": null,
+        "cipher": null
+      }
+    ],
+    "audit_snapshot": [
+      {
+        "rows": 7,
+        "digest": "9782842aeefef1a30c839d3ed0f62407"
+      }
+    ],
+    "jobs_snapshot": [
+      {
+        "rows": 3,
+        "digest": "4c0ec947d6953a45495616466bcddb1f"
+      }
+    ],
+    "revision": [
+      {
+        "version_num": "0003"
+      }
+    ]
+  },
+  "effective": {
+    "api": {
+      "database": {
+        "connect": true,
+        "create": false,
+        "temporary": false
+      },
+      "tables": {
+        "organizations": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "branches": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "users": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "memberships": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": [
+            "role"
+          ]
+        },
+        "service_identities": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "security_alerts": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "incidents": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "outbox_events": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "durable_jobs": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "audit_log": {
+          "SELECT": true,
+          "INSERT": true,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "identity_roles": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "identity_permissions": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "identity_role_grants": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "bootstrap_state": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "login_attempts": {
+          "SELECT": true,
+          "INSERT": true,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": [
+            "verifier_ciphertext",
+            "consumed_at"
+          ]
+        },
+        "user_sessions": {
+          "SELECT": true,
+          "INSERT": true,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": [
+            "last_seen_at",
+            "revoked_at"
+          ]
+        },
+        "alembic_version": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        }
+      }
+    },
+    "worker": {
+      "database": {
+        "connect": true,
+        "create": false,
+        "temporary": false
+      },
+      "tables": {
+        "organizations": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "branches": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "users": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "memberships": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "service_identities": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "security_alerts": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "incidents": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "outbox_events": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "durable_jobs": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": [
+            "state",
+            "attempts",
+            "due_at",
+            "lease_until",
+            "lease_token",
+            "last_error"
+          ]
+        },
+        "audit_log": {
+          "SELECT": false,
+          "INSERT": true,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "identity_roles": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "identity_permissions": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "identity_role_grants": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "bootstrap_state": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "login_attempts": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "user_sessions": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "alembic_version": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        }
+      }
+    },
+    "migrator": {
+      "database": {
+        "connect": true,
+        "create": false,
+        "temporary": false
+      },
+      "tables": {
+        "organizations": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "branches": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "users": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "memberships": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "service_identities": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "security_alerts": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "incidents": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "outbox_events": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "durable_jobs": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "audit_log": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "identity_roles": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "identity_permissions": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "identity_role_grants": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "bootstrap_state": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "login_attempts": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "user_sessions": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "alembic_version": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        }
+      }
+    },
+    "bootstrap": {
+      "database": {
+        "connect": true,
+        "create": false,
+        "temporary": false
+      },
+      "tables": {
+        "organizations": {
+          "SELECT": true,
+          "INSERT": true,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "branches": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "users": {
+          "SELECT": true,
+          "INSERT": true,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": [
+            "active",
+            "updated_at"
+          ]
+        },
+        "memberships": {
+          "SELECT": true,
+          "INSERT": true,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "service_identities": {
+          "SELECT": true,
+          "INSERT": true,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": [
+            "active",
+            "updated_at"
+          ]
+        },
+        "security_alerts": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "incidents": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "outbox_events": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "durable_jobs": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "audit_log": {
+          "SELECT": false,
+          "INSERT": true,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "identity_roles": {
+          "SELECT": true,
+          "INSERT": true,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "identity_permissions": {
+          "SELECT": true,
+          "INSERT": true,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "identity_role_grants": {
+          "SELECT": true,
+          "INSERT": true,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "bootstrap_state": {
+          "SELECT": true,
+          "INSERT": true,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "login_attempts": {
+          "SELECT": false,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        },
+        "user_sessions": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": [
+            "revoked_at"
+          ]
+        },
+        "alembic_version": {
+          "SELECT": true,
+          "INSERT": false,
+          "UPDATE": false,
+          "DELETE": false,
+          "TRUNCATE": false,
+          "REFERENCES": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "update_columns": []
+        }
+      }
+    }
+  },
+  "before": {
+    "identity": [
+      {
+        "version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+        "current_database": "autosoc_f01",
+        "current_user": "autosoc_f01",
+        "session_user": "autosoc_f01",
+        "ssl": "off",
+        "password_encryption": "scram-sha-256"
+      }
+    ],
+    "roles": [
+      {
+        "rolname": "autosoc_f01",
+        "rolsuper": true,
+        "rolinherit": true,
+        "rolcreaterole": true,
+        "rolcreatedb": true,
+        "rolcanlogin": true,
+        "rolreplication": true,
+        "rolbypassrls": true
+      },
+      {
+        "rolname": "pg_checkpoint",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_create_subscription",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_database_owner",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_execute_server_program",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_maintain",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_monitor",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_read_all_data",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_read_all_settings",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_read_all_stats",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_read_server_files",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_signal_backend",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_stat_scan_tables",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_use_reserved_connections",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_write_all_data",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "pg_write_server_files",
+        "rolsuper": false,
+        "rolinherit": true,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolcanlogin": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      }
+    ],
+    "memberships": [
+      {
+        "role": "pg_read_all_settings",
+        "member": "pg_monitor",
+        "admin_option": false,
+        "inherit_option": true,
+        "set_option": true
+      },
+      {
+        "role": "pg_read_all_stats",
+        "member": "pg_monitor",
+        "admin_option": false,
+        "inherit_option": true,
+        "set_option": true
+      },
+      {
+        "role": "pg_stat_scan_tables",
+        "member": "pg_monitor",
+        "admin_option": false,
+        "inherit_option": true,
+        "set_option": true
+      }
+    ],
+    "objects": [
+      {
+        "nspname": "public",
+        "relname": "alembic_version",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "alembic_version_pkc",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "audit_log",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "audit_log_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "bootstrap_state",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "bootstrap_state_id_seq",
+        "relkind": "S",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "bootstrap_state_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "branches",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "branches_organization_id_name_key",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "branches_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "durable_jobs",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "durable_jobs_event_id_key",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "durable_jobs_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "identity_permissions",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "identity_permissions_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "identity_role_grants",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "identity_role_grants_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "identity_roles",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "identity_roles_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "incidents",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "incidents_alert_id_key",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "incidents_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "ix_audit_log_organization_id",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "ix_branches_organization_id",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "ix_durable_jobs_state",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "ix_incidents_organization_id",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "ix_login_attempts_expires_at",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "ix_security_alerts_organization_id",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "ix_user_sessions_expires_at",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "ix_user_sessions_user_id",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "login_attempts",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "login_attempts_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "memberships",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "memberships_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "organizations",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "organizations_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "outbox_events",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "outbox_events_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "security_alerts",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "security_alerts_organization_id_source_id_key",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "security_alerts_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "service_identities",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "service_identities_issuer_subject_key",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "service_identities_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "user_sessions",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "user_sessions_id_key",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "user_sessions_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "users",
+        "relkind": "r",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "users_issuer_subject_key",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      },
+      {
+        "nspname": "public",
+        "relname": "users_pkey",
+        "relkind": "i",
+        "owner": "autosoc_f01",
+        "relacl": null
+      }
+    ],
+    "defaults": [],
+    "hba": [
+      {
+        "line_number": 117,
+        "type": "local",
+        "database": [
+          "all"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": null,
+        "auth_method": "trust",
+        "error": null
+      },
+      {
+        "line_number": 119,
+        "type": "host",
+        "database": [
+          "all"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": "127.0.0.1",
+        "auth_method": "trust",
+        "error": null
+      },
+      {
+        "line_number": 121,
+        "type": "host",
+        "database": [
+          "all"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": "::1",
+        "auth_method": "trust",
+        "error": null
+      },
+      {
+        "line_number": 124,
+        "type": "local",
+        "database": [
+          "replication"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": null,
+        "auth_method": "trust",
+        "error": null
+      },
+      {
+        "line_number": 125,
+        "type": "host",
+        "database": [
+          "replication"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": "127.0.0.1",
+        "auth_method": "trust",
+        "error": null
+      },
+      {
+        "line_number": 126,
+        "type": "host",
+        "database": [
+          "replication"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": "::1",
+        "auth_method": "trust",
+        "error": null
+      },
+      {
+        "line_number": 128,
+        "type": "host",
+        "database": [
+          "all"
+        ],
+        "user_name": [
+          "all"
+        ],
+        "address": "all",
+        "auth_method": "scram-sha-256",
+        "error": null
+      }
+    ],
+    "audit_snapshot": [
+      {
+        "rows": 7,
+        "digest": "9782842aeefef1a30c839d3ed0f62407"
+      }
+    ],
+    "jobs_snapshot": [
+      {
+        "rows": 3,
+        "digest": "4c0ec947d6953a45495616466bcddb1f"
+      }
+    ]
+  },
+  "historical_audit_preserved": true,
+  "existing_jobs_preserved": true,
+  "secret_files": [
+    {
+      "name": "api.url",
+      "mode": "0o600"
+    },
+    {
+      "name": "worker.url",
+      "mode": "0o600"
+    },
+    {
+      "name": "migrator.url",
+      "mode": "0o600"
+    },
+    {
+      "name": "bootstrap.url",
+      "mode": "0o600"
+    }
+  ],
+  "phase_revalidation": {
+    "date": "2026-12-05",
+    "audit_rows": 7,
+    "durable_job_rows": 3,
+    "historical_audit_preserved": true,
+    "existing_jobs_preserved": true,
+    "alembic_revision": "0003",
+    "scope": "read-only current F01 database inventory after disposable A5 harnesses"
+  }
+}

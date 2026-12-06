@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-05",
+  "status": "PASSED",
+  "source_fingerprint": "69 source/manifest/tool paths SHA-256 rechecked",
+  "utf8_files": [
+    "docs/phases/F01/F01-A5_REPORT.md",
+    "docs/phases/F01/F01-A5_ACCEPTANCE.md",
+    "docs/phases/F01/F01-A_REPORT.md",
+    "docs/phases/F01/F01-A_ACCEPTANCE.md",
+    "docs/phases/F01/STATUS.md",
+    "docs/phases/F01/evidence/SECURITY_VALIDATION.md"
+  ],
+  "json_xml": "PASSED",
+  "local_markdown_links": "PASSED",
+  "git_diff_check": "PASSED",
+  "staged_changes": false,
+  "head_unchanged": true,
+  "branch": "main",
+  "head": "a1731250a370026759c28657af4aa2bd672ef427",
+  "private_runtime_ignored": true,
+  "acceptance_rows": 15,
+  "finding_detail_records": 6,
+  "route_records": 34,
+  "errors": []
+}

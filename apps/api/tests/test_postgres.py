@@ -29,12 +29,27 @@ def db():
         dbapi_connection.commit()
 
     Base.metadata.create_all(engine)
+    from autosoc.database_policy import apply_policy
+    from autosoc.database import runtime_engine
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]/"infrastructure/f01"))
+    from database import role_url
+    with engine.begin() as conn:
+        apply_policy(conn, schema)
+    engine.api_url = role_url("api", engine.url.database, schema)
+    engine.api_engine = runtime_engine(engine.api_url, "api")
+    engine.worker_engine = runtime_engine(role_url("worker", engine.url.database, schema), "worker")
+    engine.bootstrap_engine = runtime_engine(role_url("bootstrap", engine.url.database, schema), "bootstrap")
     organization = uuid4()
     with Session(engine) as session, session.begin():
         session.add(Organization(id=organization, name="test"))
     try:
         yield engine, organization
     finally:
+        engine.api_engine.dispose()
+        engine.worker_engine.dispose()
+        engine.bootstrap_engine.dispose()
         engine.dispose()
         with admin.begin() as connection:
             connection.execute(text(f'DROP SCHEMA "{schema}" CASCADE'))
@@ -62,7 +77,7 @@ def test_workers_cannot_claim_same_job(db):
     with Session(engine) as session, session.begin():
         ingest(session, organization, "workers", "HIGH", "P1", uuid4(), "test")
     def take(_):
-        with Session(engine) as session, session.begin():
+        with Session(engine.worker_engine) as session, session.begin():
             return claim(session)
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(take, range(2)))
@@ -75,11 +90,11 @@ def test_lease_fencing_and_recovery(db):
     engine, organization = db
     with Session(engine) as session, session.begin():
         ingest(session, organization, "lease", "HIGH", "P1", uuid4(), "test")
-    with Session(engine) as session, session.begin():
+    with Session(engine.worker_engine) as session, session.begin():
         old = claim(session)
         job = session.get(DurableJob, old[0])
         job.lease_until = datetime.now(timezone.utc) - timedelta(seconds=1)
-    with Session(engine) as session, session.begin():
+    with Session(engine.worker_engine) as session, session.begin():
         new = claim(session)
         assert new[0] == old[0] and new[1] != old[1]
         assert not finish(session, *old)

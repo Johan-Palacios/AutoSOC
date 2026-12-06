@@ -17,7 +17,7 @@ class IdempotencyConflict(Exception):
 
 def audit(session: Session, organization: UUID, actor: str, action: str, resource: UUID,
           correlation: UUID, result: str = "success", reason: str | None = None, actor_type: str = "service") -> None:
-    session.add(AuditLog(id=uuid4(), actor_id=actor, actor_type=actor_type, organization_id=organization,
+    session.execute(insert(AuditLog.__table__).values(id=uuid4(), actor_id=actor, actor_type=actor_type, organization_id=organization,
                          action=action, resource_id=resource, result=result,
                          correlation_id=correlation, reason=reason))
 

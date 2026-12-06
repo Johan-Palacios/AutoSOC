@@ -1,0 +1,266 @@
+{
+  "date": "2026-12-04",
+  "timezone": "America/Guatemala",
+  "steps": {
+    "backup": {
+      "status": "PASSED",
+      "seconds": 1.253,
+      "exit_code": 0
+    },
+    "restore": {
+      "status": "PASSED",
+      "seconds": 2.469,
+      "exit_code": 0
+    },
+    "pytest": {
+      "status": "PASSED",
+      "seconds": 127.325,
+      "exit_code": 0
+    },
+    "database": {
+      "status": "PASSED",
+      "seconds": 4.754,
+      "exit_code": 0
+    },
+    "A1": {
+      "status": "PASSED",
+      "seconds": 6.555,
+      "exit_code": 0
+    },
+    "A2": {
+      "status": "PASSED",
+      "seconds": 29.006,
+      "exit_code": 0
+    },
+    "A3": {
+      "status": "PASSED",
+      "seconds": 18.516,
+      "exit_code": 0
+    },
+    "A4": {
+      "status": "PASSED",
+      "seconds": 18.984,
+      "exit_code": 0
+    },
+    "inventory": {
+      "status": "PASSED",
+      "seconds": 1.757,
+      "exit_code": 0
+    }
+  },
+  "before_preserved": {
+    "audit": true,
+    "jobs": true
+  },
+  "restoration": {
+    "restoration": "PASSED",
+    "data_preserved": true,
+    "policy_reapplication": true
+  },
+  "pytest": {
+    "tests": "214",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "120.342"
+  },
+  "persistent_data_preserved": {
+    "audit": true,
+    "jobs": true
+  },
+  "real_checks": {
+    "A1": 6,
+    "A2": 18,
+    "A3": 20,
+    "A4_authorization": 20,
+    "A4_database": 15
+  },
+  "branch": "main",
+  "base": "a1731250a370026759c28657af4aa2bd672ef427",
+  "verdict": "GO",
+  "acceptance": {
+    "PASSED": 25,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0
+  },
+  "current_phase_states": {
+    "F01": "IN_PROGRESS",
+    "F01-A": "IN_PROGRESS"
+  },
+  "plan_mode_preflight": {
+    "PASSED": 64,
+    "SKIPPED": 150,
+    "reason": "PostgreSQL and Keycloak were stopped; superseded by complete real regression"
+  },
+  "commit_push_merge_performed": false,
+  "dependencies_or_public_api_changed": false,
+  "runtime_code_fixes_required": false,
+  "backup": {
+    "original_dump_bytes": 34224,
+    "new_dump_bytes": 44605,
+    "new_backup_private": true,
+    "restoration_target": "disposable database only"
+  },
+  "archived_evidence": {
+    "F01-A4_DATABASE_RESULTS.json": {
+      "sha256": "aacdc7feb3db349217ae58b2ae11824f5b40bfcdfd75eab11dd73fc21554103c"
+    },
+    "F01-A4_ENCODING.json": {
+      "sha256": "b59359699662d006b81fb56744b62c1005f1aca502a1058fceb81d890f3bac70"
+    },
+    "F01-A4_FILE_INVENTORY.json": {
+      "sha256": "9464df5e9d779e7cc9e69638a50946c84560c4c9d2dc0e15867dbcc674e0acc6"
+    },
+    "F01-A4_PRIVILEGE_MATRIX.json": {
+      "sha256": "8e970872554996333dc6b3cf1d5103da7a3658413f63182dba42596d6bea1a50"
+    },
+    "F01-A4_REAL_RESULTS.json": {
+      "sha256": "f84a4d5c65c47318cea8bf2a345635579d49d4ce69bc4c30b5c61ac9050370a6"
+    },
+    "F01-A4_TEST_RESULTS.xml": {
+      "sha256": "75287a248fe4b1f070ccaba66ead0cdfc10786d9dba1b5cd6a89f316582d92c0"
+    }
+  },
+  "services": {
+    "autosoc-f01-postgres-1": {
+      "state": "running",
+      "health": "healthy",
+      "port_bindings": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55433"
+          }
+        ]
+      }
+    },
+    "autosoc-f01-oidc-keycloak-1": {
+      "state": "running",
+      "health": "healthy",
+      "port_bindings": {
+        "8443/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "58443"
+          }
+        ]
+      }
+    }
+  },
+  "resources": {
+    "docker_stats": [
+      {
+        "BlockIO": "93.4MB / 127MB",
+        "CPUPerc": "0.00%",
+        "Container": "autosoc-f01-postgres-1",
+        "ID": "0d252b8381e8",
+        "MemPerc": "12.10%",
+        "MemUsage": "92.94MiB / 768MiB",
+        "Name": "autosoc-f01-postgres-1",
+        "NetIO": "22MB / 12.3MB",
+        "PIDs": "6"
+      },
+      {
+        "BlockIO": "260MB / 1.49MB",
+        "CPUPerc": "9.78%",
+        "Container": "autosoc-f01-oidc-keycloak-1",
+        "ID": "1ac7976b751b",
+        "MemPerc": "39.91%",
+        "MemUsage": "817.5MiB / 2GiB",
+        "Name": "autosoc-f01-oidc-keycloak-1",
+        "NetIO": "260kB / 1.07MB",
+        "PIDs": "67"
+      }
+    ],
+    "wsl_memory_kib": {
+      "MemTotal": 20170388,
+      "MemAvailable": 17539008
+    },
+    "wsl_free_bytes": 206768017408,
+    "c_first_observed_free_bytes": 142910218240,
+    "c_final_free_bytes": 141543936000
+  },
+  "F00": {
+    "containers": [
+      {
+        "name": "autosoc-f00-wazuh.manager-1",
+        "state": "exited"
+      },
+      {
+        "name": "autosoc-f00-wazuh.dashboard-1",
+        "state": "exited"
+      },
+      {
+        "name": "autosoc-f00-wazuh.indexer-1",
+        "state": "exited"
+      },
+      {
+        "name": "autosoc-f00-ollama-1",
+        "state": "exited"
+      },
+      {
+        "name": "autosoc-f00-postgres-1",
+        "state": "exited"
+      }
+    ],
+    "preserved_volumes": [
+      "autosoc-f00_filebeat_etc",
+      "autosoc-f00_filebeat_var",
+      "autosoc-f00_ollama_models",
+      "autosoc-f00_postgres_data",
+      "autosoc-f00_wazuh-dashboard-config",
+      "autosoc-f00_wazuh-dashboard-custom",
+      "autosoc-f00_wazuh-indexer-data",
+      "autosoc-f00_wazuh_active_response",
+      "autosoc-f00_wazuh_agentless",
+      "autosoc-f00_wazuh_api_configuration",
+      "autosoc-f00_wazuh_etc",
+      "autosoc-f00_wazuh_integrations",
+      "autosoc-f00_wazuh_logs",
+      "autosoc-f00_wazuh_queue",
+      "autosoc-f00_wazuh_var_multigroups",
+      "autosoc-f00_wazuh_wodles"
+    ],
+    "status": "CONDITIONAL GO",
+    "acceptance": "17/20"
+  },
+  "test_listeners": {
+    "58001": false,
+    "58002": false
+  },
+  "original_test_functions_preserved": 69,
+  "existing_migrations_unchanged": true,
+  "ci_remote_executed": false,
+  "limits": [
+    "Development lab; not production readiness",
+    "PostgreSQL local TLS disabled; production requires verify-full",
+    "DBA/owner trust boundary and shared OS user",
+    "Keycloak H2/start-dev",
+    "F01-A.5 and later phases remain pending"
+  ],
+  "security_scan": {
+    "status": "PASSED",
+    "exit_code": 0,
+    "seconds": 1.759,
+    "tool": "Gitleaks 8.30.0",
+    "scope": "all Git candidate files; ignored private runtime excluded",
+    "network": "none",
+    "image_pull": "never",
+    "output_redaction": "100 percent",
+    "candidate_summary": "Candidate files: 219 Bytes: 1349598",
+    "no_leaks_found": true
+  },
+  "cleanup": {
+    "disposable_databases_remaining": 0,
+    "temporary_schemas_remaining": 0,
+    "api_test_listeners": false,
+    "worker_test_processes": "exited"
+  },
+  "artifact_validation": {
+    "json_xml": "PASSED",
+    "documentation_links": "PASSED",
+    "previous_evidence_checksums": "PASSED",
+    "git_diff_check": "PASSED"
+  }
+}

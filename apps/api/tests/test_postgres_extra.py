@@ -29,7 +29,7 @@ def test_retry_then_terminal_failure(db):
     with Session(engine) as session, session.begin():
         ingest(session, organization, "failure", "HIGH", "P1", uuid4(), "test")
     for attempt in range(1, 4):
-        with Session(engine) as session, session.begin():
+        with Session(engine.worker_engine) as session, session.begin():
             acquired = claim(session)
             assert acquired
             assert finish(session, *acquired, error="network_unavailable", retryable=True)

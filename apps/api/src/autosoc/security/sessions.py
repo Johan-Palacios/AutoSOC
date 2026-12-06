@@ -54,7 +54,7 @@ class SessionManager:
         lock_administration(session)
         context = resolve_human(session, identity.issuer, identity.subject)
         # Serialize login with deactivation: row state is rechecked after acquiring lock.
-        user = session.scalar(select(User).where(User.id == context.id).with_for_update())
+        user = session.scalar(select(User).where(User.id == context.id).execution_options(populate_existing=True))
         if not user.active:
             raise LocalAccessDenied("human_not_active")
         token, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)

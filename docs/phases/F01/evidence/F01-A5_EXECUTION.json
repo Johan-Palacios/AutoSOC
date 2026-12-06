@@ -1,0 +1,338 @@
+{
+  "date": "2026-12-05",
+  "timezone": "America/Guatemala",
+  "source_sha256": [
+    {
+      "sha256": "6d117d8166ca97a0d2efa5a1ce07fc2bae42a34672e6aa669969d7e802674aaa",
+      "path": "apps/api/migrations/env.py"
+    },
+    {
+      "sha256": "06dc2b91e66b9dfbf1edf843a0459711916a3884d67b401859f5196b2f995a3b",
+      "path": "apps/api/migrations/versions/0001_initial.py"
+    },
+    {
+      "sha256": "0f7093ed248a2441b9f7c57e3708ba737de31103bb34643bc9237e8ab50a6045",
+      "path": "apps/api/migrations/versions/0002_identity_sessions.py"
+    },
+    {
+      "sha256": "82a1779a0043bbb44fa4741451bb87ec0622d881240aef24e69a36b13e208fa9",
+      "path": "apps/api/migrations/versions/0003_effective_rbac.py"
+    },
+    {
+      "sha256": "f63d1847523d2fb1c902728a7192845fe2aebf9f43ccf2194572b8f71554e2d4",
+      "path": "apps/api/pyproject.toml"
+    },
+    {
+      "sha256": "0da6d143cc135fbe204d1d69002ca9c9906cf488a6d0223450f9506d8399ff3a",
+      "path": "apps/api/src/autosoc/__init__.py"
+    },
+    {
+      "sha256": "42d87326b76451b5ff7af82b1010ae039a55b06b0ef1ace8ebf50ac8a3471e42",
+      "path": "apps/api/src/autosoc/config.py"
+    },
+    {
+      "sha256": "0b26881cf9fbb333075da908a435149ecd6dc634bc872557f017a8464be09018",
+      "path": "apps/api/src/autosoc/database.py"
+    },
+    {
+      "sha256": "2a7de5f7611681a9abefd697f6d1b68cb300ed6549971fb9d332f9602212c9bd",
+      "path": "apps/api/src/autosoc/database_policy.py"
+    },
+    {
+      "sha256": "f0b47031ccfc0f71e7bc597396b38874c0dccee4535935764bd95e681b9d716d",
+      "path": "apps/api/src/autosoc/domain/__init__.py"
+    },
+    {
+      "sha256": "f5e8ecdab9e0c6403f9fcacd056493a4f692dfc51fd14d07fa61efc878a4509d",
+      "path": "apps/api/src/autosoc/domain/access.py"
+    },
+    {
+      "sha256": "1508b16163ddc0c1b6043477daf11f2097bb88c30efe1a606afe93ae3b95a911",
+      "path": "apps/api/src/autosoc/domain/contracts.py"
+    },
+    {
+      "sha256": "091b1cbe24d684dcf407b5bef01cfe860a28b3c6602847d0211adc0f8f7605a2",
+      "path": "apps/api/src/autosoc/main.py"
+    },
+    {
+      "sha256": "b6cdd035f251724e8a7a49a84416d202fe02036c7d7f0da36ce4fb2fe361c6ab",
+      "path": "apps/api/src/autosoc/persistence/__init__.py"
+    },
+    {
+      "sha256": "168761573a22cd33a04b363c4ae410b1c2c82c9f5162628acf71d8c3699a3706",
+      "path": "apps/api/src/autosoc/persistence/identity_models.py"
+    },
+    {
+      "sha256": "19e96bb740b906e72faacc84c1fc068d410b65a47e16f58549d3a28d98ff093d",
+      "path": "apps/api/src/autosoc/persistence/models.py"
+    },
+    {
+      "sha256": "1e6c6aa09103f501769b5c6924501392834f94d15f7cbab0215c82c1512b9770",
+      "path": "apps/api/src/autosoc/persistence/resources.py"
+    },
+    {
+      "sha256": "949440aafd3ee6bb10885c764a6b9d24e64b957a9afee58e4d109b22d4989ee3",
+      "path": "apps/api/src/autosoc/persistence/work.py"
+    },
+    {
+      "sha256": "68277a1a1bf8a780cd689b0da6e7ec1001c0b95022dba802cceefe34f465b11b",
+      "path": "apps/api/src/autosoc/resource_routes.py"
+    },
+    {
+      "sha256": "a136120ecb226722c7c3b50f1f2e2c3f35142f2d7af273e006ee14a5d49dcb0f",
+      "path": "apps/api/src/autosoc/security/__init__.py"
+    },
+    {
+      "sha256": "fb91d6eaee10910f6a09e9722ae9f424ed8560d8096dffed74e4b2a30ed63c3e",
+      "path": "apps/api/src/autosoc/security/authorization.py"
+    },
+    {
+      "sha256": "958a6dbd8bf0b5a69980c8d5623302ae939c72f41468d3ec10280ddac4e5fced",
+      "path": "apps/api/src/autosoc/security/bff.py"
+    },
+    {
+      "sha256": "d2974ff99b072b3ca4bdac2a0e379b0d7ba927ab7500323202d6f699a226045b",
+      "path": "apps/api/src/autosoc/security/cli.py"
+    },
+    {
+      "sha256": "1b5a6fa873009351483e2da503dfd913e5d75cfeac15e28b2559fafe69621e40",
+      "path": "apps/api/src/autosoc/security/dependencies.py"
+    },
+    {
+      "sha256": "b49e80e86830a8f6b4e7fc23fd5ef86af6bd4666cd47a65c3325caa1d688601c",
+      "path": "apps/api/src/autosoc/security/internal.py"
+    },
+    {
+      "sha256": "7d0ded6e706a93825048da0a7d6b2d66c0270c0cfd2e5a6b83020b5ec46bcb49",
+      "path": "apps/api/src/autosoc/security/oidc.py"
+    },
+    {
+      "sha256": "18f93672ab3e223695242ecc4ce01b0ad8178dd06583d934cfcc3aa3b2a0302a",
+      "path": "apps/api/src/autosoc/security/operational.py"
+    },
+    {
+      "sha256": "a1585576db2f8325f083a5ab5b517d140b9e5ab4b467748a5da182c11e7d20e0",
+      "path": "apps/api/src/autosoc/security/pagination.py"
+    },
+    {
+      "sha256": "1b7b4b7fdd8d696ebbb533cdc22360b7c600de8672f18be21e94eec96b1d499a",
+      "path": "apps/api/src/autosoc/security/routes.py"
+    },
+    {
+      "sha256": "62bb98ad0933164e49fe6798c2635020c4579b1ee2923004baeedf9649f257de",
+      "path": "apps/api/src/autosoc/security/sessions.py"
+    },
+    {
+      "sha256": "bea797d2c58ac3fbc29e44d1f4d845989b04888bf18d85eacb6dc6948fde4a7a",
+      "path": "apps/api/src/autosoc/worker.py"
+    },
+    {
+      "sha256": "e89618a02999de31e0639fe61a04ceaf7f91bbb6068dd54302f9a882bd264714",
+      "path": "apps/api/tests/test_access.py"
+    },
+    {
+      "sha256": "b8dc91fe09f3afef39bcfb807be5130a8ec46b6b547e3a0ce40ee9a217b1c7ea",
+      "path": "apps/api/tests/test_auth_http.py"
+    },
+    {
+      "sha256": "d673ef90615595c7889178ed32f4221984d357b90bd0ed041df7e749b6e29fad",
+      "path": "apps/api/tests/test_bff_validation.py"
+    },
+    {
+      "sha256": "d7f34468827eb5344dccf2e10f1caa1f94a0239635f87b866993c705995c2670",
+      "path": "apps/api/tests/test_contracts.py"
+    },
+    {
+      "sha256": "ce3c15b5616fd304b9316b660935a34e762dc29671dce61e4dfc7e0b9290a05a",
+      "path": "apps/api/tests/test_database_configuration.py"
+    },
+    {
+      "sha256": "acdf7aa9431a632be636657a60faa2d309b32fb49ebe8baf40e745abefa1ed80",
+      "path": "apps/api/tests/test_database_security.py"
+    },
+    {
+      "sha256": "8b0d5f39089601b245f6e6fdf0fd76d3e52c7ee9fa9d63b50284a95d4857f802",
+      "path": "apps/api/tests/test_health.py"
+    },
+    {
+      "sha256": "4e460dc2d45a06b46a45428cf0f9a871ceaf5d53150952c5b9ceff38d257e78c",
+      "path": "apps/api/tests/test_identity_failures.py"
+    },
+    {
+      "sha256": "521d901cd99eb6852db5fcc902d09d9b3671680bb3def8add792440086d5eaac",
+      "path": "apps/api/tests/test_identity_migrations.py"
+    },
+    {
+      "sha256": "c0811f0221e61e5809f633b6699317df602869be858392a15ee40a9e562735c0",
+      "path": "apps/api/tests/test_identity_postgres.py"
+    },
+    {
+      "sha256": "0ba452311b885468a2b5fe59227aaaf2dd018178939128592327ce814348bc2d",
+      "path": "apps/api/tests/test_lease_limit.py"
+    },
+    {
+      "sha256": "d9de8de88046ecc72dc2d7f70e9d9a6d26e4dfd458bb3d6a368c5dcbc0c6a551",
+      "path": "apps/api/tests/test_oidc.py"
+    },
+    {
+      "sha256": "f25ab217dfb09bb088994ca7301a094d165961da59c06fba105a825afd1d5bef",
+      "path": "apps/api/tests/test_oidc_robustness.py"
+    },
+    {
+      "sha256": "1e1464b9b4041cb243f4bae12e24043d28adc4d74275441667fec8c843529339",
+      "path": "apps/api/tests/test_postgres.py"
+    },
+    {
+      "sha256": "b5d266e9b93181220bbcda3bf1f944861a023aeb96c21da0ddb2710bf0d04ef4",
+      "path": "apps/api/tests/test_postgres_extra.py"
+    },
+    {
+      "sha256": "c0474dbcfa7ba8f7065dbd93b76a68467de0a587e5103a8df1bf4b7a7c168baf",
+      "path": "apps/api/tests/test_rbac_http.py"
+    },
+    {
+      "sha256": "b1de3cb581c195313b11b0675da615b1376c1d3a7579f910032c1a66c8ec34ec",
+      "path": "apps/api/tests/test_rbac_migrations.py"
+    },
+    {
+      "sha256": "6cf650809d183b032329c5b48f818d6cfde9a92c574f1981b7445f93f7c4046c",
+      "path": "apps/api/tests/test_sessions_http.py"
+    },
+    {
+      "sha256": "2d85b0deec8d3eb8c19da8f0efd8a5b51683073b93892005564b235cb1e5cb1e",
+      "path": "apps/api/uv.lock"
+    },
+    {
+      "sha256": "635d26b00ff28d462fa77272799c7d74244541e42293470103989613b4c39bd0",
+      "path": "infrastructure/f01/backup_database.py"
+    },
+    {
+      "sha256": "20e95bd44854f75b616a1ec5d786012b7f1e8f3e5019db8ab3b3486c880ebd66",
+      "path": "infrastructure/f01/checks.py"
+    },
+    {
+      "sha256": "e3438b6c30b2c90ee126f0b0a6fce74d6043cb8a92773c8b1729cbf63d1a9185",
+      "path": "infrastructure/f01/database.py"
+    },
+    {
+      "sha256": "df975405e5ea6796bb0cf486f56106bed2b357d92475495c193461038ad36bb5",
+      "path": "infrastructure/f01/inventory_database.py"
+    },
+    {
+      "sha256": "a778138a219d124a62f68004ed2a31bbed2f856d5e3aa914ab7b59e8b7b07b93",
+      "path": "infrastructure/f01/oidc/a3_scenarios.py"
+    },
+    {
+      "sha256": "11321dd072a996e6130d852b1da1e68fd3224aa66ebf081c2f611b570353b34b",
+      "path": "infrastructure/f01/oidc/a4_scenarios.py"
+    },
+    {
+      "sha256": "0da3cef26b1727de70d6dad21be2b7989e41b7997edbc3fce8f2b5918951409c",
+      "path": "infrastructure/f01/oidc/a5_scenarios.py"
+    },
+    {
+      "sha256": "06fa9ba2fffd08a5dd1d63aec29b7a002bfc5155707d94134aff8dc92a78117d",
+      "path": "infrastructure/f01/oidc/configure_bff.py"
+    },
+    {
+      "sha256": "2541071e2cb8859420a9d1645c48d4db8360456be7a01ae4ae9ab563193c385d",
+      "path": "infrastructure/f01/oidc/database_lab.py"
+    },
+    {
+      "sha256": "994aed5d2a204349a8d3274fba78f749b3035f9dc26da00bdfe401605f0ed567",
+      "path": "infrastructure/f01/oidc/prepare.py"
+    },
+    {
+      "sha256": "6fb58851a04d3e9546c7df7e2f5938d9c9a528b21502938094540c0471ce9bd8",
+      "path": "infrastructure/f01/oidc/run_api.py"
+    },
+    {
+      "sha256": "eead39381443dc6dea1df9024fe0b0aaf1a30ddfe16078305e097ac408b34d35",
+      "path": "infrastructure/f01/oidc/verify.py"
+    },
+    {
+      "sha256": "29f87d46055e7b83fe48fe032af684ed78b37cc22a74497024502d3cc7ab39a3",
+      "path": "infrastructure/f01/oidc/verify_rbac.py"
+    },
+    {
+      "sha256": "5b7bf809943413c398f213bd539462a98d1039000296ccc607c01c9a440c0fbf",
+      "path": "infrastructure/f01/oidc/verify_sessions.py"
+    },
+    {
+      "sha256": "638c61b18f129c45810aa06d2be8c138df258b22cfeb7c7f5597b03ca5937376",
+      "path": "infrastructure/f01/scan_candidates.py"
+    },
+    {
+      "sha256": "7b4acc391ab477d5fedd5d34f8d7c4da0afdae1a6c0643aa0f877220386c75ba",
+      "path": "infrastructure/f01/security-tools.in"
+    },
+    {
+      "sha256": "f4934c75c668107b737dd0f0122ba6132d43c4b42859c06817f2eecc6b83b459",
+      "path": "infrastructure/f01/security-tools.lock"
+    },
+    {
+      "sha256": "2ee6ea204a01fa07131347fb2975590f53be4fed368dc664863fe92ad03989e9",
+      "path": "infrastructure/f01/security_inventory.py"
+    },
+    {
+      "sha256": "4d66707a9d15c0390d063d759bf41ffba121ee1a111cb45349e26362bd094bba",
+      "path": "infrastructure/f01/validate_database.py"
+    }
+  ],
+  "steps": {
+    "pytest": {
+      "exit_code": 0,
+      "seconds": 146.682,
+      "status": "PASSED",
+      "tests": 230,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "real_A1": {
+      "exit_code": 0,
+      "seconds": 6.365,
+      "status": "PASSED"
+    },
+    "real_A2": {
+      "exit_code": 0,
+      "seconds": 43.443,
+      "status": "PASSED"
+    },
+    "real_A3": {
+      "exit_code": 0,
+      "seconds": 44.187,
+      "status": "PASSED"
+    },
+    "real_A4": {
+      "exit_code": 0,
+      "seconds": 55.846,
+      "status": "PASSED"
+    },
+    "real_A5_integrated": {
+      "exit_code": 0,
+      "seconds": 135.595,
+      "status": "PASSED"
+    }
+  },
+  "historical_data_preserved_before": true,
+  "restoration": {
+    "status": "REUSED_PRIOR_A5_EVIDENCE",
+    "prior_result": "PASSED",
+    "evidence": "history/2026-12-05-A5-pre-R1/F01-A5_EXECUTION.json",
+    "r1_action": "No backup restore was repeated; migration/backup sources were unchanged, current revision and historical snapshots were checked read-only."
+  },
+  "source_unchanged_during_validation": true,
+  "historical_data_preserved_after": true,
+  "fingerprint_representation": "Explicit SHA-256/path records; all 69 source/manifest/tool files recomputed after implementation and unchanged through the regression and real harness runs.",
+  "source_file_count": 69,
+  "database_snapshot_after": {
+    "historical_audit_preserved": true,
+    "audit_rows": 7,
+    "existing_jobs_preserved": true,
+    "durable_job_rows": 3,
+    "alembic_revision": "0003",
+    "evidence": "F01-A5_DATABASE_INVENTORY.json"
+  },
+  "artifact_history": "Pre-R1 A5 reports and evidence copied without overwriting prior A1-A4 history or prior failed attempts."
+}

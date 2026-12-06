@@ -28,25 +28,21 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPSHandler, HTTPCookieProcessor, Request, build_opener
 
-from verify import ISSUER, LoginForm, human_token, request
+from verify import ISSUER, LoginForm, human_token, request, configure_mfa, complete_login
+from database_lab import scoped_environment, grant_schema, child_environment
 
 BASE = "https://localhost:58001"
 AUTH = BASE + "/api/v1/auth/"
 
 
 def verify(runtime):
+    configure_mfa(runtime)
     root = Path(__file__).resolve().parents[3]
     python = str(root / "apps/api/.venv/bin/python")
-    password = (root / "infrastructure/f01/.runtime/lab.env").read_text().strip().split("=", 1)[1]
-    url = "postgresql+psycopg://autosoc_f01:" + password + "@127.0.0.1:55433/autosoc_f01"
-    admin = create_engine(url)
     schema = "a2_test_" + uuid4().hex
-    with admin.begin() as connection:
-        connection.execute(text('CREATE SCHEMA "' + schema + '"'))
-    scoped = make_url(url).update_query_dict({"options": "-csearch_path=" + schema}).render_as_string(hide_password=False)
-    engine = create_engine(scoped)
-    env = dict(os.environ, AUTOSOC_DATABASE_URL=scoped, AUTOSOC_OIDC_ISSUER=ISSUER,
-               AUTOSOC_OIDC_AUDIENCE="autosoc-api", AUTOSOC_OIDC_CA_FILE=str(runtime / "ca.pem"),
+    admin, engine, env = scoped_environment(schema, os.environ)
+    env.update(AUTOSOC_OIDC_ISSUER=ISSUER, AUTOSOC_OIDC_AUDIENCE="autosoc-api",
+               AUTOSOC_OIDC_CA_FILE=str(runtime/"ca.pem"),
                AUTOSOC_OIDC_HUMAN_CLIENTS='["autosoc-human","autosoc-bff"]',
                AUTOSOC_OIDC_SERVICE_CLIENTS='["autosoc-service","autosoc-wrong"]')
     credentials = json.loads((runtime / "secrets.json").read_text())
@@ -59,7 +55,7 @@ def verify(runtime):
 
     def start_api():
         child = subprocess.Popen([python, str(Path(__file__).with_name("run_api.py")), str(runtime), "--bff"],
-                                 cwd=root, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                 cwd=root, env=child_environment(env, "api"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(60):
             if child.poll() is not None:
                 raise RuntimeError("lab BFF API exited")
@@ -83,26 +79,18 @@ def verify(runtime):
 
     def cli(arguments, token=None, expected=0):
         completed = subprocess.run([python, "-m", "autosoc.security.cli", *arguments],
-                                   input=(token + "\n") if token else "", text=True, env=env,
+                                   input=(token + "\n") if token else "", text=True, env=child_environment(env, "bootstrap"),
                                    cwd=root, capture_output=True)
         if completed.returncode != expected:
             raise RuntimeError("local administrative lifecycle check failed")
-        return json.loads(completed.stdout)
+        value = json.loads(completed.stdout)
+        if expected == 0:
+            assert value["database_role"] == "autosoc_f01_bootstrap"
+        return value
 
     def login():
         status, html = request(opener, AUTH + "login")
-        # With an existing IdP SSO cookie, redirect may finish without another form.
-        if status != 200 or '"identity_id"' not in html:
-            form = LoginForm()
-            form.feed(html)
-            if status != 200 or not form.action:
-                # Expected final failure for a locally unregistered/disabled user.
-                return status, html
-            target = urlsplit(form.action)
-            assert target.scheme == "https" and target.netloc == "localhost:58443"
-            return request(opener, form.action, {"username": credentials["username"],
-                                                 "password": credentials["password"], "credentialId": ""})
-        return status, html
+        return complete_login(opener, status, html, credentials)
 
     def cookies(name):
         return next(c.value for c in jar if c.name == name)
@@ -110,6 +98,7 @@ def verify(runtime):
     try:
         subprocess.run([python, "-m", "alembic", "upgrade", "head"],
                        cwd=root / "apps/api", env=env, check=True, capture_output=True)
+        grant_schema(admin, schema)
         process = start_api()
         # Verified external user must remain operationally denied before bootstrap.
         results["unregistered_human"] = login()[0]

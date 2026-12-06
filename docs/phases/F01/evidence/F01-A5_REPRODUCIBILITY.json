@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-05",
+  "uv": "0.9.30",
+  "initial_offline_cache_miss_documented": true,
+  "steps": {
+    "lock_check": {
+      "status": "PASSED",
+      "seconds": 0.168,
+      "exit_code": 0
+    },
+    "clean_install": {
+      "status": "PASSED",
+      "seconds": 1.021,
+      "exit_code": 0
+    },
+    "second_clean_offline_install": {
+      "status": "PASSED",
+      "seconds": 0.194,
+      "exit_code": 0
+    },
+    "compatibility": {
+      "status": "PASSED",
+      "seconds": 0.138,
+      "exit_code": 0
+    }
+  },
+  "fresh_environment_versions": {
+    "fastapi": "0.165.0",
+    "starlette": "1.10.0",
+    "httpx2": "2.16.2",
+    "PyJWT": "2.15.1",
+    "cryptography": "50.0.2",
+    "pydantic-settings": "2.14.2",
+    "sqlalchemy": "2.0.58",
+    "psycopg": "3.3.3",
+    "alembic": "1.20.1",
+    "pytest": "9.0.3",
+    "pyotp": "2.12.4"
+  }
+}

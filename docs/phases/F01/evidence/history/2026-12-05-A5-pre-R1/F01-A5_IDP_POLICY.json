@@ -1,0 +1,45 @@
+{
+  "browserFlow": "autosoc-mfa-required-v1",
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "waitIncrementSeconds": 60,
+  "maxFailureWaitSeconds": 300,
+  "minimumQuickLoginWaitSeconds": 5,
+  "quickLoginCheckMilliSeconds": 1000,
+  "maxDeltaTimeSeconds": 600,
+  "permanentLockout": false,
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA256",
+  "otpPolicyDigits": 6,
+  "otpPolicyLookAheadWindow": 1,
+  "otpPolicyPeriod": 30,
+  "otpPolicyCodeReusable": false,
+  "human_client_overrides": false,
+  "old_sso_sessions_revoked": true,
+  "executions": [
+    {
+      "displayName": "Cookie",
+      "providerId": "auth-cookie",
+      "requirement": "ALTERNATIVE",
+      "level": 0
+    },
+    {
+      "displayName": "autosoc-mfa-required-v1 forms",
+      "providerId": null,
+      "requirement": "ALTERNATIVE",
+      "level": 0
+    },
+    {
+      "displayName": "Username Password Form",
+      "providerId": "auth-username-password-form",
+      "requirement": "REQUIRED",
+      "level": 1
+    },
+    {
+      "displayName": "OTP Form",
+      "providerId": "auth-otp-form",
+      "requirement": "REQUIRED",
+      "level": 1
+    }
+  ]
+}

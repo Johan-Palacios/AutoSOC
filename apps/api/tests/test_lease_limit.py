@@ -14,14 +14,15 @@ def test_abandoned_job_reaches_terminal_state(db):
     with Session(engine) as session, session.begin():
         ingest(session, organization, "abandoned", "HIGH", "P1", uuid4(), "test")
     for _ in range(3):
-        with Session(engine) as session, session.begin():
+        with Session(engine.worker_engine) as session, session.begin():
             acquired = claim(session)
             assert acquired
             job = session.get(DurableJob, acquired[0])
             job.lease_until = datetime.now(timezone.utc) - timedelta(seconds=1)
-    with Session(engine) as session, session.begin():
+    with Session(engine.worker_engine) as session, session.begin():
         assert claim(session) is None
         job = session.get(DurableJob, acquired[0])
         assert job.state == "failed"
         assert job.last_error == "lease_expired"
+    with Session(engine) as session:
         assert session.scalar(select(AuditLog).where(AuditLog.action == "job.failed"))

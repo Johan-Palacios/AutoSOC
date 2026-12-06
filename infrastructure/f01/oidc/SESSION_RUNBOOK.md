@@ -1,5 +1,6 @@
 # Runbook F01-A.2 · Identidad y sesiones
 
+Desde F01-A.4 las credenciales y migraciones se separan por proceso. Aplicar primero [DATABASE_RUNBOOK.md](../DATABASE_RUNBOOK.md); estas instrucciones de identidad conservan su alcance funcional.
 Requiere PostgreSQL F01, Keycloak del [runbook base](README.md), el runtime privado existente y dependencias de apps/api instaladas con uv sync --locked --extra test. Usar sólo el laboratorio F01. No iniciar el laboratorio F00.
 
 ## Preparación y validación reproducible
@@ -112,3 +113,6 @@ docker compose -f infrastructure/f01/compose.yaml \
 ```
 
 Sustituir /private/runtime por el runtime real usado para Keycloak. No usar down -v ni eliminar volúmenes. A.3 completará RBAC y A.4 los roles operativos PostgreSQL y protección avanzada de auditoría. H2/start-dev permanece exclusivamente de laboratorio.
+
+
+F01-A.5 exige MFA en ambos clientes humanos y añade fallos reales; seguir [SECURITY_RUNBOOK](../SECURITY_RUNBOOK.md). Los harness conservan sus aserciones y manejan los formularios OTP del proveedor.

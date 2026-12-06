@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-05",
+  "branch": "main",
+  "head": "a1731250a370026759c28657af4aa2bd672ef427",
+  "branches": [
+    "feature/f00-technical-validation",
+    "  feature/f01-engineering-foundation",
+    "* main"
+  ],
+  "services": {
+    "autosoc-f01-postgres-1": {
+      "state": "running",
+      "health": "healthy",
+      "image_id": "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55433"
+          }
+        ]
+      }
+    },
+    "autosoc-f01-oidc-keycloak-1": {
+      "state": "running",
+      "health": "healthy",
+      "image_id": "sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3",
+      "ports": {
+        "8443/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "58443"
+          }
+        ]
+      }
+    }
+  },
+  "runtime_acl": {
+    "linux_directory": "0700",
+    "linux_role_files": "0600",
+    "windows_runtime_other_allow_entries": 0
+  },
+  "ci_remote_executed": false,
+  "commit_push_merge": false,
+  "F00": {
+    "status": "CONDITIONAL GO",
+    "acceptance": "17/20",
+    "containers": [
+      {
+        "name": "autosoc-f00-wazuh.manager-1",
+        "state": "exited"
+      },
+      {
+        "name": "autosoc-f00-wazuh.dashboard-1",
+        "state": "exited"
+      },
+      {
+        "name": "autosoc-f00-wazuh.indexer-1",
+        "state": "exited"
+      },
+      {
+        "name": "autosoc-f00-ollama-1",
+        "state": "exited"
+      },
+      {
+        "name": "autosoc-f00-postgres-1",
+        "state": "exited"
+      }
+    ],
+    "preserved_volumes": [
+      "autosoc-f00_filebeat_etc",
+      "autosoc-f00_filebeat_var",
+      "autosoc-f00_ollama_models",
+      "autosoc-f00_postgres_data",
+      "autosoc-f00_wazuh-dashboard-config",
+      "autosoc-f00_wazuh-dashboard-custom",
+      "autosoc-f00_wazuh-indexer-data",
+      "autosoc-f00_wazuh_active_response",
+      "autosoc-f00_wazuh_agentless",
+      "autosoc-f00_wazuh_api_configuration",
+      "autosoc-f00_wazuh_etc",
+      "autosoc-f00_wazuh_integrations",
+      "autosoc-f00_wazuh_logs",
+      "autosoc-f00_wazuh_queue",
+      "autosoc-f00_wazuh_var_multigroups",
+      "autosoc-f00_wazuh_wodles"
+    ]
+  },
+  "resources": {
+    "docker": [
+      {
+        "BlockIO": "2MB / 819kB",
+        "CPUPerc": "0.01%",
+        "Container": "autosoc-f01-postgres-1",
+        "ID": "0d252b8381e8",
+        "MemPerc": "3.26%",
+        "MemUsage": "25.01MiB / 768MiB",
+        "Name": "autosoc-f01-postgres-1",
+        "NetIO": "204kB / 196kB",
+        "PIDs": "6"
+      },
+      {
+        "BlockIO": "0B / 299kB",
+        "CPUPerc": "0.36%",
+        "Container": "autosoc-f01-oidc-keycloak-1",
+        "ID": "1ac7976b751b",
+        "MemPerc": "33.97%",
+        "MemUsage": "695.7MiB / 2GiB",
+        "Name": "autosoc-f01-oidc-keycloak-1",
+        "NetIO": "5.53kB / 21.7kB",
+        "PIDs": "73"
+      }
+    ],
+    "wsl_free_bytes": 206493110272,
+    "c_free_bytes": 139726041088,
+    "measurement": "point-in-time; not production sizing"
+  },
+  "test_api_listeners_remaining": false,
+  "data_preservation": {
+    "historical_audit_rows": 7,
+    "existing_jobs": 3,
+    "pending_pre_mfa_local_sessions": 0,
+    "temporary_databases": 0,
+    "temporary_schemas": 0
+  },
+  "preserved_historical_artifact_sha256": {
+    "docs/phases/F01/F01-A4_ACCEPTANCE.md": "62dc4afb7b61e6a4c0717526baf8cfca42892ee8011a67a5993a6d1176c4effd",
+    "docs/phases/F01/F01-A4_REPORT.md": "5ef8ccaf3762f24a1ca73392fcc53c565411b41956c6066f4d114ff51034de1f",
+    "docs/phases/F01/evidence/AUDIT_PROTECTION.md": "ea77f7815a7530f2c9468cf54ee63dce8487965286ddc3240c34b134b98f19f2",
+    "docs/phases/F01/evidence/DATABASE_PERMISSIONS.md": "6dd6ee33467b8a88c1219a2ed981b1d34dbef58185a28174365d7268e9e7acb1",
+    "docs/phases/F01/evidence/F01-A4_DATABASE_RESULTS.json": "aacdc7feb3db349217ae58b2ae11824f5b40bfcdfd75eab11dd73fc21554103c",
+    "docs/phases/F01/evidence/F01-A4_ENCODING.json": "7c4924db7e0f80166ef13a1d4b78c7fcae119f7e9e44861e15f6bb5e0a4d0ff2",
+    "docs/phases/F01/evidence/F01-A4_FILE_INVENTORY.json": "a871245cef4e620b2f4f4bba5e463a85c91e433a38df252a7c7495f51a577221",
+    "docs/phases/F01/evidence/F01-A4_PRIVILEGE_MATRIX.json": "8e970872554996333dc6b3cf1d5103da7a3658413f63182dba42596d6bea1a50",
+    "docs/phases/F01/evidence/F01-A4_REAL_RESULTS.json": "ed341120caa6d123b951b47e46671c402ce77fcac36c9ab05209763dceca4c5c",
+    "docs/phases/F01/evidence/F01-A4_REVALIDATION.json": "a91f1875ed1365b11169920b250aa1860ceb6fd5a7cc2c39461b6366cc8450bb",
+    "docs/phases/F01/evidence/F01-A4_TEST_RESULTS.xml": "12b5f3c4895b6bbdc57aaed020aecfe664cb1a264ed968bbe3ecc9ae72c1792a",
+    "docs/phases/F01/evidence/history/2026-12-03/F01-A4_DATABASE_RESULTS.json": "aacdc7feb3db349217ae58b2ae11824f5b40bfcdfd75eab11dd73fc21554103c",
+    "docs/phases/F01/evidence/history/2026-12-03/F01-A4_ENCODING.json": "b59359699662d006b81fb56744b62c1005f1aca502a1058fceb81d890f3bac70",
+    "docs/phases/F01/evidence/history/2026-12-03/F01-A4_FILE_INVENTORY.json": "9464df5e9d779e7cc9e69638a50946c84560c4c9d2dc0e15867dbcc674e0acc6",
+    "docs/phases/F01/evidence/history/2026-12-03/F01-A4_PRIVILEGE_MATRIX.json": "8e970872554996333dc6b3cf1d5103da7a3658413f63182dba42596d6bea1a50",
+    "docs/phases/F01/evidence/history/2026-12-03/F01-A4_REAL_RESULTS.json": "f84a4d5c65c47318cea8bf2a345635579d49d4ce69bc4c30b5c61ac9050370a6",
+    "docs/phases/F01/evidence/history/2026-12-03/F01-A4_TEST_RESULTS.xml": "75287a248fe4b1f070ccaba66ead0cdfc10786d9dba1b5cd6a89f316582d92c0",
+    "docs/phases/F01/F01-A1_ACCEPTANCE.md": "7357967aa22ce3c053d060262a7c74e63c11b57ea5043456f2081f012a939b1b",
+    "docs/phases/F01/F01-A2_ACCEPTANCE.md": "9fbc20191b3c5b3817cf2dabea3b9adcdd77f29ccb1c1f0f6344776f9b9aec52",
+    "docs/phases/F01/F01-A2_REPORT.md": "707a55ea1e01018f279a21ad68cf6eec2ea3547af32c2c001a2736dbb7a63d92",
+    "docs/phases/F01/F01-A3_ACCEPTANCE.md": "760840b210cc830211df7a39591f5fcfd02d56e43c9839b765603fdaf2a8176b",
+    "docs/phases/F01/F01-A3_REPORT.md": "8e6e1f824ef20dfbba860fd1e100152b7f03619bd3f509ae9aae766739c46022",
+    "docs/phases/F01/evidence/BOOTSTRAP_VALIDATION.md": "1654360ff42b8a84822de7718bc4c9dcff2f5c205ac361abdc6b5f4d8ecbadce",
+    "docs/phases/F01/evidence/F01-A2_REAL_RESULTS.json": "9624eb494426b92d9d082e9772fa046969ae9d9b6c9cad52d87e58f9f1cdc4fc",
+    "docs/phases/F01/evidence/F01-A2_TEST_RESULTS.xml": "2e2d5442465cf30f60b0cd0ddb486a00877dcfc6c31c3b9dfcd35eae4e9fac94",
+    "docs/phases/F01/evidence/F01-A3_FILE_INVENTORY.json": "0e505e52eab05607b13e6ea41091079a4b30f1968d87a2c6d5e51ee6a03f7b55",
+    "docs/phases/F01/evidence/F01-A3_REAL_RESULTS.json": "de9dcf43b152b4da0360435eb547cd01a9b6a03cd09f515fe8234c67b604e082",
+    "docs/phases/F01/evidence/F01-A3_ROUTE_INVENTORY.json": "745c8d03bb8143fcd5a2bfd18f35c5864d1a24e0922010502af0dd17d3decf75",
+    "docs/phases/F01/evidence/F01-A3_TEST_RESULTS.xml": "31cd818425098b85fb7daa6792f551bc4ca369f8749943ab3d927788f01105ca",
+    "docs/phases/F01/evidence/OIDC_INTEGRATION.md": "9b233c05de93c14512bcb9336e0f0ba96cf8e311ceb7a48b036c8cf5ecec2b68",
+    "docs/phases/F01/evidence/POSTGRESQL_PROGRESS.md": "00afdfc8b7785014d8a6ec7700551285015062d549d2b08fb7cd2d463393921f",
+    "docs/phases/F01/evidence/RBAC_VALIDATION.md": "1ac506d0dfacc69ff271c7eded1aaee3c66aa2d6cc7cfab3da9805e6f4210fe5",
+    "docs/phases/F01/evidence/RESOURCE_AUTHORIZATION.md": "0698bf05f9138538e85ce22b1761a87ae592d51dc191f6560c5a848d83411c20",
+    "docs/phases/F01/evidence/SECURITY_A2.md": "44f511ee24611ce6367bbc63e5d440db642740391edb7e5b7c42f75d51b0b48a",
+    "docs/phases/F01/evidence/SERVICE_IDENTITY_VALIDATION.md": "e2bdaaa2a0fc3aed3468144a5f74f907d9e42964ed1c638ee9f51bbae488de8c",
+    "docs/phases/F01/evidence/SESSION_VALIDATION.md": "a4f209291fd2ad30f774c1e44edc9f91075d7e5a1e6fec98d781eae67e9e68b3"
+  }
+}

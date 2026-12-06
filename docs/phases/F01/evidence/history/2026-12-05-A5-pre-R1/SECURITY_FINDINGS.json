@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-05",
+  "findings": [
+    {
+      "id": "F01-A5-F001",
+      "severity": "MEDIUM",
+      "component": "Identity HTTP persistence",
+      "status": "RESOLVED",
+      "blocking": true,
+      "evidence": "HTTP reproduction returned 500 without X-Request-ID; 13 added regressions and real outages now return correlated 503",
+      "fix": "Typed DatabaseSecurityError and common persistence/provider 503 handlers; no broad suppression of programming errors",
+      "tests": [
+        "test_identity_failures.py",
+        "F01-A5_REAL_RESULTS.json"
+      ]
+    },
+    {
+      "id": "F01-A5-F002",
+      "severity": "HIGH",
+      "component": "Human MFA",
+      "status": "RESOLVED",
+      "blocking": true,
+      "evidence": "Existing flow/evidence only established password authentication; maintainer chose MFA for every human",
+      "fix": "Keycloak required password plus TOTP flow for both human clients, enrollment through supported provider forms, SSO invalidated and absence of prior local sessions verified",
+      "tests": [
+        "F01-A5_IDP_POLICY.json",
+        "F01-A5_REAL_RESULTS.json"
+      ]
+    },
+    {
+      "id": "F01-A5-F003",
+      "severity": "MEDIUM",
+      "component": "pydantic-settings",
+      "status": "RESOLVED",
+      "blocking": false,
+      "advisory": "CVE-2026-58203 / GHSA-4xgf-cpjx-pc3j",
+      "applicability": "NestedSecretsSettingsSource is not used by AutoSOC; targeted defense-in-depth patch",
+      "fix": "2.13.1 → 2.14.2",
+      "source": "https://github.com/pydantic/pydantic-settings/security/advisories/GHSA-4xgf-cpjx-pc3j",
+      "tests": [
+        "F01-A5_DEPENDENCY_AUDIT_BEFORE.json",
+        "F01-A5_DEPENDENCY_AUDIT.json",
+        "F01-A5_TEST_RESULTS.xml"
+      ]
+    },
+    {
+      "id": "F01-A5-F004",
+      "severity": "MEDIUM",
+      "component": "pytest development dependency",
+      "status": "RESOLVED",
+      "blocking": false,
+      "advisory": "PYSEC-2026-1845 / CVE-2025-71176",
+      "applicability": "Local temporary-directory risk in test tooling; scanner repeated the same advisory twice, not two distinct defects",
+      "fix": "9.0.2 → 9.0.3",
+      "source": "https://docs.pytest.org/en/stable/changelog.html#pytest-9-0-3-2026-04-07",
+      "tests": [
+        "F01-A5_DEPENDENCY_AUDIT_BEFORE.json",
+        "F01-A5_DEPENDENCY_AUDIT.json"
+      ]
+    },
+    {
+      "id": "F01-A5-F005",
+      "severity": "LOW",
+      "component": "Dependency-outage test coordinator",
+      "status": "RESOLVED",
+      "blocking": true,
+      "evidence": "Scenario assertions completed but cleanup failed with AdminShutdown on a stale maintenance pool; first attempt remains FAILED",
+      "fix": "Coordinator pool_pre_ping and explicit disposal before cleanup; verified synthetic schema removed; clean rerun required and passed",
+      "tests": [
+        "F01-A5_REAL_RESULTS_INITIAL_FAILED.json",
+        "F01-A5_REAL_RESULTS.json"
+      ]
+    },
+    {
+      "id": "F01-A5-F006",
+      "severity": "LOW",
+      "component": "Route inventory coverage",
+      "status": "RESOLVED",
+      "blocking": false,
+      "evidence": "Previous 29-entry inventory omitted documentation HEAD methods and oauth2 redirect; no unprotected operational endpoint discovered",
+      "fix": "Recursively inspect FastAPI lazy routers and cross-check all 26 API operations against OpenAPI; 34 method/path combinations and 18 protected operations classified",
+      "tests": [
+        "F01-A5_ROUTE_INVENTORY.json"
+      ]
+    }
+  ],
+  "unresolved_blocking_findings": 0,
+  "blocked_supplemental_checks": [
+    {
+      "check": "Docker Scout OS/image packages",
+      "status": "BLOCKED",
+      "reason": "Docker Hub login required; both local-image attempts exited 1",
+      "evidence": "F01-A5_IMAGE_ANALYSIS.json",
+      "impact": "No full image/OS vulnerability conclusion; retain before production and DevSecOps F01-D"
+    }
+  ],
+  "execution_incidents": [
+    {
+      "incident": "Cold offline cache lacked the pinned h11 wheel",
+      "initial": "FAILED",
+      "resolution": "Download exact locked artifacts over verified HTTPS, then repeat clean offline installation",
+      "evidence": "F01-A5_REPRODUCIBILITY_INITIAL_FAILED.json",
+      "final": "PASSED"
+    },
+    {
+      "incident": "Gitleaks generic-api-key matched four source fingerprints",
+      "initial": "FAILED",
+      "resolution": "Each value verified against SHA-256 of its file, then represented as explicit hash/path records; all files and rules retained",
+      "evidence": "F01-A5_SECRET_SCAN_FALSE_POSITIVES.json",
+      "final": "PASSED strict full rescan, no exclusions or disabled rules"
+    }
+  ],
+  "residual_risks": [
+    {
+      "id": "F01-A5-R01",
+      "risk": "PostgreSQL laboratory transport has no TLS",
+      "target": "F02",
+      "condition": "Trusted CA, valid certificates, server identity, rejection of plaintext where required, API/worker/migrator/bootstrap configuration and certificate rotation; production loaders already require verify-full"
+    },
+    {
+      "id": "F01-A5-R02",
+      "risk": "Keycloak H2/start-dev and temporary laboratory CA",
+      "target": "F02 production deployment",
+      "condition": "Supported provider storage, backup/recovery and production TLS/operations acceptance"
+    },
+    {
+      "id": "F01-A5-R03",
+      "risk": "Processes share the laboratory OS account",
+      "target": "F02 service isolation",
+      "condition": "Separate process identities and secrets; current private-file loading is not isolation from arbitrary code as the same OS user"
+    },
+    {
+      "id": "F01-A5-R04",
+      "risk": "Privileged DBA/owner can change audit records or ACL",
+      "target": "Operational trust boundary",
+      "condition": "Restricted maintenance and oversight; append-only is proven only against operational roles, not WORM"
+    },
+    {
+      "id": "F01-A5-R05",
+      "risk": "Image/OS package scan not executed because Docker Scout needs Docker Hub login",
+      "target": "F01-D and before production promotion",
+      "condition": "Execute image/SBOM analysis with an authorized scanner and assess findings; no clean OS claim"
+    },
+    {
+      "id": "F01-A5-R06",
+      "risk": "Global HTTP rate limiting and periodic expired-attempt/session cleanup are outside the verified identity controls",
+      "target": "Operational API/edge deployment in remaining F01/F02",
+      "condition": "Bound resource use and retention before broader exposure; password/OTP brute-force blocking in Keycloak is already verified"
+    },
+    {
+      "id": "F01-A5-R07",
+      "risk": "Local logout/revocation does not invalidate every already-issued provider JWT or all SSO sessions",
+      "target": "Documented identity contract",
+      "condition": "Use local disable/revoke for immediate Core access removal; external JWT validity remains bounded by exp"
+    },
+    {
+      "id": "F01-A5-R08",
+      "risk": "No remote CI execution, full ASVS audit or enterprise multi-tenancy certification",
+      "target": "Remaining F01 and later validation",
+      "condition": "Complete the appropriate phase gates; F01 remains IN_PROGRESS"
+    }
+  ]
+}

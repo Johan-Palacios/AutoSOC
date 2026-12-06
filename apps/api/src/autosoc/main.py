@@ -5,8 +5,12 @@ from uuid import uuid4
 from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
-from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exception_handlers import request_validation_exception_handler, http_exception_handler
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from sqlalchemy import create_engine, text
+from sqlalchemy.exc import SQLAlchemyError
+
+from .database import DatabaseSecurityError
 
 from .config import Settings
 from .security.dependencies import AuthenticatedIdentity, authenticated_identity
@@ -21,7 +25,12 @@ from .security.pagination import Pagination
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings()
-    engine = create_engine(settings.database_url, pool_pre_ping=True)
+    from .database import runtime_engine
+    from sqlalchemy.engine import make_url
+    if make_url(settings.database_url).get_backend_name() == "sqlite" and settings.environment == "test":
+        engine = create_engine(settings.database_url, pool_pre_ping=True)
+    else:
+        engine = runtime_engine(settings.database_url, "api")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -65,6 +74,29 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return schema
 
     app.openapi = secured_openapi
+
+    @app.exception_handler(SQLAlchemyError)
+    @app.exception_handler(DatabaseSecurityError)
+    async def persistence_unavailable(request: Request, error: Exception):
+        # The transaction has unwound before this handler. Never log exception
+        # strings, SQL, credentials or attempt a second write to an unavailable DB.
+        import logging
+        logging.getLogger("autosoc.persistence").error(
+            "Persistence dependency unavailable",
+            extra={"correlation_id": request.state.request_id})
+        return JSONResponse(status_code=503, media_type="application/problem+json",
+            headers={"Cache-Control": "no-store"},
+            content={"type": "about:blank", "title": "Service unavailable", "status": 503,
+                     "detail": "Dependency unavailable", "request_id": request.state.request_id})
+
+    @app.exception_handler(StarletteHTTPException)
+    async def lifecycle_error(request: Request, error: StarletteHTTPException):
+        if error.status_code == 503:
+            return JSONResponse(status_code=503, media_type="application/problem+json",
+                headers={**(error.headers or {}), "Cache-Control": "no-store"},
+                content={"type": "about:blank", "title": "Service unavailable", "status": 503,
+                         "detail": "Dependency unavailable", "request_id": request.state.request_id})
+        return await http_exception_handler(request, error)
 
     @app.exception_handler(RequestValidationError)
     async def safe_validation_error(request: Request, error: RequestValidationError):

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-05",
+  "tool": "Docker Scout 1.27.0",
+  "scope": "public local image packages; no runtime volumes or environment",
+  "postgres": {
+    "image": "postgres:17.12-bookworm",
+    "exit_code": 1,
+    "seconds": 1.275,
+    "status": "BLOCKED",
+    "reason": "Docker Scout requires a Docker Hub login; current session is unauthenticated. No image vulnerability report was generated."
+  },
+  "keycloak": {
+    "image": "quay.io/keycloak/keycloak:26.8.2",
+    "exit_code": 1,
+    "seconds": 1.116,
+    "status": "BLOCKED",
+    "reason": "Docker Scout requires a Docker Hub login; current session is unauthenticated. No image vulnerability report was generated."
+  },
+  "scope_limitation": "Supplemental OS/container-package analysis. Python locked dependencies were separately audited; full DevSecOps pipeline remains F01-D."
+}

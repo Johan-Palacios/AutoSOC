@@ -10,10 +10,11 @@ import sys
 from pathlib import Path
 from uuid import UUID, uuid4
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session
 
-from ..config import Settings
+from ..config import BootstrapSettings
+from ..database import load_url, runtime_engine
 from ..domain.access import Role
 from .internal import (
     LocalAccessDenied, bootstrap, disable_identity, identity_audit,
@@ -42,8 +43,8 @@ def main():
     disable.add_argument("--identity", required=True, type=UUID)
     disable.add_argument("--kind", choices=("human", "service"), required=True)
     args = parser.parse_args()
-    settings = Settings()
-    engine = create_engine(settings.database_url, pool_pre_ping=True)
+    settings = BootstrapSettings()
+    engine = runtime_engine(load_url("bootstrap"), "bootstrap")
     correlation = uuid4()
     try:
         identity = None
@@ -54,6 +55,7 @@ def main():
                                     allowed_clients=settings.oidc_human_clients | settings.oidc_service_clients)
             identity = verifier.verify_access_token(token)
         with Session(engine) as db, db.begin():
+            database_role = db.scalar(text("SELECT session_user"))
             if args.command == "bootstrap":
                 approval = json.loads(args.approval.read_text())
                 name = approval["organization_name"]
@@ -75,7 +77,7 @@ def main():
             else:
                 disable_identity(db, args.identity, args.kind, correlation)
                 result = args.identity
-        print(json.dumps({"status": "success", "result": str(result), "correlation_id": str(correlation)}))
+        print(json.dumps({"status": "success", "result": str(result), "correlation_id": str(correlation), "database_role": database_role}))
     except (LocalAccessDenied, AuthenticationError, ProviderUnavailable, ValueError, KeyError, OSError):
         with Session(engine) as db, db.begin():
             identity_audit(db, args.command + ".denied", correlation, result="denied",

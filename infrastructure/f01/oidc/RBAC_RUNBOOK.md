@@ -1,5 +1,6 @@
 # Runbook F01-A.3 · RBAC y recursos
 
+Desde F01-A.4 las credenciales y migraciones se separan por proceso. Aplicar primero [DATABASE_RUNBOOK.md](../DATABASE_RUNBOOK.md); estas instrucciones de identidad conservan su alcance funcional.
 Reutiliza el [laboratorio de sesiones](SESSION_RUNBOOK.md), Docker Desktop y los volúmenes F01 existentes. No iniciar Wazuh/Ollama ni instalar otro daemon.
 
 ## Preparar y ejecutar
@@ -61,3 +62,6 @@ Los cambios A.3 permanecen sin commit para revisión del mantenedor. Antes de su
 ## Detener
 
 Los harness detienen FastAPI automáticamente. Para parar PostgreSQL/Keycloak conservando datos, usar los comandos stop del runbook A.2 o docker stop sobre los dos contenedores F01. Nunca down -v ni prune. Otros proyectos y los dieciséis volúmenes F00 se conservan.
+
+
+F01-A.5 exige MFA en ambos clientes humanos y añade fallos reales; seguir [SECURITY_RUNBOOK](../SECURITY_RUNBOOK.md). Los harness conservan sus aserciones y manejan los formularios OTP del proveedor.

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-05",
+  "uv": "0.9.30",
+  "steps": {
+    "lock": {
+      "status": "PASSED",
+      "seconds": 0.617,
+      "exit_code": 0
+    },
+    "clean_install": {
+      "status": "FAILED",
+      "seconds": 0.311,
+      "exit_code": 1
+    }
+  },
+  "diagnosis": "Offline cold-cache attempt could not fetch the pinned h11 wheel; lock remained valid. No project dependency defect."
+}

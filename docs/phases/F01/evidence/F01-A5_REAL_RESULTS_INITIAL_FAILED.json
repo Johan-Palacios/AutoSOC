@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-04",
+  "method": "Real Keycloak password plus required TOTP, HTTPS BFF and restricted PostgreSQL identities; disposable schemas",
+  "steps": {
+    "A1": {
+      "exit_code": 0,
+      "seconds": 3.662,
+      "status": "PASSED"
+    },
+    "A2": {
+      "exit_code": 0,
+      "seconds": 58.353,
+      "status": "PASSED"
+    },
+    "A3_A4_A5": {
+      "exit_code": 1,
+      "seconds": 183.385,
+      "status": "FAILED"
+    }
+  },
+  "A1": {
+    "service": {
+      "status": 200,
+      "identity_type": "service"
+    },
+    "anonymous": 401,
+    "altered_signature": 401,
+    "wrong_audience": 401,
+    "human": {
+      "status": 200,
+      "identity_type": "human"
+    },
+    "id_token_as_access": 401
+  },
+  "A2": {
+    "unregistered_human": 401,
+    "bootstrap_idempotent": true,
+    "human_session": 200,
+    "session_after_api_restart": 200,
+    "specific_revocation": 401,
+    "logout": 200,
+    "after_logout": 401,
+    "absolute_expiry": 401,
+    "second_verified_administrator": true,
+    "disabled_existing_session": 401,
+    "disabled_new_login": 401,
+    "unregistered_service": 401,
+    "registered_service": 200,
+    "service_as_human_session": 401,
+    "service_bootstrap_denied": true,
+    "disabled_service": 401,
+    "wrong_audience_service": 401,
+    "audit_sanitized": true
+  },
+  "failure_analysis": "All scenario assertions completed, but cleanup reused a stale maintenance connection after the intentional PostgreSQL restart. Fixed pre-ping/disposal; exact synthetic schema verified and removed. Final acceptance requires a clean rerun."
+}

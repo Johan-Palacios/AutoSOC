@@ -29,13 +29,12 @@ def web(db, tmp_path):
     secret, key = tmp_path / "client-secret", tmp_path / "key"
     secret.write_text("x" * 48)
     key.write_bytes(Fernet.generate_key())
-    settings = Settings(environment="test", database_url="sqlite://", oidc_issuer=IDENTITY.issuer,
+    settings = Settings(environment="test", database_url=engine.api_url.render_as_string(hide_password=False), oidc_issuer=IDENTITY.issuer,
                         oidc_audience="api", oidc_human_clients=frozenset({"bff"}),
                         oidc_service_clients=frozenset({"service"}), bff_client_id="bff",
                         bff_client_secret_file=str(secret), session_key_file=str(key),
                         bff_redirect_uri="https://testserver/api/v1/auth/callback")
     app = create_app(settings)
-    app.state.engine = engine
     app.state.bff.authorize_url = lambda state, nonce, challenge: (
         "https://issuer.test/authorize?state=" + state + "&nonce=" + nonce + "&code_challenge=" + challenge)
     app.state.bff.exchange = lambda *args: IDENTITY
