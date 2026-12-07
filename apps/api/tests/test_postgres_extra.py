@@ -7,14 +7,18 @@ from sqlalchemy.orm import Session
 
 from autosoc.persistence.models import DurableJob, Incident, OutboxEvent
 from autosoc.persistence.work import claim, finish, ingest
-from test_postgres import db, pytestmark
+from test_postgres import db as db, pytestmark as pytestmark
 
 
 def test_concurrent_duplicate_ingestion(db):
     engine, organization = db
+
     def submit(_):
         with Session(engine) as session, session.begin():
-            return ingest(session, organization, "same-source", "CRITICAL", "P0", uuid4(), "test")
+            return ingest(
+                session, organization, "same-source", "CRITICAL", "P0", uuid4(), "test"
+            )
+
     with ThreadPoolExecutor(max_workers=2) as executor:
         results = list(executor.map(submit, range(2)))
     assert results[0][0] == results[1][0]
@@ -32,7 +36,9 @@ def test_retry_then_terminal_failure(db):
         with Session(engine.worker_engine) as session, session.begin():
             acquired = claim(session)
             assert acquired
-            assert finish(session, *acquired, error="network_unavailable", retryable=True)
+            assert finish(
+                session, *acquired, error="network_unavailable", retryable=True
+            )
             job = session.get(DurableJob, acquired[0])
             assert job.attempts == attempt
             assert job.state == ("failed" if attempt == 3 else "pending")

@@ -1,6 +1,6 @@
 # Aceptación integral F01-A
 
-Fecha: 2026-12-05. **GO técnico; preparada para cierre formal del mantenedor.** Se conservan los 15 identificadores originales. Los 74 criterios A.1–A.4 y los 15 A5 son comprobaciones complementarias, no reemplazos.
+Consolidada el 2026-12-05; cierre formal aprobado por el mantenedor el 2026-12-06. **F01-A COMPLETED — GO técnico dentro del alcance validado.** Se conservan los 15 identificadores originales. Los 74 criterios A.1–A.4 y los 15 A5 son comprobaciones complementarias, no reemplazos.
 
 | ID original | Criterio | Método y resultado observado | Estado | Complementarios | Limitación |
 |---|---|---|---|---|---|

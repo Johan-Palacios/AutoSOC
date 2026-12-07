@@ -22,8 +22,10 @@ BASE = "https://localhost:58443"
 
 
 def configure(runtime, rbac=False, security=False):
-    compose = ["docker", "compose", "-f", str(runtime / "compose.json")]
-    image = json.loads((runtime / "compose.json").read_text())["services"]["keycloak"]["image"]
+    compose_definition = json.loads((runtime / "compose.json").read_text())
+    project_name = compose_definition.get("name", "autosoc-f01-oidc")
+    compose = ["docker", "compose", "-p", project_name, "-f", str(runtime / "compose.json")]
+    image = compose_definition["services"]["keycloak"]["image"]
     for name, value in (("bff-secret", secrets.token_urlsafe(32)),
                         ("session-key", Fernet.generate_key().decode())):
         path = runtime / name
@@ -43,10 +45,11 @@ def configure(runtime, rbac=False, security=False):
     subprocess.run(compose + ["stop", "keycloak"], check=True, stdout=subprocess.DEVNULL)
     if security:
         # H2 must be copied while this single node is stopped.
-        backup = Path(__file__).resolve().parents[3] / "infrastructure/f01/.runtime/a5-20261204/keycloak-before"
+        backup = (Path(__file__).resolve().parents[3] / "infrastructure/f01/.runtime/a5-20261204/keycloak-before"
+                  if project_name == "autosoc-f01-oidc" else runtime / "keycloak-before")
         if not backup.exists():
             backup.mkdir(mode=0o700, parents=True)
-            subprocess.run(["docker", "cp", "autosoc-f01-oidc-keycloak-1:/opt/keycloak/data/h2",
+            subprocess.run(["docker", "cp", project_name + "-keycloak-1:/opt/keycloak/data/h2",
                             str(backup / "h2")], check=True, stdout=subprocess.DEVNULL)
             for item in backup.rglob("*"):
                 item.chmod(0o700 if item.is_dir() else 0o600)
@@ -54,7 +57,7 @@ def configure(runtime, rbac=False, security=False):
         result = subprocess.run([
             "docker", "run", "--rm", "--network", "none", "--memory", "2g",
             "-e", "AUTOSOC_TEMP_ADMIN_SECRET", "-e", "JAVA_OPTS_KC_HEAP=-Xms256m -Xmx1024m",
-            "-v", "autosoc-f01-oidc_keycloak_data:/opt/keycloak/data", image,
+            "-v", project_name + "_keycloak_data:/opt/keycloak/data", image,
             "bootstrap-admin", "service", "--client-id", CLIENT,
             "--client-secret:env", "AUTOSOC_TEMP_ADMIN_SECRET", "--no-prompt", "--db=dev-file"],
             env=env, capture_output=True)
@@ -122,7 +125,8 @@ def configure(runtime, rbac=False, security=False):
                     "credentials": [{"type": "password", "value": credentials["a3_password"], "temporary": False}],
                 })
         if security:
-            security_backup = Path(__file__).resolve().parents[3] / "infrastructure/f01/.runtime/a5-20261204/keycloak-before"
+            security_backup = (Path(__file__).resolve().parents[3] / "infrastructure/f01/.runtime/a5-20261204/keycloak-before"
+                               if project_name == "autosoc-f01-oidc" else runtime / "keycloak-before")
             prior = security_backup / "realm-before.json"
             if not prior.exists():
                 prior.write_text(json.dumps(admin("GET", "autosoc-lab")))
@@ -189,7 +193,8 @@ def configure(runtime, rbac=False, security=False):
             evidence["old_sso_sessions_revoked"] = True
             evidence["executions"] = [{key: item.get(key) for key in ("displayName", "providerId", "requirement", "level")}
                 for item in admin("GET", "autosoc-lab/authentication/flows/" + alias + "/executions")]
-            target = Path(__file__).resolve().parents[3] / "docs/phases/F01/evidence/F01-A5_IDP_POLICY.json"
+            target = (Path(__file__).resolve().parents[3] / "docs/phases/F01/evidence/F01-A5_IDP_POLICY.json"
+                      if project_name == "autosoc-f01-oidc" else runtime / "idp-security-policy.json")
             target.write_text(json.dumps(evidence, indent=2) + chr(10))
     finally:
         for client in temporary:

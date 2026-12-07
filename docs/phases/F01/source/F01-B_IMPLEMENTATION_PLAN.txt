@@ -1,0 +1,963 @@
+# AutoSOC — F01-B: Integración operacional, ingesta autenticada y procesamiento durable
+
+## 1. Rol y objetivo
+
+Actúa como un equipo sénior especializado en arquitectura de software, desarrollo backend, plataformas SIEM/SOC, procesamiento de eventos, PostgreSQL, FastAPI, sistemas distribuidos, resiliencia y aseguramiento de calidad.
+
+Tu responsabilidad es implementar y completar F01-B, reutilizando la fundación de seguridad y los servicios de procesamiento durable existentes.
+
+El objetivo principal es demostrar un recorrido operacional real desde la recepción autenticada de una alerta hasta la creación, procesamiento y consulta de un caso persistente.
+
+No reconstruyas F01-A ni implementes todavía el frontend.
+
+## 2. Contexto actual
+
+Repositorio:
+
+    /home/johan/workspace/autosoc
+
+Rama activa:
+
+    main
+
+DSS vigente:
+
+    docs/dss/v0.2.0/README.md
+
+Estado al 5 de diciembre de 2026:
+
+- F00: CONDITIONAL GO, 17/20 criterios.
+- F01: IN_PROGRESS.
+- F01-A.1: GO.
+- F01-A.2: GO.
+- F01-A.3: GO técnico.
+- F01-A.4: GO técnico.
+- F01-A.5: GO técnico.
+- F01-A: GO técnico, preparada para cierre formal.
+- 227 pruebas automatizadas aprobadas.
+- Cero fallos y omisiones.
+- MFA humano obligatorio.
+- Autenticación OIDC real mediante Keycloak.
+- Sesiones BFF funcionales.
+- Bootstrap transaccional.
+- Identidades internas humanas y de servicio.
+- RBAC efectivo.
+- Autorización por recurso.
+- Restricciones organizacionales.
+- Revocación de permisos y sesiones.
+- Roles restringidos PostgreSQL.
+- Auditoría protegida contra modificaciones operativas.
+- Gitleaks sin hallazgos.
+- Dependencias Python sin vulnerabilidades conocidas según el análisis realizado.
+- Docker Scout BLOCKED por requerir autenticación en Docker Hub.
+- TLS PostgreSQL productivo pendiente para F02.
+- PostgreSQL y Keycloak saludables.
+- F00 preservado.
+- Cambios sin commit, push ni merge.
+
+Comprueba estos datos contra el repositorio antes de implementar.
+
+La ejecución de F01-B deberá respetar la aprobación formal de F01-A por parte del mantenedor. No inventes una aprobación que no exista.
+
+## 3. Documentación obligatoria
+
+Revisa:
+
+    AGENTS.md
+    docs/dss/v0.2.0/README.md
+    docs/phases/F01/STATUS.md
+    docs/phases/F01/F01-A5_REPORT.md
+    docs/phases/F01/F01-A_ACCEPTANCE.md
+    docs/phases/F01/F01-A4_REPORT.md
+    docs/phases/F01/EXCEPCIONES_F00.md
+    docs/phases/F01/evidence/
+    docs/adr/
+    docs/security/
+    apps/api/
+    infrastructure/f01/
+
+Revisa especialmente:
+
+- ADR-011: integración de alertas Wazuh.
+- ADR-012: procesamiento durable y orden de creación de casos.
+- ADR-013: contrato experimental de triage.
+- Contratos de arquitectura.
+- Esquemas de eventos.
+- Contratos OpenAPI.
+- Matriz RBAC existente.
+- Migraciones.
+- Repositorios.
+- Servicios de ingesta.
+- Transactional outbox.
+- Workers.
+- Leases.
+- Reintentos.
+- Auditoría.
+
+Respeta las decisiones arquitectónicas posteriores registradas en el repositorio.
+
+## 4. Preservación del trabajo existente
+
+Antes de realizar modificaciones:
+
+1. Comprueba git status.
+2. Inspecciona git diff y git diff --cached.
+3. Verifica la rama activa.
+4. Identifica el HEAD actual.
+5. Conserva los cambios acumulados de F01-A.
+6. Comprueba la revisión actual de Alembic.
+7. Identifica las funcionalidades operacionales ya implementadas.
+8. Ejecuta la regresión inicial de las 227 pruebas.
+
+No realices commits, push, merge, reset destructivo, eliminación de ramas ni limpieza destructiva.
+
+No reconstruyas los ocho puertos arquitectónicos.
+
+No sustituyas la implementación existente de procesamiento durable si supera sus comprobaciones.
+
+## 5. Alcance obligatorio de F01-B
+
+Completa:
+
+- Contrato de ingesta autenticada.
+- Validación de alertas.
+- Identidad y permisos del emisor.
+- Normalización mínima.
+- Idempotencia.
+- Persistencia de alertas.
+- Creación determinista de casos.
+- Transactional outbox.
+- Procesamiento durable.
+- Reclamación concurrente.
+- Recuperación de leases.
+- Recuperación tras reinicios.
+- Readiness de API y workers.
+- Consulta operacional autorizada.
+- Trazabilidad.
+- Pruebas de integración.
+- Documentación y aceptación.
+
+La integración definitiva con Wazuh continúa perteneciendo a F03.
+
+El motor completo de correlación corresponde a F04.
+
+## 6. Contrato de ingesta
+
+Revisa el contrato de eventos vigente en el DSS.
+
+Implementa o completa un endpoint versionado de ingesta, conceptualmente:
+
+    POST /api/v1/alerts/ingest
+
+Adapta la ruta al OpenAPI y a las convenciones existentes.
+
+El contrato deberá contemplar, según el DSS:
+
+- Versión del esquema.
+- Identificador externo del evento.
+- Fuente.
+- Identidad del conector.
+- Identidad del endpoint, cuando corresponda.
+- Timestamp del evento.
+- Timestamp de recepción.
+- Severidad original.
+- Categoría.
+- Regla o referencia de detección.
+- Datos normalizados.
+- Referencia a evidencia original.
+- Correlation ID.
+- Metadatos permitidos.
+
+No inventes un nuevo sobre de eventos incompatible con el DSS.
+
+Preserva el evento original dentro de los límites definidos de almacenamiento y privacidad.
+
+La ingesta de F01-B deberá trabajar con fixtures y fuentes sintéticas autorizadas.
+
+No presentes estas alertas como detecciones reales de infraestructura productiva.
+
+## 7. Autenticación y autorización de ingesta
+
+Reutiliza la integración Keycloak, las identidades internas y RBAC aprobados.
+
+La ingesta deberá aceptar exclusivamente identidades de servicio activas y expresamente autorizadas.
+
+Utiliza Client Credentials.
+
+Verifica:
+
+- Access token válido.
+- Issuer y audiencia.
+- Cliente autorizado.
+- Identidad de servicio registrada.
+- Estado activo.
+- Permiso explícito de ingesta.
+- Organización autorizada.
+- Fuente autorizada cuando corresponda.
+
+No confíes únicamente en el identificador de organización incluido en la solicitud.
+
+El ámbito deberá resolverse desde la identidad interna y sus concesiones persistidas.
+
+Rechaza:
+
+- Solicitudes anónimas.
+- Tokens inválidos.
+- ID tokens.
+- Tokens de servicios desconocidos.
+- Servicios desactivados.
+- Servicios sin permiso de ingesta.
+- Alertas de organizaciones no autorizadas.
+- Suplantación de fuentes.
+- Solicitudes humanas cuando el contrato esté reservado a conectores.
+
+Conserva MFA humano obligatorio para el acceso operacional mediante sesiones BFF.
+
+No habilites excepciones de autenticación para simplificar las pruebas.
+
+## 8. Validación y normalización
+
+Implementa una validación estricta de entradas.
+
+Comprueba:
+
+- Tipos.
+- Campos obligatorios.
+- Enumeraciones.
+- Tamaños máximos.
+- Identificadores.
+- Fechas.
+- Zonas horarias.
+- Versiones de esquema.
+- Estructuras anidadas.
+- Severidades.
+- Metadatos permitidos.
+
+Establece límites razonables y documentados para el tamaño de solicitudes y eventos.
+
+Conserva timestamps UTC y diferencia el instante original del evento del instante de recepción.
+
+Aplica normalización determinista mínima.
+
+No implementes todavía un motor universal de parsers, enriquecimiento CTI o correlación avanzada.
+
+Trata el contenido de las alertas como datos no confiables.
+
+No ejecutes instrucciones, comandos ni contenido incluido en los eventos.
+
+No devuelvas datos sensibles innecesarios en errores de validación.
+
+## 9. Idempotencia y replay
+
+Reutiliza los mecanismos de deduplicación previamente implementados.
+
+Define una identidad estable de evento considerando su organización, fuente y referencia externa conforme al contrato existente.
+
+Comprueba:
+
+- Reenvío idéntico de una alerta.
+- Reenvío concurrente.
+- Eventos de distintas organizaciones con referencias coincidentes.
+- Colisiones de identificadores.
+- Reenvío con contenido incompatible.
+- Reintento después de perder la respuesta HTTP.
+- Persistencia de claves de idempotencia después de reinicios.
+
+Un evento repetido no deberá generar:
+
+- Alertas duplicadas.
+- Casos duplicados.
+- Trabajos equivalentes duplicados.
+- Efectos operacionales repetidos.
+
+Si una referencia existente se presenta con contenido incompatible, rechaza el conflicto o aplica la política definida en el contrato y registra auditoría.
+
+La comparación de contenido no deberá depender de timestamps o identificadores generados por el servidor durante cada intento.
+
+Documenta la semántica exacta de idempotencia.
+
+No prometas procesamiento exactamente una vez en sistemas distribuidos.
+
+## 10. Creación transaccional del caso
+
+Conserva la decisión arquitectónica de F00:
+
+El caso debe existir antes de depender del análisis de inteligencia artificial.
+
+Para una alerta aceptada, aplica una transacción coherente que incluya las operaciones requeridas:
+
+    Evento validado
+        → Persistencia de alerta
+        → Creación de caso según política determinista
+        → Registro de outbox y trabajos correspondientes
+        → Auditoría obligatoria
+        → Confirmación de transacción
+        → Respuesta HTTP
+
+No confirmes una ingesta que todavía no haya sido persistida.
+
+No introduzcas un estado parcialmente exitoso que deje alertas o casos inconsistentes.
+
+Verifica rollback ante fallos en:
+
+- Persistencia de la alerta.
+- Creación del caso.
+- Outbox.
+- Trabajos.
+- Auditoría obligatoria.
+
+Reutiliza los modelos y servicios existentes.
+
+No implementes correlación empresarial avanzada durante F01-B.
+
+## 11. Severidad y protección frente a IA
+
+Conserva los resultados y restricciones de F00.
+
+Diferencia:
+
+- Severidad original.
+- Severidad efectiva.
+- Severidad sugerida por IA.
+- Prioridad operacional.
+- Revisión humana.
+
+Ninguna sugerencia experimental de IA podrá:
+
+- Reducir unilateralmente una severidad crítica.
+- Eliminar alertas.
+- Eliminar casos.
+- Eliminar evidencias.
+- Cerrar incidentes críticos.
+- Suprimir notificaciones obligatorias.
+- Modificar permisos.
+- Ejecutar operaciones administrativas.
+
+Demuestra que una alerta crítica genera y conserva el caso correspondiente con IA deshabilitada.
+
+No descargues modelos adicionales.
+
+No implementes el Model Gateway definitivo de F05.
+
+## 12. Procesamiento durable y outbox
+
+Consolida los servicios existentes de PostgreSQL.
+
+Comprueba que los trabajos contienen información suficiente para identificar:
+
+- Tipo de trabajo.
+- Entidad asociada.
+- Organización.
+- Estado.
+- Intentos.
+- Disponibilidad para ejecución.
+- Propietario del lease.
+- Expiración del lease.
+- Referencia de idempotencia.
+- Correlation ID.
+- Último error sanitizado.
+
+Adapta los campos a los modelos existentes.
+
+Documenta las diferencias entre eventos outbox y trabajos ejecutables.
+
+Conserva las garantías transaccionales entre ambos mecanismos.
+
+Implementa únicamente los manejadores necesarios para demostrar procesamiento operacional real dentro del alcance de F01-B.
+
+Los manejadores experimentales o simulados deberán identificarse explícitamente.
+
+No representes un aviso simulado como una notificación enviada a Telegram.
+
+## 13. Workers y concurrencia
+
+Reutiliza la implementación existente de workers independientes.
+
+Comprueba:
+
+- Reclamación concurrente de trabajos.
+- Bloqueos de filas.
+- Leases.
+- Propiedad de reclamación.
+- Fencing o mecanismo equivalente.
+- Reintentos.
+- Backoff.
+- Máximo de intentos.
+- Errores transitorios.
+- Errores permanentes.
+- Estado terminal de trabajos fallidos.
+- Idempotencia de efectos.
+
+Un worker con lease expirado no deberá poder confirmar resultados que correspondan a una reclamación posterior de otro worker.
+
+Los workers deberán utilizar sus credenciales restringidas de PostgreSQL, aprobadas en F01-A.4.
+
+No concedas privilegios administrativos para conseguir que las pruebas funcionen.
+
+Si una nueva operación necesita permisos adicionales, justifica el privilegio mínimo, actualiza la matriz y ejecuta las pruebas negativas correspondientes.
+
+## 14. Recuperación tras reinicios
+
+Esta es una actividad obligatoria y no puede verificarse exclusivamente mediante mocks.
+
+Demuestra los siguientes escenarios:
+
+### Reinicio de FastAPI
+
+- Ingerir una alerta.
+- Confirmar su persistencia.
+- Detener FastAPI de forma controlada.
+- Reiniciar FastAPI.
+- Consultar el mismo caso.
+- Verificar identidad, correlación y datos conservados.
+
+### Reinicio de worker
+
+- Crear trabajos pendientes.
+- Iniciar un worker.
+- Detenerlo.
+- Reiniciarlo.
+- Verificar continuación del procesamiento.
+
+### Terminación inesperada de worker
+
+- Permitir que un worker reclame un trabajo.
+- Terminar el proceso de laboratorio antes de completar el trabajo.
+- Esperar la expiración del lease.
+- Iniciar otro worker.
+- Verificar recuperación.
+- Verificar ausencia de efectos duplicados.
+
+### Reinicio de PostgreSQL
+
+- Persistir alertas, casos y trabajos pendientes.
+- Reiniciar únicamente PostgreSQL F01.
+- Recuperar conexiones.
+- Verificar integridad de datos.
+- Continuar el procesamiento.
+- Consultar los casos mediante la API autenticada.
+
+### Reintento tras fallo transitorio
+
+- Provocar un fallo controlado de un manejador de laboratorio.
+- Verificar reprogramación.
+- Recuperar la dependencia.
+- Confirmar procesamiento satisfactorio.
+
+### Fallo permanente
+
+- Ejecutar un trabajo sintético diseñado para fallar de manera permanente.
+- Verificar límite de intentos y estado terminal.
+- Conservar alerta, caso y evidencia.
+- Registrar el fallo sin bloquear indefinidamente otros trabajos.
+
+Todas las pruebas deberán ejecutarse exclusivamente sobre infraestructura y datos autorizados de laboratorio.
+
+No detengas ni modifiques servicios ajenos.
+
+## 15. Liveness y readiness
+
+Completa los controles de salud pendientes.
+
+Diferencia:
+
+### Liveness
+
+Indica si el proceso continúa funcionando y puede ejecutar su ciclo básico.
+
+### Readiness
+
+Comprueba, según el componente:
+
+- Configuración válida.
+- Conectividad PostgreSQL.
+- Revisión de Alembic esperada.
+- Esquema compatible.
+- Identidad operativa correcta.
+- Dependencias obligatorias disponibles.
+
+Utiliza las revisiones esperadas reales del proyecto.
+
+No fijes arbitrariamente una revisión si existen múltiples heads válidos o una estrategia diferente documentada.
+
+Un esquema incompatible no deberá considerarse listo.
+
+Comprueba que Ollama y Telegram deshabilitados no invaliden el readiness del núcleo cuando sean componentes opcionales.
+
+Diferencia la disponibilidad de ingesta, autenticación y consulta de casos si presentan dependencias distintas.
+
+Incluye controles de salud operacional del worker sin revelar secretos ni información sensible.
+
+## 16. Consulta operacional de casos
+
+Reutiliza los endpoints de lectura implementados durante A.3.
+
+No reconstruyas las consultas que ya están protegidas mediante RBAC.
+
+Comprueba que un usuario humano autorizado pueda consultar:
+
+- Alerta recibida.
+- Caso generado.
+- Severidad original.
+- Severidad efectiva.
+- Estado del caso.
+- Estado de procesamiento.
+- Timestamp.
+- Correlation ID.
+- Fuente.
+- Referencias de evidencia autorizadas.
+
+Conserva:
+
+- Paginación.
+- Cursores protegidos.
+- Filtros.
+- Conteos.
+- Restricciones organizacionales.
+- Autorización por recurso.
+- Auditoría.
+- Política HTTP 401, 403 y 404.
+
+Si se requieren ampliaciones del contrato de consulta, realiza únicamente los cambios necesarios y actualiza OpenAPI.
+
+La API deberá proporcionar información suficiente para que F01-C pueda construir una interfaz real sin depender de datos inventados.
+
+No implementes todavía un CRUD completo de incidentes.
+
+## 17. Observabilidad operacional
+
+Implementa o completa métricas y diagnósticos básicos compatibles con el alcance actual.
+
+Considera:
+
+- Alertas aceptadas.
+- Alertas rechazadas.
+- Duplicados.
+- Casos generados.
+- Trabajos pendientes.
+- Trabajos activos.
+- Trabajos completados.
+- Reintentos.
+- Fallos terminales.
+- Leases recuperados.
+- Estado de dependencias.
+- Latencia de ingesta.
+- Latencia hasta creación del caso.
+- Latencia de procesamiento.
+
+Utiliza mecanismos ligeros y reutiliza los componentes disponibles.
+
+No instales obligatoriamente Prometheus, Grafana u otra plataforma completa de observabilidad durante F01-B.
+
+Las métricas no deberán incluir tokens, secretos, payloads sensibles ni etiquetas de cardinalidad excesiva.
+
+Conserva la separación organizacional cuando las métricas sean visibles para usuarios.
+
+Documenta qué métricas se obtienen realmente y cuáles pertenecen a fases posteriores.
+
+## 18. Recorrido vertical real obligatorio
+
+Ejecuta un recorrido utilizando Keycloak, FastAPI, PostgreSQL y un worker reales.
+
+El flujo esperado es:
+
+    Identidad de servicio registrada
+        → Keycloak Client Credentials
+        → Access token real
+        → API de ingesta autenticada
+        → Autorización RBAC
+        → Validación del evento
+        → Normalización
+        → Persistencia PostgreSQL
+        → Creación del caso
+        → Outbox y trabajo durable
+        → Auditoría
+        → Worker restringido
+        → Procesamiento
+        → Usuario humano autenticado mediante MFA y BFF
+        → Consulta autorizada del caso
+
+Demuestra que el mismo Correlation ID puede rastrearse a través de los componentes correspondientes.
+
+Utiliza una alerta sintética y datos de laboratorio.
+
+Registra referencias sanitizadas de:
+
+- Evento.
+- Alerta.
+- Caso.
+- Outbox.
+- Trabajo.
+- Auditoría.
+- Resultados HTTP.
+- Estado final.
+- Identidades efectivas de PostgreSQL.
+
+No imprimas tokens, cookies ni credenciales.
+
+El recorrido deberá funcionar con Ollama y Telegram deshabilitados.
+
+## 19. Escenarios negativos obligatorios
+
+Comprueba:
+
+| Escenario | Resultado esperado |
+|---|---|
+| Ingesta sin autenticación | Rechazo |
+| Servicio no registrado | Rechazo |
+| Servicio desactivado | Rechazo |
+| Servicio sin permiso | Rechazo |
+| Organización no autorizada | Rechazo |
+| Fuente suplantada | Rechazo |
+| Evento inválido | Rechazo controlado |
+| Evento demasiado grande | Rechazo controlado |
+| Replay idéntico | Sin efectos duplicados |
+| Conflicto de idempotencia | Tratamiento seguro y auditado |
+| PostgreSQL indisponible | Sin confirmación falsa de persistencia |
+| Fallo de auditoría obligatoria | Sin éxito operacional indebido |
+| Worker detenido | Caso conservado y trabajo pendiente |
+| Worker con lease expirado | Confirmación obsoleta rechazada |
+| Usuario de otra organización | Sin acceso al caso |
+| Usuario con permisos revocados | Acceso rechazado |
+| Ollama deshabilitado | Caso disponible |
+| Telegram deshabilitado | Caso disponible |
+
+Utiliza PostgreSQL real para las comprobaciones transaccionales, de concurrencia y recuperación.
+
+No sustituyas las pruebas reales de infraestructura exclusivamente por simulaciones.
+
+## 20. Validación de rendimiento inicial
+
+Realiza una prueba moderada de ingesta utilizando datos sintéticos.
+
+Evalúa, según los recursos disponibles:
+
+- Ingesta individual.
+- Lotes de solicitudes independientes.
+- Concurrencia moderada.
+- Replay concurrente.
+- Consumo de CPU.
+- Consumo de memoria.
+- Tamaño de base de datos.
+- Tiempo de creación de casos.
+- Tiempo de procesamiento.
+- Recuperación de trabajos.
+
+Puedes utilizar conjuntos escalonados de 10, 100 y 1,000 eventos si el entorno lo permite.
+
+Estos tamaños son orientativos, no requisitos definitivos de capacidad empresarial.
+
+Registra:
+
+- Configuración.
+- Número de eventos.
+- Concurrencia.
+- Duración.
+- Eventos aceptados.
+- Duplicados.
+- Fallos.
+- Latencias p50, p95 y p99 cuando exista una muestra suficiente.
+- Consumo observado.
+- Limitaciones.
+
+Contrasta los resultados con los objetivos del DSS.
+
+No extrapoles una prueba sintética de F01-B a una capacidad certificada de endpoints reales.
+
+No ejecutes cargas excesivas ni pruebas de denegación de servicio.
+
+La validación de capacidad sostenida pertenece a fases posteriores.
+
+## 21. Migraciones
+
+Revisa la revisión actual de Alembic.
+
+Si los modelos existentes son suficientes, no generes migraciones innecesarias.
+
+Cuando se requieran cambios:
+
+- Crea la siguiente revisión disponible.
+- Conserva las migraciones históricas.
+- Verifica upgrade desde una instalación existente.
+- Verifica instalación limpia.
+- Ejecuta alembic check.
+- Comprueba ausencia de drift.
+- Verifica permisos de API y worker.
+- Conserva la protección de auditoría.
+- Comprueba los privilegios predeterminados.
+- Documenta procedimientos de recuperación.
+
+Realiza downgrades únicamente en entornos descartables y cuando sean seguros.
+
+No modifiques bases o volúmenes de F00.
+
+## 22. Regresión y seguridad
+
+Conserva las 227 pruebas existentes.
+
+Añade pruebas para el alcance F01-B.
+
+Ejecuta:
+
+- Regresión completa.
+- Pruebas de contratos.
+- Pruebas HTTP.
+- Pruebas PostgreSQL.
+- Pruebas de idempotencia.
+- Pruebas de concurrencia.
+- Pruebas de recuperación.
+- Pruebas de migraciones.
+- Pruebas de readiness.
+- Pruebas de autorización.
+- Recorridos reales Keycloak.
+- Pruebas de separación de credenciales.
+- Gitleaks.
+- Verificación de dependencias bloqueadas.
+
+Repite las comprobaciones de F01-A relevantes para detectar regresiones.
+
+No elimines ni debilites los requisitos de MFA, RBAC, auditoría o mínimo privilegio.
+
+Clasifica correctamente pruebas aprobadas, fallidas, omitidas y bloqueadas.
+
+No declares Docker Scout aprobado si permanece BLOCKED.
+
+No solicites credenciales de Docker Hub únicamente para completar una tarea que corresponde a F01-D.
+
+## 23. Gestión de recursos
+
+Comprueba:
+
+- Espacio físico libre.
+- Espacio virtual WSL.
+- Memoria efectiva.
+- Estado de Docker Desktop.
+- Estado de PostgreSQL.
+- Estado de Keycloak.
+- Consumo de los servicios.
+
+Reutiliza los componentes ya instalados.
+
+Mantén apagados:
+
+- Wazuh Manager.
+- Wazuh Indexer.
+- Wazuh Dashboard.
+- Ollama.
+- Máquinas virtuales innecesarias.
+
+No descargues modelos.
+
+No instales otro daemon Docker.
+
+No elimines imágenes, volúmenes o datos de otros proyectos.
+
+Conserva los dieciséis volúmenes históricos de F00, verificando su estado real.
+
+## 24. Criterios de aceptación F01-B
+
+Utiliza las siguientes comprobaciones complementarias y vincúlalas con los criterios originales de F01.
+
+| ID | Comprobación |
+|---|---|
+| B-001 | Regresión de las 227 pruebas anteriores |
+| B-002 | Contrato de ingesta versionado |
+| B-003 | Ingesta autenticada mediante servicio real |
+| B-004 | Permisos y ámbito organizacional efectivos |
+| B-005 | Validación y normalización de eventos |
+| B-006 | Idempotencia y conflictos controlados |
+| B-007 | Persistencia transaccional de alertas y casos |
+| B-008 | Outbox, trabajos y auditoría consistentes |
+| B-009 | Creación del caso independiente de IA |
+| B-010 | Conservación de severidad crítica |
+| B-011 | Procesamiento con workers restringidos |
+| B-012 | Concurrencia y recuperación de leases |
+| B-013 | Confirmaciones obsoletas rechazadas |
+| B-014 | Reintentos y fallos terminales controlados |
+| B-015 | Recuperación tras reinicio de FastAPI |
+| B-016 | Recuperación tras reinicio o terminación de worker |
+| B-017 | Recuperación tras reinicio PostgreSQL |
+| B-018 | Readiness con verificación de migración |
+| B-019 | Consulta de casos mediante RBAC |
+| B-020 | Recorrido vertical real y trazabilidad |
+| B-021 | Operación independiente de Ollama y Telegram |
+| B-022 | Métricas operacionales y rendimiento inicial |
+| B-023 | Regresión de seguridad y secretos protegidos |
+| B-024 | Contratos y documentación para F01-C |
+| B-025 | Evidencias reproducibles y aceptación completa |
+
+Para cada criterio registra:
+
+- Estado.
+- Método.
+- Resultado esperado.
+- Resultado observado.
+- Evidencia.
+- Limitaciones.
+- Riesgos residuales.
+
+No utilices estos identificadores para sustituir requisitos oficiales existentes.
+
+No declares GO si el recorrido vertical únicamente funciona mediante mocks.
+
+## 25. Documentación y entregables
+
+Genera o actualiza:
+
+    docs/phases/F01/STATUS.md
+    docs/phases/F01/F01-B_REPORT.md
+    docs/phases/F01/F01-B_ACCEPTANCE.md
+    docs/phases/F01/evidence/INGESTION_VALIDATION.md
+    docs/phases/F01/evidence/DURABLE_PROCESSING.md
+    docs/phases/F01/evidence/RESTART_RECOVERY.md
+    docs/phases/F01/evidence/OPERATIONAL_FLOW.md
+    docs/phases/F01/evidence/INITIAL_PERFORMANCE.md
+    docs/phases/F01/evidence/F01-B_TEST_RESULTS.xml
+    docs/phases/F01/evidence/F01-B_REAL_RESULTS.json
+
+Adapta los nombres a las convenciones existentes.
+
+Prepara un runbook operacional que explique:
+
+- Inicio de dependencias.
+- Configuración de identidad de servicio.
+- Ingesta de una alerta sintética.
+- Consulta del caso.
+- Inicio y detención del worker.
+- Recuperación de trabajos.
+- Ejecución de pruebas.
+- Interpretación de estados.
+- Diagnóstico de errores.
+
+Actualiza OpenAPI y los contratos afectados.
+
+Genera ADR únicamente cuando exista una decisión arquitectónica nueva que lo justifique.
+
+## 26. Preparación para F01-C
+
+Antes de finalizar, entrega un inventario de capacidades disponibles para el frontend:
+
+- Autenticación humana.
+- MFA.
+- Sesiones.
+- Logout.
+- Identidad actual.
+- Permisos efectivos.
+- Organizaciones autorizadas.
+- Consulta de alertas.
+- Consulta de casos.
+- Detalle de casos.
+- Estados de procesamiento.
+- Estado del sistema.
+- Auditoría autorizada.
+- Gestión de roles existente.
+- Paginación y filtros.
+- Contratos de errores.
+
+Documenta los endpoints reales, campos, métodos y permisos requeridos.
+
+Identifica qué módulos todavía no están disponibles.
+
+El objetivo es que el frontend de F01-C consuma contratos verificados sin reconstruir el backend ni inventar información operacional.
+
+## 27. Exclusiones estrictas
+
+No implementes todavía:
+
+- Frontend React.
+- Dashboard avanzado.
+- Integración definitiva Wazuh.
+- Enrolamiento de endpoints reales.
+- Motor completo de correlación.
+- Ollama definitivo.
+- Telegram real.
+- Equipo SOC multiagente.
+- Threat Intelligence.
+- RAG.
+- SOAR.
+- Agent Builder.
+- Firewall.
+- Suricata.
+- Kubernetes.
+- Microservicios.
+- Alta disponibilidad.
+- Multi-tenancy empresarial.
+- TLS PostgreSQL productivo correspondiente a F02.
+- Pipeline DevSecOps completo de F01-D.
+
+No declares producción lista.
+
+No avances automáticamente a F01-C.
+
+## 28. Orden de ejecución
+
+Ejecuta F01-B en este orden:
+
+1. Inspección y regresión.
+2. Revisión de contratos.
+3. Integración autenticada de ingesta.
+4. Validación de eventos.
+5. Normalización e idempotencia.
+6. Creación transaccional de casos.
+7. Consolidación de workers y outbox.
+8. Recuperación tras reinicios.
+9. Readiness.
+10. Integración con consultas existentes.
+11. Recorrido vertical real.
+12. Pruebas negativas.
+13. Rendimiento inicial.
+14. Regresión final.
+15. Documentación.
+16. Veredicto.
+
+Completa funcionalidades reales.
+
+No finalices únicamente con interfaces, migraciones o componentes simulados si la integración real es posible.
+
+No subdividas nuevamente F01-B salvo que exista un bloqueo técnico real y documentado.
+
+## 29. Informe final obligatorio
+
+Entrega:
+
+- Veredicto GO, CONDITIONAL GO o NO-GO.
+- Resultado de los 25 criterios.
+- Resultado de criterios originales aplicables.
+- Número total de pruebas aprobadas, fallidas y omitidas.
+- Resultados de integración real.
+- Contratos de ingesta.
+- Endpoints incorporados.
+- Casos generados.
+- Comportamiento de idempotencia.
+- Resultados de concurrencia.
+- Resultados de recuperación.
+- Estado de workers.
+- Readiness.
+- Rendimiento observado.
+- Hallazgos de seguridad.
+- Estado de Gitleaks.
+- Estado de PostgreSQL y Keycloak.
+- Archivos modificados.
+- Estado de Git.
+- Riesgos pendientes.
+- Contratos disponibles para F01-C.
+
+F01 permanecerá IN_PROGRESS hasta finalizar F01-C y F01-D.
+
+## Instrucción final
+
+Comienza con la inspección del repositorio y la regresión inicial.
+
+Conserva la fundación de seguridad aprobada en F01-A.
+
+Implementa la integración operacional completa del alcance F01-B, demostrando que AutoSOC puede recibir una alerta autenticada, conservarla, crear un caso, procesar trabajos durables y permitir su consulta segura.
+
+Ejecuta pruebas reales de recuperación tras reinicios.
+
+El sistema deberá funcionar sin Ollama ni Telegram.
+
+No reconstruyas lo que ya funciona.
+
+No realices commits, push, merge ni avances a F01-C sin autorización.
+
+Entrega resultados verificables que permitan cerrar F01-B y comenzar el desarrollo de la interfaz gráfica de AutoSOC.

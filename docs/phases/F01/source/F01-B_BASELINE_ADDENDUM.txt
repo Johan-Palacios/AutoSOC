@@ -1,0 +1,135 @@
+# AutoSOC — F01-B: Adenda de actualización de línea base
+
+Esta adenda complementa el plan original de F01-B y prevalece sobre sus referencias históricas desactualizadas.
+
+## 1. Estado de partida actualizado
+
+- Fecha: 6 de diciembre de 2026.
+- Repositorio: /home/johan/workspace/autosoc.
+- Rama: main.
+- HEAD de referencia: d33ad62.
+- F00: CONDITIONAL GO, 17/20.
+- F01-A: GO técnico, 89/89 criterios complementarios.
+- Autorización formal de cierre de F01-A concedida por el mantenedor.
+- F01: IN_PROGRESS.
+- F01-B: pendiente de inicio.
+- Última regresión ejecutada: 230 PASSED, 0 FAILED, 0 SKIPPED.
+- Duración JUnit: 146,682 segundos.
+- 69 archivos de código y herramientas con huellas coincidentes.
+- 34 combinaciones de método y ruta inventariadas.
+- Gitleaks sin hallazgos sobre cinco commits y 282 candidatos.
+- PostgreSQL: siete registros de auditoría, tres trabajos y revisión 0003 en la última comprobación.
+- Ocho rutas documentales y de evidencia modificadas.
+- Docker Scout: BLOCKED.
+- TLS PostgreSQL productivo: pendiente de F02.
+
+Los 15 campos observados por el harness A.4 no constituyen 15 escenarios independientes.
+
+Las 230 pruebas corresponden a la última ejecución conservada mediante comprobación de huellas. La reconciliación no constituye una nueva ejecución de la suite.
+
+Verifica el HEAD efectivo y el árbol de trabajo antes de comenzar.
+
+## 2. Actualización de regresión
+
+Sustituye todas las referencias operativas a las 227 pruebas del plan original por 230 pruebas.
+
+Conserva la cifra de 227 únicamente en documentos históricos que correspondan a aquella ejecución.
+
+Ejecuta la regresión inicial de las 230 pruebas como parte de F01-B.
+
+No reconstruyas ni vuelvas a ejecutar F01-A como fase independiente.
+
+## 3. Criterios de aceptación vigentes
+
+La siguiente tabla corresponde a la versión posterior del plan de F01-B, establecida después de la ampliación de la regresión a 230 pruebas.
+
+| ID | Comprobación |
+|---|---|
+| B-001 | Regresión de las 230 pruebas existentes |
+| B-002 | Contrato de ingesta versionado |
+| B-003 | Ingesta autenticada con identidad real de servicio |
+| B-004 | RBAC y ámbito organizacional efectivos |
+| B-005 | Validación y normalización |
+| B-006 | Idempotencia y conflictos |
+| B-007 | Persistencia transaccional |
+| B-008 | Outbox, trabajos y auditoría |
+| B-009 | Creación de casos sin IA |
+| B-010 | Conservación de severidad crítica |
+| B-011 | Workers con mínimo privilegio |
+| B-012 | Concurrencia y recuperación de leases |
+| B-013 | Fencing efectivo |
+| B-014 | Reintentos y fallos terminales |
+| B-015 | Recuperación tras reinicio FastAPI |
+| B-016 | Recuperación tras reinicio y terminación de worker |
+| B-017 | Recuperación tras reinicio PostgreSQL |
+| B-018 | Readiness y revisión de migración |
+| B-019 | Consulta autorizada de alertas y casos |
+| B-020 | Recorrido vertical real |
+| B-021 | Independencia de Ollama y Telegram |
+| B-022 | Observabilidad y rendimiento inicial |
+| B-023 | Regresión de seguridad y secretos |
+| B-024 | Contratos verificados para F01-C |
+| B-025 | Trazabilidad y documentación de aceptación |
+
+Conserva los 25 identificadores originales.
+
+Las diferencias de redacción respecto a la tabla inicial no eliminan las obligaciones técnicas detalladas en el plan original.
+
+No introduzcas B-026 ni criterios adicionales sin una justificación técnica y autorización correspondiente.
+
+## 4. Regresión específica de seguridad
+
+Conserva y verifica los controles aprobados durante F01-A:
+
+- MFA humano obligatorio.
+- Rechazo de bearer humano en operaciones reservadas a BFF.
+- CSRF y Origin.
+- Identidades de servicio limitadas.
+- Autorización por recurso.
+- Rechazo de reutilización de cursores entre actores.
+- Filtros resistentes a entradas SQL adversariales.
+- Proyecciones limitadas de usuarios y servicios.
+- Conservación de roles ante solicitudes de asignación inválidas.
+- Mínimo privilegio PostgreSQL.
+- Auditoría append-only.
+- Revocación.
+- Ausencia de fallback administrativo.
+
+Actualiza el inventario de seguridad cuando se incorporen nuevas rutas.
+
+## 5. Entregable adicional establecido en la versión posterior
+
+Genera:
+
+    docs/phases/F01/evidence/FRONTEND_API_CONTRACT.md
+
+Este documento deberá contener los contratos reales que utilizará F01-C, incluyendo rutas, métodos, esquemas, permisos, estados, paginación, errores, ejemplos sanitizados y operaciones todavía no disponibles.
+
+## 6. Persistencia del plan
+
+Conserva el plan original y esta adenda dentro del repositorio para evitar perder nuevamente su trazabilidad.
+
+Rutas propuestas:
+
+    docs/phases/F01/F01-B_PLAN.md
+    docs/phases/F01/F01-B_ACCEPTANCE.md
+
+Respeta las convenciones existentes del repositorio si ya dispone de una estructura equivalente.
+
+La aceptación deberá contener exactamente los identificadores B-001 a B-025, con sus correspondientes métodos, resultados esperados, resultados observados, estados, evidencias y limitaciones.
+
+No marques criterios como PASSED antes de obtener evidencias.
+
+## 7. Ejecución
+
+Aplica la autorización formal del mantenedor previamente proporcionada.
+
+Conserva las restricciones de Git y el alcance expresamente autorizado para el commit documental de cierre de F01-A.
+
+No extiendas esa autorización a commits de implementación, push o merge.
+
+Registra el cierre formal de F01-A y comienza F01-B.
+
+No finalices nuevamente con una reconciliación exclusivamente documental.
+
+Completa la implementación operacional conforme al plan original y a los 25 criterios de aceptación vigentes.

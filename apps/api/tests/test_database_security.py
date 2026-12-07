@@ -1,5 +1,5 @@
 """Real direct logins. Setup/inspection alone use the maintenance fixture."""
-import os
+
 from uuid import uuid4
 
 import pytest
@@ -8,10 +8,10 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 
 from autosoc.database import load_url, runtime_engine
-from autosoc.database_policy import OWNER, ROLES
+from autosoc.database_policy import ROLES
 from autosoc.persistence.models import AuditLog, Membership
 from autosoc.persistence.work import audit
-from test_postgres import db, pytestmark
+from test_postgres import db as db, pytestmark as pytestmark
 
 DENIED = {
     "update_audit": "UPDATE audit_log SET result='tampered'",
@@ -38,6 +38,22 @@ DENIED = {
 }
 
 
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "SELECT payload FROM outbox_events",
+        "SELECT lease_token FROM durable_jobs",
+        "SELECT last_error FROM durable_jobs",
+    ],
+)
+def test_api_queue_projection_excludes_sensitive_columns(db, statement):
+    setup, _ = db
+    with pytest.raises(DBAPIError) as denied:
+        with setup.api_engine.begin() as conn:
+            conn.exec_driver_sql(statement)
+    assert denied.value.orig.sqlstate == "42501"
+
+
 @pytest.mark.parametrize("kind", ["api", "worker"])
 @pytest.mark.parametrize("operation", list(DENIED))
 def test_operational_denials(db, kind, operation):
@@ -51,7 +67,9 @@ def test_operational_denials(db, kind, operation):
             connection.exec_driver_sql(DENIED[operation])
     assert denied.value.orig.sqlstate == "42501"
     with Session(setup) as session:
-        row = session.scalar(select(AuditLog).where(AuditLog.correlation_id == correlation))
+        row = session.scalar(
+            select(AuditLog).where(AuditLog.correlation_id == correlation)
+        )
         assert row.action == "historical" and row.result == "success"
 
 
@@ -69,9 +87,18 @@ def test_create_database_without_transaction_mask(db, kind):
 def test_effective_user_and_flags(db, kind):
     setup, _ = db
     with getattr(setup, kind + "_engine").connect() as conn:
-        assert tuple(conn.execute(text("SELECT session_user,current_user")).one()) == (ROLES[kind], ROLES[kind])
-        assert not any(conn.execute(text("SELECT rolsuper,rolcreaterole,rolcreatedb,rolreplication,rolbypassrls "
-                                         "FROM pg_roles WHERE rolname=current_user")).one())
+        assert tuple(conn.execute(text("SELECT session_user,current_user")).one()) == (
+            ROLES[kind],
+            ROLES[kind],
+        )
+        assert not any(
+            conn.execute(
+                text(
+                    "SELECT rolsuper,rolcreaterole,rolcreatedb,rolreplication,rolbypassrls "
+                    "FROM pg_roles WHERE rolname=current_user"
+                )
+            ).one()
+        )
 
 
 @pytest.mark.parametrize("kind", ["api", "worker"])
@@ -82,12 +109,19 @@ def test_append_insert_and_conflict_update_denied(db, kind):
     with Session(engine) as session, session.begin():
         audit(session, org, kind, "append.allowed", identifier, correlation)
     with Session(setup) as session:
-        event_id = session.scalar(select(AuditLog.id).where(AuditLog.correlation_id == correlation))
+        event_id = session.scalar(
+            select(AuditLog.id).where(AuditLog.correlation_id == correlation)
+        )
     with pytest.raises(DBAPIError) as denied:
         with engine.begin() as conn:
-            conn.execute(text("INSERT INTO audit_log(id,actor_id,actor_type,action,result,correlation_id) "
-                              "VALUES (:id,'test','service','overwrite','success',:c) ON CONFLICT(id) "
-                              "DO UPDATE SET action='overwrite'"), {"id": event_id, "c": uuid4()})
+            conn.execute(
+                text(
+                    "INSERT INTO audit_log(id,actor_id,actor_type,action,result,correlation_id) "
+                    "VALUES (:id,'test','service','overwrite','success',:c) ON CONFLICT(id) "
+                    "DO UPDATE SET action='overwrite'"
+                ),
+                {"id": event_id, "c": uuid4()},
+            )
     assert denied.value.orig.sqlstate == "42501"
     with Session(setup) as session:
         assert session.get(AuditLog, event_id).action == "append.allowed"
@@ -96,16 +130,32 @@ def test_append_insert_and_conflict_update_denied(db, kind):
 @pytest.mark.parametrize("kind", ["api", "worker"])
 def test_grant_without_option_does_not_change_acl(db, kind):
     setup, _ = db
+
     def acl():
         with setup.connect() as conn:
-            return conn.scalar(text("SELECT relacl::text FROM pg_class WHERE oid='audit_log'::regclass"))
+            return conn.scalar(
+                text(
+                    "SELECT relacl::text FROM pg_class WHERE oid='audit_log'::regclass"
+                )
+            )
+
     before = acl()
     with getattr(setup, kind + "_engine").begin() as conn:
         conn.exec_driver_sql("GRANT UPDATE ON audit_log TO PUBLIC")
     assert acl() == before
 
 
-@pytest.mark.parametrize("table", ["users", "memberships", "user_sessions", "identity_roles", "identity_role_grants", "audit_log"])
+@pytest.mark.parametrize(
+    "table",
+    [
+        "users",
+        "memberships",
+        "user_sessions",
+        "identity_roles",
+        "identity_role_grants",
+        "audit_log",
+    ],
+)
 def test_worker_cannot_read_identity_or_audit(db, table):
     setup, _ = db
     with pytest.raises(DBAPIError) as denied:
@@ -118,9 +168,16 @@ def test_bootstrap_login_without_ddl_or_audit_read(db):
     setup, org = db
     from autosoc.security.internal import provision_user
     from autosoc.security.oidc import TokenIdentity
+
     with Session(setup.bootstrap_engine) as session, session.begin():
-        uid = provision_user(session, TokenIdentity("https://fixture.invalid", "new-user", "human", frozenset()),
-                             org, "SOC Analyst", frozenset({"human"}), uuid4())
+        provision_user(
+            session,
+            TokenIdentity("https://fixture.invalid", "new-user", "human", frozenset()),
+            org,
+            "SOC Analyst",
+            frozenset({"human"}),
+            uuid4(),
+        )
     with setup.bootstrap_engine.connect() as conn:
         assert conn.scalar(text("SELECT session_user")) == ROLES["bootstrap"]
     with pytest.raises(DBAPIError):
@@ -151,57 +208,88 @@ def test_failed_audit_insert_rolls_back_role_change(db, tmp_path):
     from autosoc.main import create_app
     from autosoc.security.internal import provision_user
     from autosoc.security.oidc import TokenIdentity
-    from autosoc.security.routes import SESSION, CSRF
+    from autosoc.security.routes import CSRF
     from test_sessions_http import login, IDENTITY
+
     setup, org = db
-    secret, key = tmp_path/"secret", tmp_path/"key"
-    secret.write_text("x"*48);key.write_bytes(Fernet.generate_key())
-    settings = Settings(environment="test", database_url=setup.api_url.render_as_string(hide_password=False),
-                        oidc_issuer=IDENTITY.issuer, oidc_audience="api", oidc_human_clients=frozenset({"bff"}),
-                        bff_client_id="bff", bff_client_secret_file=str(secret), session_key_file=str(key),
-                        bff_redirect_uri="https://testserver/api/v1/auth/callback")
+    secret, key = tmp_path / "secret", tmp_path / "key"
+    secret.write_text("x" * 48)
+    key.write_bytes(Fernet.generate_key())
+    settings = Settings(
+        environment="test",
+        database_url=setup.api_url.render_as_string(hide_password=False),
+        oidc_issuer=IDENTITY.issuer,
+        oidc_audience="api",
+        oidc_human_clients=frozenset({"bff"}),
+        bff_client_id="bff",
+        bff_client_secret_file=str(secret),
+        session_key_file=str(key),
+        bff_redirect_uri="https://testserver/api/v1/auth/callback",
+    )
     with Session(setup.bootstrap_engine) as session, session.begin():
-        admin_id = provision_user(session, IDENTITY, org, "Administrator", frozenset({"bff"}), uuid4())
-        target = provision_user(session, TokenIdentity(IDENTITY.issuer,"target","bff",frozenset()), org,
-                                "SOC Analyst",frozenset({"bff"}),uuid4())
+        provision_user(
+            session, IDENTITY, org, "Administrator", frozenset({"bff"}), uuid4()
+        )
+        target = provision_user(
+            session,
+            TokenIdentity(IDENTITY.issuer, "target", "bff", frozenset()),
+            org,
+            "SOC Analyst",
+            frozenset({"bff"}),
+            uuid4(),
+        )
     app = create_app(settings)
-    app.state.bff.authorize_url=lambda state,nonce,challenge:"https://issuer.test/auth?state="+state
-    app.state.bff.exchange=lambda *args: IDENTITY
-    with TestClient(app,base_url="https://testserver") as http:
+    app.state.bff.authorize_url = (
+        lambda state, nonce, challenge: "https://issuer.test/auth?state=" + state
+    )
+    app.state.bff.exchange = lambda *args: IDENTITY
+    with TestClient(app, base_url="https://testserver") as http:
         login(http)
         with setup.begin() as conn:
             conn.exec_driver_sql("REVOKE INSERT ON audit_log FROM autosoc_f01_api")
-        response=http.put(f"/api/v1/organizations/{org}/users/{target}/role",json={"role":"Auditor"},
-                          headers={"Origin":"https://testserver","X-CSRF-Token":http.cookies.get(CSRF)})
-        assert response.status_code==503
+        response = http.put(
+            f"/api/v1/organizations/{org}/users/{target}/role",
+            json={"role": "Auditor"},
+            headers={
+                "Origin": "https://testserver",
+                "X-CSRF-Token": http.cookies.get(CSRF),
+            },
+        )
+        assert response.status_code == 503
         with Session(setup) as session:
-            assert session.get(Membership,(target,org)).role=="SOC Analyst"
+            assert session.get(Membership, (target, org)).role == "SOC Analyst"
 
 
-@pytest.mark.parametrize("statement", [
-    "INSERT INTO users(id,issuer,subject,active) VALUES ('00000000-0000-0000-0000-000000000001','https://test','worker',true)",
-    "UPDATE users SET active=false",
-    "UPDATE memberships SET role='Administrator'",
-    "UPDATE user_sessions SET revoked_at=now()",
-    "UPDATE identity_role_grants SET permission='roles:manage'",
-    "DELETE FROM identity_permissions",
-])
-def test_worker_cannot_write_identity_catalog_or_sessions(db,statement):
-    setup,_=db
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "INSERT INTO users(id,issuer,subject,active) VALUES ('00000000-0000-0000-0000-000000000001','https://test','worker',true)",
+        "UPDATE users SET active=false",
+        "UPDATE memberships SET role='Administrator'",
+        "UPDATE user_sessions SET revoked_at=now()",
+        "UPDATE identity_role_grants SET permission='roles:manage'",
+        "DELETE FROM identity_permissions",
+    ],
+)
+def test_worker_cannot_write_identity_catalog_or_sessions(db, statement):
+    setup, _ = db
     with pytest.raises(DBAPIError) as denied:
         with setup.worker_engine.begin() as conn:
             conn.exec_driver_sql(statement)
-    assert denied.value.orig.sqlstate=="42501"
+    assert denied.value.orig.sqlstate == "42501"
 
 
-@pytest.mark.parametrize("statement", [
-    "INSERT INTO users(id,issuer,subject,active) VALUES ('00000000-0000-0000-0000-000000000002','https://test','api',true)",
-    "UPDATE users SET active=false",
-    "UPDATE identity_role_grants SET permission='roles:manage'",
-])
-def test_api_cannot_provision_users_or_edit_global_matrix(db,statement):
-    setup,_=db
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "INSERT INTO users(id,issuer,subject,active) VALUES ('00000000-0000-0000-0000-000000000002','https://test','api',true)",
+        "UPDATE users SET active=false",
+        "UPDATE identity_role_grants SET permission='roles:manage'",
+    ],
+)
+def test_api_cannot_provision_users_or_edit_global_matrix(db, statement):
+    setup, _ = db
     with pytest.raises(DBAPIError) as denied:
         with setup.api_engine.begin() as conn:
             conn.exec_driver_sql(statement)
-    assert denied.value.orig.sqlstate=="42501"
+    assert denied.value.orig.sqlstate == "42501"

@@ -35,7 +35,8 @@ BASE = "https://localhost:58001"
 AUTH = BASE + "/api/v1/auth/"
 
 
-def verify_rbac(runtime, database_security=False, security_consolidation=False):
+def verify_rbac(runtime, database_security=False, security_consolidation=False,
+                f01_b_ingestion=False):
     configure_mfa(runtime)
     root = Path(__file__).resolve().parents[3]
     python = str(root / "apps/api/.venv/bin/python")
@@ -115,7 +116,55 @@ def verify_rbac(runtime, database_security=False, security_consolidation=False):
         from a3_scenarios import scenarios
         verifier = OIDCVerifier(ISSUER, "autosoc-api", ca_file=str(runtime / "ca.pem"),
                                 allowed_clients=frozenset({"autosoc-human", "autosoc-service"}))
-        results = scenarios(opener, context, credentials, login, cli, engine, approval, verifier)
+        def drain_worker(max_jobs):
+            completed = subprocess.run([python, "-m", "autosoc.worker", "--drain", str(max_jobs)],
+                                       cwd=root, env=child_environment(env, "worker"),
+                                       capture_output=True, text=True)
+            if completed.returncode:
+                lines = completed.stderr.strip().splitlines()
+                diagnostic = next((line for line in reversed(lines) if "Error:" in line),
+                                  "no diagnostic")
+                if any(marker in diagnostic.lower() for marker in ("password", "secret", "token", "postgresql://")):
+                    diagnostic = "sensitive worker diagnostic suppressed"
+                raise RuntimeError(f"restricted worker validation failed ({completed.returncode}): {diagnostic[:200]}")
+            value = json.loads(completed.stdout)
+            if value.get("database_role") != "autosoc_f01_worker":
+                raise RuntimeError("worker database identity mismatch")
+            return value
+
+        def abandon_worker_claim():
+            completed = subprocess.run([python, str(Path(__file__).with_name("abandon_worker.py"))],
+                                       cwd=root, env=child_environment(env, "worker"),
+                                       capture_output=True, text=True)
+            if completed.returncode:
+                raise RuntimeError("restricted worker abandonment fixture failed")
+            return json.loads(completed.stdout)
+
+        def restart_api():
+            nonlocal process
+            stop_api(process)
+            process = start_api()
+            return process.pid
+
+        def restart_postgres():
+            nonlocal process
+            stop_api(process)
+            process = None
+            subprocess.run(["docker", "restart", "autosoc-f01-postgres-1"],
+                           capture_output=True, text=True, check=True)
+            for _ in range(90):
+                health = subprocess.run(["docker", "inspect", "--format", "{{.State.Health.Status}}",
+                                         "autosoc-f01-postgres-1"],
+                                        capture_output=True, text=True, check=True).stdout.strip()
+                if health == "healthy":
+                    process = start_api()
+                    return process.pid
+                time.sleep(1)
+            raise RuntimeError("F01 PostgreSQL did not recover after its isolated restart")
+        results = scenarios(opener, context, credentials, login, cli, engine, approval, verifier,
+                            include_ingestion=f01_b_ingestion, worker_drain=drain_worker,
+                            restart_api=restart_api, worker_abandon=abandon_worker_claim,
+                            restart_postgres=restart_postgres)
         if database_security or security_consolidation:
             from a4_scenarios import scenarios as database_scenarios
             results = {"authorization": results, "database": database_scenarios(engine, env)}
@@ -140,5 +189,7 @@ if __name__ == "__main__":
     parser.add_argument("runtime", type=Path)
     parser.add_argument("--database-security", action="store_true")
     parser.add_argument("--security-consolidation", action="store_true")
+    parser.add_argument("--f01-b-ingestion", action="store_true",
+                        help="extend the existing real A.3 harness with F01-B ingestion and restricted-worker flow")
     args = parser.parse_args()
-    verify_rbac(args.runtime, args.database_security, args.security_consolidation)
+    verify_rbac(args.runtime, args.database_security, args.security_consolidation, args.f01_b_ingestion)

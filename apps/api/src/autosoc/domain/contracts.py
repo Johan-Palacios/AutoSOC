@@ -1,4 +1,5 @@
 """Versioned ports for the AutoSOC modular core."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -56,11 +57,15 @@ class Connector(Protocol):
 
 
 class AgentRegistry(Protocol):
-    async def get(self, agent_id: UUID, organization_id: UUID) -> Mapping[str, object] | None: ...
+    async def get(
+        self, agent_id: UUID, organization_id: UUID
+    ) -> Mapping[str, object] | None: ...
 
 
 class PolicyEngine(Protocol):
-    def allowed(self, principal: UUID, permission: str, organization_id: UUID, resource_id: UUID) -> bool: ...
+    def allowed(
+        self, principal: UUID, permission: str, organization_id: UUID, resource_id: UUID
+    ) -> bool: ...
 
 
 class IncidentEngine(Protocol):
@@ -72,4 +77,6 @@ class NotificationProvider(Protocol):
 
 
 class KnowledgeProvider(Protocol):
-    async def search(self, organization_id: UUID, query: str) -> Sequence[Mapping[str, object]]: ...
+    async def search(
+        self, organization_id: UUID, query: str
+    ) -> Sequence[Mapping[str, object]]: ...

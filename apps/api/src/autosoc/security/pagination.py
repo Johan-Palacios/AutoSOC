@@ -1,4 +1,5 @@
 """Authenticated cursors, scoped to actor, organization and the exact query."""
+
 import base64
 import json
 from pathlib import Path
@@ -13,12 +14,18 @@ from .authorization import AuthorizationDenied
 class Pagination:
     def __init__(self, path):
         raw = base64.urlsafe_b64decode(Path(path).read_bytes().strip())
-        derived = HKDF(algorithm=hashes.SHA256(), length=32, salt=None,
-                       info=b"autosoc/resource-pagination/v1").derive(raw)
+        derived = HKDF(
+            algorithm=hashes.SHA256(),
+            length=32,
+            salt=None,
+            info=b"autosoc/resource-pagination/v1",
+        ).derive(raw)
         self.cipher = Fernet(base64.urlsafe_b64encode(derived))
 
     def encode(self, scope, last):
-        return self.cipher.encrypt(json.dumps({"scope": scope, "last": last}).encode()).decode()
+        return self.cipher.encrypt(
+            json.dumps({"scope": scope, "last": last}).encode()
+        ).decode()
 
     def decode(self, cursor, scope):
         try:

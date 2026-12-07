@@ -2,12 +2,22 @@
 import argparse
 import json
 import os
+import re
 import subprocess
+import sys
 from pathlib import Path
 
 from sqlalchemy import create_engine, text
 
-from database import PRIVATE, CONTAINER, admin_url, create_test_database, drop_test_database, secure_database
+from database import (
+    PRIVATE,
+    CONTAINER,
+    admin_url,
+    create_test_database,
+    drop_test_database,
+    migration_env,
+    secure_database,
+)
 
 
 def snapshots(engine):
@@ -47,7 +57,8 @@ def verify(directory):
         env = dict(os.environ, PGPASSWORD=admin_url().password)
         with (directory/"database.dump").open("rb") as stream:
             subprocess.run(["docker","exec","-i","-e","PGPASSWORD",CONTAINER,"pg_restore","--exit-on-error",
-                            "--no-owner","-h","127.0.0.1","-U","autosoc_f01","-d",name],
+                            "--no-owner","--role=autosoc_f01_owner","-h","127.0.0.1",
+                            "-U","autosoc_f01","-d",name],
                            stdin=stream,env=env,check=True)
         engine = create_engine(admin_url(name), hide_parameters=True)
         before = json.loads((directory/"before.json").read_text())
@@ -55,6 +66,15 @@ def verify(directory):
         for key, value in actual.items():
             if value != before[key]:
                 raise RuntimeError("restoration data mismatch")
+        # The backup may predate the current policy source. Bring only this
+        # disposable restored database to head before replaying current grants.
+        migrated = subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"],
+                                  cwd=Path(__file__).resolve().parents[2] / "apps/api",
+                                  env=migration_env(name), text=True, capture_output=True)
+        if migrated.returncode:
+            diagnostic = "\n".join((migrated.stderr or "").splitlines()[-8:])
+            diagnostic = re.sub(r"(?i)postgres(?:ql)?[^\s]+", "<database-url>", diagnostic)
+            raise RuntimeError("disposable restored database migration failed: " + diagnostic)
         secure_database(name)
         secure_database(name)
         engine.dispose()

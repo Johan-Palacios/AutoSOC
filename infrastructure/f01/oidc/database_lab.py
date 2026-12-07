@@ -31,6 +31,7 @@ def grant_schema(admin, schema):
 
 
 def child_environment(env, kind):
-    key = {"api": "AUTOSOC_DATABASE_URL", "bootstrap": "AUTOSOC_BOOTSTRAP_DATABASE_URL"}[kind]
+    key = {"api": "AUTOSOC_DATABASE_URL", "bootstrap": "AUTOSOC_BOOTSTRAP_DATABASE_URL",
+           "worker": "AUTOSOC_WORKER_DATABASE_URL"}[kind]
     return {k: v for k, v in env.items()
             if ("DATABASE_URL" not in k or k in (key, key + "_FILE")) and k != "PGPASSWORD"}

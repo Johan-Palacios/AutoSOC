@@ -1,20 +1,36 @@
 # Estado F01
 
-Actualizado el 5 de diciembre de 2026. Rama activa `main` en `d33ad625`; base histórica F00 `bbf9704`. La revalidación A5 y sus evidencias se ejecutaron antes de ese commit sobre `a173125`; las huellas de los 69 archivos de código/herramientas siguen coincidiendo. La reconciliación posterior deja ocho rutas documentales/de evidencia modificadas, sin stage. F01 permanece **IN_PROGRESS**.
+Actualizado el 7 de diciembre de 2026. Rama activa `main`, HEAD de referencia `8564b97`; base histórica F00 `bbf9704`. F01-A queda **COMPLETED (GO formal dentro del alcance validado)**; F01-B queda **COMPLETED en el alcance sintético/local autorizado**; F01-C **CONDITIONAL GO técnico**; F01-D **NO-GO** por hallazgos críticos de imágenes y CI no ejecutada/con gate E2E pendiente. F01 general permanece **IN_PROGRESS y NO-GO técnico integral**. La evidencia histórica A.1–A.5 no se reescribe.
 
 | Actividad | Estado | Evidencia |
 |---|---|---|
-| Puertos de dominio y controles de salud | IN_PROGRESS | Ocho puertos y API preservados. Liveness y readiness diferenciados; readiness comprueba PostgreSQL y revisión 0003. |
-| Dependencias y TestClient | IN_PROGRESS | `uv.lock` del backend generado. `httpx2` elimina la advertencia previa. Falta el lockfile del frontend. |
-| PostgreSQL y migración | IN_PROGRESS | Base y volumen exclusivos F01. Migraciones 0001/0002/0003 sin drift y recuperación descartable verificada. A.4 GO: owner NOLOGIN, identidades separadas, ACL/defaults y auditoría append-only operacionales. A.5 cerrado técnicamente; TLS e infraestructura productiva pendientes de F02. |
-| Ingesta y cola | IN_PROGRESS | Implementados como servicios Python. Pruebas sobre PostgreSQL real cubren replay concurrente, rollback, workers, leases y reintentos. Falta exposición autenticada por API y recuperación tras reinicio. |
+| Puertos de dominio y controles de salud | PASSED | Ocho puertos y API preservados. Liveness y readiness diferenciados; readiness comprueba PostgreSQL y revisión 0004. |
+| Dependencias y TestClient | PASSED | `uv.lock` y `package-lock.json`; advertencia TestClient resuelta por combinación compatible y `httpx2`. |
+| PostgreSQL y migración | GO técnico F01-B | Migración 0004 sin drift, copia/restauración descartable verificada y auditoría/jobs históricos preservados. A.4: owner NOLOGIN, roles separados, ACL/defaults y auditoría append-only. TLS PostgreSQL e infraestructura productiva siguen pendientes de F02. |
+| Ingesta y cola | COMPLETED — F01-B | Ingesta OIDC real, alerta/caso/outbox/job/auditoría transaccionales, idempotencia, worker restringido, recuperación de lease/reinicio y consulta RBAC verificados; suite actual 251/251. |
 | Permisos | GO técnico F01-A | A.3 GO: permisos PostgreSQL, 18 operaciones protegidas, ámbitos, asignación y revocación comprobados. A.4/A.5 verificados; otros bloques F01 pendientes. |
-| Identidad, sesiones y auditoría | GO técnico F01-A | A.1, A.2 y A.3 verificados: OIDC, BFF, servicios, RBAC por recurso y auditoría de decisiones. A.4/A.5 verificados con credenciales restringidas y MFA humano; F01-A preparada para cierre formal. |
-| Frontend | PENDING | No implementado. |
-| DevSecOps y CI | PENDING | Falta pipeline, escaneos y verificación integral. |
-| Documentación y cierre | IN_PROGRESS | Se conservan las excepciones de F00. Faltan criterios, evidencia completa y veredicto de F01. |
+| Identidad, sesiones y auditoría | COMPLETED — F01-A | Cierre formal aprobado: OIDC, BFF, servicios, RBAC por recurso, auditoría protegida y MFA humano según A.1–A.5. Límites de laboratorio y TLS productivo PostgreSQL documentados. |
+| Frontend | CONDITIONAL GO técnico | React/TypeScript conectado a API; Chrome E2E real y 9 pruebas frontend; C-013/C-019/C-022 conservan condiciones. |
+| DevSecOps y CI | NO-GO | Lint, tests y npm audit pasan; Trivy reporta críticos/altos, Java Keycloak NOT RUN, CI remoto NOT RUN y gate E2E incompleto. |
+| Documentación y cierre | NO-GO integral documentado | Matrices A/B/C/D, reporte final, evidencia de seguridad y runbook disponibles. F00 conserva sus excepciones. |
 
 F00 mantiene CONDITIONAL GO y sus tres criterios pendientes según [EXCEPCIONES_F00](EXCEPCIONES_F00.md).
+
+## F01-B · Línea base del 6 de diciembre de 2026
+
+La suite completa previa a cambios operacionales pasó: **230 PASSED, 0 FAILED, 0 SKIPPED**, 120,74 s. El arnés aplicó migraciones hasta `head`, ejecutó `alembic check` y utilizó una base PostgreSQL desechable con credenciales de prueba limitadas; la base dedicada y su volumen se conservaron. Se iniciaron únicamente servicios PostgreSQL de F01. Keycloak, Wazuh y Ollama no se usaron en esta regresión inicial. La integración operacional de F01-B no está aceptada por esta prueba.
+
+[Plan y adenda F01-B](F01-B_PLAN.md) · [Criterios de aceptación](F01-B_ACCEPTANCE.md)
+
+## F01-B · Validación final del 6 de diciembre de 2026
+
+**GO técnico de F01-B en el alcance sintético/local comprobado.** Regresión: **239 PASSED, 0 FAILED, 0 SKIPPED** sobre PostgreSQL descartable, 134.56 s. La línea base previa de 230 pruebas se conserva. Harness real con Keycloak, BFF, PostgreSQL y worker restringido: aceptación, replay idempotente y conflicto, rechazos de identidad/organización/fuente, persistencia tras reinicios, recuperación de trabajo abandonado, consulta autorizada y mutaciones de auditoría denegadas.
+
+Migración 0004 y Alembic check sin drift. Carga sintética concurrente: 100/100 eventos, 37.18 por segundo; p50 257.06 ms, p95 331.27 ms, p99 394.35 ms. Gitleaks: 317 candidatos y 2,224,326 bytes sin hallazgos; pip-audit no reporta vulnerabilidades Python conocidas. Inventario: 27 operaciones API, 19 protegidas, cero sin clasificar.
+
+Al cierre, Keycloak B quedó detenido conservando su volumen; PostgreSQL F01 quedó saludable. Wazuh y Ollama permanecieron apagados. F01-B no valida Wazuh productivo, capacidad empresarial, HA ni TLS PostgreSQL productivo. Se mantienen rate limit por proceso y documentación OpenAPI pública por defecto. No se ejecutaron CI remoto ni Docker Scout en este bloque. F01 general continúa **IN_PROGRESS**. No se inició F01-C.
+
+[Informe F01-B](F01-B_REPORT.md) · [Aceptación](F01-B_ACCEPTANCE.md) · [Flujo](evidence/OPERATIONAL_FLOW.md) · [Seguridad](evidence/F01-B_SECURITY_VALIDATION.md) · [Runbook](../../../infrastructure/f01/INGESTION_RUNBOOK.md)
 
 ## F01-A · 30 de noviembre de 2026
 

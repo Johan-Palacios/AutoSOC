@@ -1,0 +1,4 @@
+[lint.per-file-ignores]
+# Pytest fixtures imported into each test module are injected through same-named
+# function arguments. Keep the imports; suppress the redefinition warning only.
+"apps/api/tests/**" = ["F811"]

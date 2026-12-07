@@ -3,6 +3,7 @@ import argparse
 import ipaddress
 import json
 import os
+import re
 import secrets
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -22,7 +23,9 @@ def write(path, body):
         path.chmod(0o600)
 
 
-def prepare(runtime, image):
+def prepare(runtime, image, project_name="autosoc-f01-oidc"):
+    if not re.fullmatch(r"[a-z][a-z0-9_-]{0,62}", project_name):
+        raise ValueError("project name must be a lowercase Docker Compose identifier")
     runtime.mkdir(parents=True, exist_ok=True, mode=0o700)
     if (runtime / "secrets.json").exists():
         raise ValueError("reuse the existing runtime instead of replacing its secrets")
@@ -73,7 +76,7 @@ def prepare(runtime, image):
                        "firstName":"F01","lastName":"Laboratory","email":"f01@example.invalid",
                        "credentials":[{"type":"password","value":values["password"],"temporary":False}]}]}
     write(runtime/"realm.json",json.dumps(realm))
-    compose = {"name":"autosoc-f01-oidc","services":{"keycloak":{
+    compose = {"name":project_name,"services":{"keycloak":{
         "image":image,"command":["start-dev","--http-enabled=false","--https-port=8443","--hostname=https://localhost:58443",
                                 "--https-certificate-file=/lab/server.pem","--https-certificate-key-file=/lab/server-key.pem",
                                 "--import-realm"],
@@ -92,5 +95,7 @@ if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runtime",type=Path)
     parser.add_argument("--image",required=True)
+    parser.add_argument("--project-name",default="autosoc-f01-oidc",
+                        help="isolated Compose project and volume prefix")
     args=parser.parse_args()
-    prepare(args.runtime,args.image)
+    prepare(args.runtime,args.image,args.project_name)

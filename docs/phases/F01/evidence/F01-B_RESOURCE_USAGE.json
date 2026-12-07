@@ -1,0 +1,29 @@
+{
+  "sample_date": "2026-12-06",
+  "scope": "Puntual, después del harness real; no representa pico de ejecución",
+  "environment": "WSL 2 / Docker Desktop",
+  "wsl_memory": {
+    "total_bytes": 20654481408,
+    "available_bytes": 15773466624,
+    "swap_total_bytes": 5368709120,
+    "swap_used_bytes": 0
+  },
+  "containers": [
+    {
+      "name": "autosoc-f01-b-oidc-keycloak-1",
+      "memory_usage": "823.3 MiB",
+      "memory_limit": "2 GiB",
+      "cpu_percent": "0.38%"
+    },
+    {
+      "name": "autosoc-f01-postgres-1",
+      "memory_usage": "64.96 MiB",
+      "memory_limit": "768 MiB",
+      "cpu_percent": "0.00%"
+    }
+  ],
+  "limitations": [
+    "Punto de observación posterior al ensayo, no pico de memoria durante la carga.",
+    "Una única instancia de laboratorio; no dimensiona producción."
+  ]
+}

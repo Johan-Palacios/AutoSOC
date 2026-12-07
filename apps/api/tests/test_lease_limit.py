@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from autosoc.persistence.models import AuditLog, DurableJob
 from autosoc.persistence.work import claim, ingest
-from test_postgres import db, pytestmark
+from test_postgres import db as db, pytestmark as pytestmark
 
 
 def test_abandoned_job_reaches_terminal_state(db):

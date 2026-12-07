@@ -2,6 +2,7 @@
 
 The issuer is a configured trust anchor. Token-provided key URLs are never used.
 """
+
 import base64
 import hashlib
 import secrets
@@ -39,10 +40,24 @@ class TokenIdentity:
 
 
 class OIDCVerifier:
-    def __init__(self, issuer: str, audience: str, *, ca_file: str | None = None,
-                 allowed_clients: frozenset[str], timeout: float = 5, cache_seconds: int = 300):
+    def __init__(
+        self,
+        issuer: str,
+        audience: str,
+        *,
+        ca_file: str | None = None,
+        allowed_clients: frozenset[str],
+        timeout: float = 5,
+        cache_seconds: int = 300,
+    ):
         parsed = urlsplit(issuer)
-        if parsed.scheme != "https" or not parsed.netloc or parsed.query or parsed.fragment or parsed.username:
+        if (
+            parsed.scheme != "https"
+            or not parsed.netloc
+            or parsed.query
+            or parsed.fragment
+            or parsed.username
+        ):
             raise ValueError("issuer must be a configured HTTPS URL")
         if not audience or not allowed_clients:
             raise ValueError("audience and permitted clients are required")
@@ -51,7 +66,10 @@ class OIDCVerifier:
         self.allowed_clients = allowed_clients
         self.timeout = timeout
         self.cache_seconds = cache_seconds
-        self.opener = build_opener(NoRedirects(), HTTPSHandler(context=ssl.create_default_context(cafile=ca_file)))
+        self.opener = build_opener(
+            NoRedirects(),
+            HTTPSHandler(context=ssl.create_default_context(cafile=ca_file)),
+        )
         self._keys = {}
         self._expires = 0.0
         self._last_refresh = 0.0
@@ -60,7 +78,10 @@ class OIDCVerifier:
 
     def _fetch(self, url: str) -> dict:
         try:
-            with self.opener.open(Request(url, headers={"Accept": "application/json"}), timeout=self.timeout) as response:
+            with self.opener.open(
+                Request(url, headers={"Accept": "application/json"}),
+                timeout=self.timeout,
+            ) as response:
                 data = response.read(1024 * 1024 + 1)
                 if len(data) > 1024 * 1024:
                     raise ProviderUnavailable("OIDC response too large")
@@ -79,8 +100,13 @@ class OIDCVerifier:
         if not isinstance(jwks_uri, str):
             raise ProviderUnavailable("OIDC JWKS endpoint invalid")
         issuer_url, keys_url = urlsplit(self.issuer), urlsplit(jwks_uri)
-        if (keys_url.scheme != "https" or keys_url.netloc != issuer_url.netloc or keys_url.username
-                or keys_url.fragment or keys_url.query):
+        if (
+            keys_url.scheme != "https"
+            or keys_url.netloc != issuer_url.netloc
+            or keys_url.username
+            or keys_url.fragment
+            or keys_url.query
+        ):
             raise ProviderUnavailable("OIDC JWKS endpoint invalid")
         keys = self._fetch(jwks_uri).get("keys")
         if not isinstance(keys, list):
@@ -89,7 +115,11 @@ class OIDCVerifier:
         for item in keys:
             if not isinstance(item, dict):
                 raise ProviderUnavailable("OIDC JWKS invalid")
-            if item.get("kty") == "RSA" and item.get("use", "sig") == "sig" and item.get("alg", "RS256") == "RS256":
+            if (
+                item.get("kty") == "RSA"
+                and item.get("use", "sig") == "sig"
+                and item.get("alg", "RS256") == "RS256"
+            ):
                 kid = item.get("kid")
                 if isinstance(kid, str) and kid:
                     if kid in usable:
@@ -119,7 +149,9 @@ class OIDCVerifier:
                 raise AuthenticationError("invalid token")
             with self._lock:
                 now = time.monotonic()
-                if now >= self._expires or (kid not in self._keys and now - self._last_refresh >= 5):
+                if now >= self._expires or (
+                    kid not in self._keys and now - self._last_refresh >= 5
+                ):
                     if now < self._retry_after:
                         raise ProviderUnavailable("OIDC provider unavailable")
                     try:
@@ -130,8 +162,14 @@ class OIDCVerifier:
                 key = self._keys.get(kid)
             if key is None:
                 raise AuthenticationError("invalid token")
-            claims = jwt.decode(token, key=key, algorithms=["RS256"], issuer=self.issuer,
-                                audience=audience, options={"require": ["exp", "iat", "iss", "aud", "sub"]})
+            claims = jwt.decode(
+                token,
+                key=key,
+                algorithms=["RS256"],
+                issuer=self.issuer,
+                audience=audience,
+                options={"require": ["exp", "iat", "iss", "aud", "sub"]},
+            )
             return claims
         except jwt.PyJWTError as error:
             raise AuthenticationError("invalid token") from error
@@ -139,7 +177,11 @@ class OIDCVerifier:
     def verify_access_token(self, token: str) -> TokenIdentity:
         claims = self._decode(token, self.audience)
         client_id = claims.get("azp")
-        if claims.get("typ") != "Bearer" or not isinstance(client_id, str) or client_id not in self.allowed_clients:
+        if (
+            claims.get("typ") != "Bearer"
+            or not isinstance(client_id, str)
+            or client_id not in self.allowed_clients
+        ):
             raise AuthenticationError("invalid token")
         subject = claims["sub"]
         if not isinstance(subject, str) or not subject or len(subject) > 255:
@@ -149,20 +191,43 @@ class OIDCVerifier:
             raise AuthenticationError("invalid token")
         return TokenIdentity(self.issuer, subject, client_id, frozenset(scope.split()))
 
-    def verify_id_token(self, token: str, client_id: str, nonce_hash: str, access_token: str | None = None) -> str:
+    def verify_id_token(
+        self,
+        token: str,
+        client_id: str,
+        nonce_hash: str,
+        access_token: str | None = None,
+    ) -> str:
         claims = self._decode(token, client_id)
         nonce, subject = claims.get("nonce"), claims.get("sub")
         aud = claims.get("aud")
-        if (claims.get("typ") != "ID" or claims.get("azp", client_id) != client_id
-                or (isinstance(aud, list) and len(aud) > 1 and claims.get("azp") != client_id)
-                or not isinstance(nonce, str)
-                or not secrets.compare_digest(hashlib.sha256(nonce.encode()).hexdigest(), nonce_hash)
-                or not isinstance(subject, str) or not subject or len(subject) > 255):
+        if (
+            claims.get("typ") != "ID"
+            or claims.get("azp", client_id) != client_id
+            or (
+                isinstance(aud, list)
+                and len(aud) > 1
+                and claims.get("azp") != client_id
+            )
+            or not isinstance(nonce, str)
+            or not secrets.compare_digest(
+                hashlib.sha256(nonce.encode()).hexdigest(), nonce_hash
+            )
+            or not isinstance(subject, str)
+            or not subject
+            or len(subject) > 255
+        ):
             raise AuthenticationError("invalid ID token")
         if "at_hash" in claims:
             if access_token is None or not isinstance(claims["at_hash"], str):
                 raise AuthenticationError("invalid token binding")
-            expected = base64.urlsafe_b64encode(hashlib.sha256(access_token.encode()).digest()[:16]).rstrip(b"=").decode()
+            expected = (
+                base64.urlsafe_b64encode(
+                    hashlib.sha256(access_token.encode()).digest()[:16]
+                )
+                .rstrip(b"=")
+                .decode()
+            )
             if not secrets.compare_digest(expected, claims["at_hash"]):
                 raise AuthenticationError("invalid token binding")
         return subject

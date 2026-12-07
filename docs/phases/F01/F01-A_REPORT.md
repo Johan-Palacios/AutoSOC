@@ -1,6 +1,6 @@
 # Cierre técnico integral F01-A
 
-Fecha: 2026-12-05. **GO técnico; preparada para cierre formal del mantenedor.** F01 permanece IN_PROGRESS.
+Fecha de consolidación: 2026-12-05. Cierre formal aprobado por el mantenedor el 2026-12-06: **F01-A COMPLETED, GO dentro del alcance de identidad y seguridad validado.** F01 permanece IN_PROGRESS.
 
 Se consolidan A.1 OIDC (12 criterios), A.2 bootstrap/identidad/sesiones (17), A.3 autorización por recurso (20), A.4 PostgreSQL/auditoría (25) y A.5 aceptación conjunta (15), sin reemplazar los 15 criterios originales. Los 74 criterios previos conservan sus resultados históricos.
 
@@ -18,4 +18,4 @@ No se declara producción: TLS PostgreSQL e instalación final van a F02 según 
 
 [15 criterios originales](F01-A_ACCEPTANCE.md) · [A5](F01-A5_ACCEPTANCE.md) · [Informe detallado](F01-A5_REPORT.md) · [Trazabilidad](evidence/F01-A_TRACEABILITY.json) · [Hallazgos detallados](evidence/SECURITY_FINDINGS.json).
 
-Se recomienda avanzar a F01-B después de aprobar formalmente el cierre de F01-A. No se avanzó automáticamente. La aceptación se ejecutó antes del commit `d33ad625`; las huellas de código validadas siguen coincidiendo. La reconciliación posterior registra ocho rutas documentales/de evidencia modificadas, sin stage, sobre `main` en ese commit.
+El mantenedor autorizó iniciar F01-B. La regresión de línea base ejecutada el 2026-12-06 sobre `8564b97` dio 230 PASSED, cero fallos y cero omisiones en 120,74 s, con migraciones limpias y PostgreSQL de F01 aislado. Esta comprobación no cambia ni sustituye los resultados históricos de A.1–A.5. El GO no certifica producción; se mantienen TLS PostgreSQL productivo en F02, límites de laboratorio y las excepciones F00.

@@ -7,7 +7,13 @@ import pytest
 from sqlalchemy import create_engine, event, select, text
 from sqlalchemy.orm import Session
 
-from autosoc.persistence.models import Base, DurableJob, Incident, Organization, OutboxEvent
+from autosoc.persistence.models import (
+    Base,
+    DurableJob,
+    Incident,
+    Organization,
+    OutboxEvent,
+)
 from autosoc.persistence.work import IdempotencyConflict, claim, finish, ingest
 
 URL = os.getenv("AUTOSOC_TEST_DATABASE_URL")
@@ -33,14 +39,20 @@ def db():
     from autosoc.database import runtime_engine
     import sys
     from pathlib import Path
-    sys.path.insert(0, str(Path(__file__).resolve().parents[3]/"infrastructure/f01"))
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "infrastructure/f01"))
     from database import role_url
+
     with engine.begin() as conn:
         apply_policy(conn, schema)
     engine.api_url = role_url("api", engine.url.database, schema)
     engine.api_engine = runtime_engine(engine.api_url, "api")
-    engine.worker_engine = runtime_engine(role_url("worker", engine.url.database, schema), "worker")
-    engine.bootstrap_engine = runtime_engine(role_url("bootstrap", engine.url.database, schema), "bootstrap")
+    engine.worker_engine = runtime_engine(
+        role_url("worker", engine.url.database, schema), "worker"
+    )
+    engine.bootstrap_engine = runtime_engine(
+        role_url("bootstrap", engine.url.database, schema), "bootstrap"
+    )
     organization = uuid4()
     with Session(engine) as session, session.begin():
         session.add(Organization(id=organization, name="test"))
@@ -60,25 +72,37 @@ def test_transaction_and_replay(db):
     engine, organization = db
     correlation = uuid4()
     with Session(engine) as session, session.begin():
-        first, inserted = ingest(session, organization, "synthetic-1", "CRITICAL", "P0", correlation, "test")
+        first, inserted = ingest(
+            session, organization, "synthetic-1", "CRITICAL", "P0", correlation, "test"
+        )
         assert inserted
     with Session(engine) as session, session.begin():
-        second, inserted = ingest(session, organization, "synthetic-1", "CRITICAL", "P0", correlation, "test")
+        second, inserted = ingest(
+            session, organization, "synthetic-1", "CRITICAL", "P0", correlation, "test"
+        )
         assert first == second and not inserted
-    with pytest.raises(IdempotencyConflict), Session(engine) as session, session.begin():
+    with (
+        pytest.raises(IdempotencyConflict),
+        Session(engine) as session,
+        session.begin(),
+    ):
         ingest(session, organization, "synthetic-1", "LOW", "P3", correlation, "test")
     with Session(engine) as session:
         assert session.scalar(select(Incident).where(Incident.alert_id == first))
-        assert session.scalar(select(OutboxEvent).where(OutboxEvent.organization_id == organization))
+        assert session.scalar(
+            select(OutboxEvent).where(OutboxEvent.organization_id == organization)
+        )
 
 
 def test_workers_cannot_claim_same_job(db):
     engine, organization = db
     with Session(engine) as session, session.begin():
         ingest(session, organization, "workers", "HIGH", "P1", uuid4(), "test")
+
     def take(_):
         with Session(engine.worker_engine) as session, session.begin():
             return claim(session)
+
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(take, range(2)))
     claimed = [row for row in results if row]
@@ -107,4 +131,9 @@ def test_rollback_does_not_publish(db):
         ingest(session, organization, "rolled-back", "HIGH", "P1", uuid4(), "test")
         session.rollback()
     with Session(engine) as session:
-        assert session.scalar(select(OutboxEvent).where(OutboxEvent.organization_id == organization)) is None
+        assert (
+            session.scalar(
+                select(OutboxEvent).where(OutboxEvent.organization_id == organization)
+            )
+            is None
+        )

@@ -13,7 +13,9 @@ from autosoc.persistence.work import ingest
 from verify import ISSUER, human_token, request
 
 
-def scenarios(opener, context, credentials, login, cli, engine, approval, verifier):
+def scenarios(opener, context, credentials, login, cli, engine, approval, verifier,
+              *, include_ingestion=False, worker_drain=None, restart_api=None,
+              worker_abandon=None, restart_postgres=None):
     base = "https://localhost:58001"
     auth = base + "/api/v1/auth/"
     def agent():
@@ -96,11 +98,25 @@ def scenarios(opener, context, credentials, login, cli, engine, approval, verifi
         "client_secret": credentials["service_secret"]})
     assert status == 200
     service = json.loads(body)["access_token"]
-    cli(["register-service", "--organization", str(org_a), "--permission", "cases:read"], service)
+    service_permissions = ["cases:read"]
+    if include_ingestion:
+        service_permissions.append("alerts:ingest")
+    service_identity = cli(["register-service", "--organization", str(org_a),
+                            *[argument for permission in service_permissions
+                              for argument in ("--permission", permission)]], service)
     results["service_case"] = request(opener, case_a, token=service)[0]
     results["service_administration"] = request(opener, a + "/users", token=service)[0]
     results["service_role_assignment"] = write("PUT", role_url, {"role": "Administrator"}, token=service)[0]
     results["service_cross_access"] = request(opener, b + "/cases", token=service)[0]
+    if include_ingestion:
+        if (worker_drain is None or restart_api is None or worker_abandon is None
+                or restart_postgres is None):
+            raise RuntimeError("restricted worker and API restart callbacks required for F01-B real scenario")
+        from b_scenarios import scenarios as ingestion_scenarios
+        results["operational_ingestion"] = ingestion_scenarios(
+            opener, context, credentials, service, service_identity["result"], org_a, org_b,
+            primary["access_token"], cli, engine, worker_drain, restart_api,
+            worker_abandon, restart_postgres)
     with Session(engine) as db:
         events = db.scalars(select(AuditLog)).all()
         denial = next(e for e in events if e.correlation_id == UUID(denial_correlation))
@@ -120,5 +136,9 @@ def scenarios(opener, context, credentials, login, cli, engine, approval, verifi
                 "auditor_read": 200, "service_case": 200, "service_administration": 403,
                 "service_role_assignment": 403, "service_cross_access": 404,
                 "audit_correlation_and_sanitization": True}
+    ingestion_results = results.pop("operational_ingestion", None)
     assert results == expected, results
+    if include_ingestion:
+        assert ingestion_results is not None
+        results["operational_ingestion"] = ingestion_results
     return results

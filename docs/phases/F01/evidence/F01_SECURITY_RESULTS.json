@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-07",
+  "status": "FAILED_WITH_RECORDED_FINDINGS",
+  "secret_scan": {
+    "tool": "Gitleaks",
+    "pinned_image": "zricethezav/gitleaks@sha256:691af3c7c5a48b16f187ce3446d5f194838f91238f27270ed36eef6359a574d9",
+    "scope": "382 tracked or non-ignored Git candidate files, read-only temporary copy",
+    "redaction_percent": 100,
+    "findings": 2,
+    "triage": "Two generic-api-key matches point into the generated Trivy image report F01_APP_IMAGE_SCAN.json. They were reviewed as report metadata/hash false positives; no credential values are retained in this evidence. A broader directory scan also found ignored local runtimes and F00 lab material, which are outside Git candidates and were not altered.",
+    "status": "PASSED_WITH_FALSE_POSITIVES_TRIAGED"
+  },
+  "history_scan": {
+    "tool": "Gitleaks 8.30.0 pinned image",
+    "status": "PASSED",
+    "commits_scanned": 6,
+    "range": "bbf9704..8564b97 inclusive",
+    "findings": 0,
+    "network": "disabled",
+    "redaction_percent": 100
+  },
+  "npm_audit": {
+    "production": {"status": "PASSED", "critical": 0, "high": 0, "moderate": 0, "low": 0},
+    "all": {"status": "PASSED", "critical": 0, "high": 0, "moderate": 0, "low": 0}
+  },
+  "image_scans": {
+    "application": {"status": "FAILED", "critical_os": 5, "high_os": 96, "medium_os": 179, "low_os": 138, "medium_python": 5, "low_python": 1, "report": "F01_APP_IMAGE_SCAN.json", "digest": "sha256:1985c89bda8d42f9e6d47a7bbf666b9a4786297fd8521b644b08f16c37c43118"},
+    "postgresql": {"status": "FAILED", "critical": 4, "high": 123, "report": "F01_POSTGRES_IMAGE_SCAN.json"},
+    "keycloak_os": {"status": "FAILED", "critical": 0, "high": 4, "report": "F01_KEYCLOAK_OS_SCAN.json"},
+    "keycloak_java": {"status": "NOT_RUN", "reason": "Additional vulnerability database download exceeded available local scan constraints."}
+  },
+  "ci": {"remote": "NOT_RUN", "workflow_e2e_gate": "INTENTIONALLY_FAILS_UNTIL_REAL_HARNESS_IS_WIRED", "workflow_image_gates": "FAIL_ON_CRITICAL_FINDINGS"},
+  "scope_limitations": ["No production-readiness claim", "No GitHub Actions execution", "No Wazuh, Ollama or Telegram validation", "No enterprise multi-tenancy certification"]
+}

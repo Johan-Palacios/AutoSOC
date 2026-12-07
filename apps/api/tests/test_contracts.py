@@ -7,7 +7,15 @@ from autosoc.domain.contracts import Alert, Analysis, Severity, validate_analysi
 
 def test_analysis_does_not_modify_critical_severity():
     evidence = uuid4()
-    alert = Alert(uuid4(), uuid4(), uuid4(), Severity.CRITICAL, Severity.CRITICAL, "P0", (evidence,))
+    alert = Alert(
+        uuid4(),
+        uuid4(),
+        uuid4(),
+        Severity.CRITICAL,
+        Severity.CRITICAL,
+        "P0",
+        (evidence,),
+    )
     validate_analysis(alert, Analysis(alert.id, Severity.LOW, (evidence,), True))
     assert alert.effective_severity == Severity.CRITICAL
 

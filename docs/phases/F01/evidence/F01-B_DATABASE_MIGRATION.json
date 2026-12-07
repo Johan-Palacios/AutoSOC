@@ -1,0 +1,25 @@
+{
+  "database_scope": "dedicated F01 PostgreSQL",
+  "revision": "0004",
+  "counts": {
+    "organizations": 4,
+    "branches": 0,
+    "users": 0,
+    "service_identities": 0,
+    "audit_log": 7,
+    "security_alerts": 3,
+    "incidents": 3,
+    "ingest_receipts": 0,
+    "outbox_events": 3,
+    "durable_jobs": 3,
+    "durable_effects": 0
+  },
+  "job_states": {
+    "done": 1,
+    "leased": 2
+  },
+  "historical_audit_unchanged": true,
+  "preexisting_jobs_unchanged": true,
+  "preexisting_audit_rows": 7,
+  "preexisting_job_rows": 3
+}

@@ -1,0 +1,19 @@
+rules:
+  - id: autosoc-python-eval
+    languages: [python]
+    message: Dynamic evaluation of input may execute arbitrary code.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: exec(...)
+  - id: autosoc-python-shell
+    languages: [python]
+    message: Shell execution needs an explicit security review.
+    severity: ERROR
+    pattern: subprocess.$METHOD(..., shell=True, ...)
+  - id: autosoc-react-raw-html
+    languages: [typescript, javascript]
+    message: Render untrusted event text without raw HTML injection.
+    severity: ERROR
+    pattern-regex: 'dangerouslySetInnerHTML\s*='

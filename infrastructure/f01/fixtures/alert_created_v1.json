@@ -1,0 +1,24 @@
+{
+  "event_id": "d84c7a7f-5cdb-4f80-89d8-44143b376a66",
+  "type": "alert.created",
+  "schema_version": "1.0",
+  "occurred_at": "2026-12-06T00:00:00Z",
+  "received_at": "2026-12-06T00:00:00Z",
+  "organization_id": "d84c7a7f-5cdb-4f80-89d8-44143b376a67",
+  "source": {
+    "id": "d84c7a7f-5cdb-4f80-89d8-44143b376a68",
+    "kind": "synthetic",
+    "external_id": "F01-B-SYNTHETIC-001"
+  },
+  "correlation_id": "d84c7a7f-5cdb-4f80-89d8-44143b376a69",
+  "priority": "P3",
+  "payload": {
+    "alert_id": "d84c7a7f-5cdb-4f80-89d8-44143b376a70",
+    "source_rule_id": "LAB-SYN-01",
+    "source_level": 15,
+    "normalized_severity": "CRITICAL",
+    "title": "Synthetic F01-B validation event",
+    "references": []
+  },
+  "evidence_refs": []
+}
