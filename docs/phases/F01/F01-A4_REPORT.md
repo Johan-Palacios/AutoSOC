@@ -102,7 +102,7 @@ PowerShell 7.6.9, consola/pipeline UTF-8; Python/default/stdout UTF-8 y locale U
 
 main permanece activa sobre a173125; ramas históricas conservadas. Sin commits, push ni merge. La propiedad/ACL/HBA del laboratorio ya están aplicadas; los cambios de código/documentación quedan sin commit para revisión.
 
-[Runbook](../../../infrastructure/f01/DATABASE_RUNBOOK.md) describe copia/restauración descartable, instalación, migraciones, aplicación de permisos, carga por proceso, rotación, recuperación y parada sin pérdida.
+[Runbook](../../runbooks/F01/DATABASE_RUNBOOK.md) describe copia/restauración descartable, instalación, migraciones, aplicación de permisos, carga por proceso, rotación, recuperación y parada sin pérdida.
 
 Limitaciones: usuario OS compartido; DBA/owner como frontera de confianza; backup local no equivale a respaldo externo/PITR; PostgreSQL local sin TLS; H2/start-dev de Keycloak; retención y controles restantes A.5 pendientes. No hay RLS empresarial, HA, WORM ni certificación multi-tenant. Una caída total de PostgreSQL no garantiza persistencia de auditoría. No se avanzó a A.5, F01-B o F02.
 

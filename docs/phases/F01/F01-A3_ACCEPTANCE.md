@@ -29,4 +29,4 @@ Resultado final: **134 PASSED, 0 FAILED, 0 SKIPPED**, sin advertencias; incluye 
 
 Al inicio, con Docker Desktop detenido, se observaron 53 PASSED y 44 SKIPPED; tras iniciar únicamente los servicios F01 se resolvió esa limitación. No se presentan esas omisiones como éxitos. La ejecución final no tuvo criterios FAILED, BLOCKED ni pruebas SKIPPED. No se usó NOT_APPLICABLE para eludir requisitos.
 
-[Informe](F01-A3_REPORT.md) · [ADR-016](../../adr/ADR-016-effective-scoped-authorization.md) · [Runbook](../../../infrastructure/f01/oidc/RBAC_RUNBOOK.md).
+[Informe](F01-A3_REPORT.md) · [ADR-016](../../adr/ADR-016-effective-scoped-authorization.md) · [Runbook](../../runbooks/F01/oidc/RBAC_RUNBOOK.md).

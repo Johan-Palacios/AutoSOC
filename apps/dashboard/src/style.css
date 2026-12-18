@@ -60,7 +60,8 @@ button:disabled {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+.table-wrap:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
@@ -263,7 +264,8 @@ h2 {
   padding: 0;
 }
 table {
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
   border-collapse: collapse;
   text-align: left;
   font-size: 0.82rem;
@@ -283,6 +285,10 @@ th {
 }
 td {
   overflow-wrap: anywhere;
+}
+.identifier {
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 tr:last-child td {
   border-bottom: 0;
@@ -406,15 +412,21 @@ tr:last-child td {
   }
   nav {
     flex-direction: row;
-    overflow: auto;
+    flex-wrap: wrap;
+    overflow: visible;
   }
   nav a {
-    white-space: nowrap;
+    white-space: normal;
   }
   header {
     padding: 0.8rem;
     align-items: flex-start;
     flex-direction: column;
+  }
+  .pagehead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
   }
   .crumb {
     display: none;

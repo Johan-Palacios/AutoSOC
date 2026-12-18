@@ -11,4 +11,4 @@ La revalidación usó el harness OIDC/RBAC en un esquema PostgreSQL descartable 
 
 Resultados completos: [F01-B_REAL_RESULTS.json](F01-B_REAL_RESULTS.json). Son pruebas locales controladas, no HA, pérdida de nodo ni restauración PITR.
 
-Reproducción: [INGESTION_RUNBOOK.md](../../../../infrastructure/f01/INGESTION_RUNBOOK.md). El harness crea y elimina sólo su esquema temporal a3_test_*. No ejecutar en paralelo con otros workers o validaciones.
+Reproducción: [INGESTION_RUNBOOK.md](../../../runbooks/F01/INGESTION_RUNBOOK.md). El harness crea y elimina sólo su esquema temporal a3_test_*. No ejecutar en paralelo con otros workers o validaciones.

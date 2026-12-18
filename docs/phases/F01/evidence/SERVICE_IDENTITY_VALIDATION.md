@@ -13,7 +13,7 @@ Fecha: 2026-11-30. Resultado: **PASSED**, con Client Credentials de Keycloak rea
 | Servicio desactivado conservando token válido | 401 |
 | Token real del cliente de audiencia incorrecta | 401 |
 
-[Resultados](F01-A2_REAL_RESULTS.json) · [Harness real](../../../../infrastructure/f01/oidc/verify_sessions.py).
+[Resultados](F01-A2_REAL_RESULTS.json) · [Harness real](../../../../infrastructure/oidc/verify_sessions.py).
 
 La resolución exige issuer, subject y client_id obtenidos del access token verificado; no toma el ámbito ni permisos de headers externos. La organización y permisos proceden de ServiceIdentity. Un registro legacy sin client_id no queda habilitado por esta migración.
 

@@ -1,6 +1,6 @@
 # Validación del conector experimental
 
-Fecha 2026-11-28. Se implementó el conector en [wazuh.py](../../../../experiments/f00/f00/wazuh.py), con CA explícita, autenticación por Server API, lectura de Indexer, filtros temporales y paginación. Limita intervalo a 24 horas y cada consulta a 100 por página y 1000 documentos como máximo. Conserva el ID del documento, su localizador, hash de la proyección recibida y un sobre con correlación e identidad validado contra el DSS.
+Fecha 2026-11-28. Se implementó el conector en [wazuh.py](../../../../experiments/lab/autosoc_lab/wazuh.py), con CA explícita, autenticación por Server API, lectura de Indexer, filtros temporales y paginación. Limita intervalo a 24 horas y cada consulta a 100 por página y 1000 documentos como máximo. Conserva el ID del documento, su localizador, hash de la proyección recibida y un sobre con correlación e identidad validado contra el DSS.
 
 - **Indexer API real.** Un usuario restringido a `wazuh-alerts*` leyó 188 alertas en una consulta temporal, incluida la alerta benigna de la regla 100101. Se almacenan solo metadatos seleccionados.
 - **Server API.** El conector autenticado obtuvo salud con los daemons principales en ejecución, un registro local y un grupo. Los roles rechazaron la configuración administrativa del Manager y los usuarios internos del Indexer. El ensayo sin la CA local rechazó el certificado del Indexer.

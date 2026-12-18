@@ -70,7 +70,7 @@ Ampliados:
 - apps/api/src/autosoc/config.py y main.py: configuración BFF, ciclo de vida/rutas, headers y readiness 0002.
 - apps/api/src/autosoc/persistence/models.py y work.py: servicio/timestamps y actor de auditoría extensible.
 - apps/api/src/autosoc/security/oidc.py y dependencies.py: perfil ID token y dependencia interna tipada.
-- infrastructure/f01/oidc/run_api.py y README.md: ejecución BFF y documentación.
+- infrastructure/oidc/run_api.py y README.md: ejecución BFF y documentación.
 - docs/phases/F01/STATUS.md: estado incremental; histórico conservado.
 
 Nuevos:
@@ -80,8 +80,8 @@ Nuevos:
 - apps/api/src/autosoc/persistence/identity_models.py.
 - apps/api/src/autosoc/security/internal.py, bff.py, sessions.py, routes.py y cli.py.
 - apps/api/tests/test_identity_postgres.py, test_identity_migrations.py, test_sessions_http.py y test_bff_validation.py.
-- infrastructure/f01/checks.py.
-- infrastructure/f01/oidc/configure_bff.py, verify_sessions.py y SESSION_RUNBOOK.md.
+- infrastructure/checks.py.
+- infrastructure/oidc/configure_bff.py, verify_sessions.py y SESSION_RUNBOOK.md.
 - docs/adr/ADR-015-local-identity-and-bff-sessions.md.
 - Este informe, F01-A2_ACCEPTANCE.md y las seis evidencias A.2 enlazadas arriba.
 
@@ -89,7 +89,7 @@ Se conserva .gitignore previamente modificado y todo el trabajo no confirmado de
 
 ## Reproducción y límites pendientes
 
-[Runbook completo](../../../infrastructure/f01/oidc/SESSION_RUNBOOK.md) y [ADR-015](../../adr/ADR-015-local-identity-and-bff-sessions.md) describen preparación, aprobación, secretos, bootstrap, sesiones, servicios, revocación y recuperación.
+[Runbook completo](../../runbooks/F01/oidc/SESSION_RUNBOOK.md) y [ADR-015](../../adr/ADR-015-local-identity-and-bff-sessions.md) describen preparación, aprobación, secretos, bootstrap, sesiones, servicios, revocación y recuperación.
 
 F01-A.3 conserva RBAC por recurso y endpoints operacionales. F01-A.4 conserva roles mínimos PostgreSQL y protección avanzada de auditoría. Las credenciales actuales de laboratorio siguen teniendo autoridad administrativa; no se declara mínimo privilegio PostgreSQL ya validado.
 

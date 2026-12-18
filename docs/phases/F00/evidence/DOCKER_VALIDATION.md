@@ -4,7 +4,7 @@ Estado **PASSED** el 28 de noviembre de 2026. Se recuperó el Docker Desktop ins
 
 | Comprobación | Resultado |
 |---|---|
-| Registro | PostgreSQL y Wazuh se descargaron en las versiones fijadas. Los digests se registraron en el [lock](../../../../experiments/f00/images.lock.yaml). Ollama 0.40.4 se reutilizó por digest. |
+| Registro | PostgreSQL y Wazuh se descargaron en las versiones fijadas. Los digests se registraron en el [lock](../../../../experiments/lab/images.lock.yaml). Ollama 0.40.4 se reutilizó por digest. |
 | Proyecto | Se crearon redes, servicios y volúmenes exclusivos con la etiqueta Compose `autosoc-f00`. |
 | DNS interno | `getent hosts ollama` respondió desde PostgreSQL en la red del proyecto. |
 | Health y acceso | PostgreSQL y Ollama pasaron health checks y aceptaron conexiones en los puertos de loopback del laboratorio. |

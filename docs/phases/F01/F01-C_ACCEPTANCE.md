@@ -33,3 +33,11 @@ Fecha de verificación: 7 de diciembre de 2026. La matriz complementa los criter
 ## Veredicto F01-C
 
 **CONDITIONAL GO técnico** para el frontend operacional sintético. C-013, C-019 y C-022 conservan limitaciones de verificación explícitas. No implica preparación productiva ni sustituye la aceptación integral F01, que permanece NO-GO mientras los gates de imagen/CI sigan fallando o sin ejecución.
+
+## Resultado local del 14 de diciembre de 2026
+
+C-013 pasa en el recorrido local con avance y retroceso real. C-019 verifica lectura de la lista con Auditor, rechazo con Analista y revocación. C-022 conserva una limitación: axe registró cero hallazgos serios/críticos en 16 comprobaciones y se verificaron teclado, contraste automatizado, movimiento reducido y 390 px. Quedan la revisión manual completa y la cobertura a 320 px. [E2E local del 14 de diciembre](evidence/F01_REMEDIATION_E2E.json).
+
+## Resultado final de la revisión a 320 px
+
+La revisión de reflujo a 320 px pasó para el inicio de sesión y las 12 vistas principales sobre PostgreSQL de CI. La navegación cabe y las etiquetas se ven completas. Las tablas conservan desplazamiento local y el teclado lo opera en ambos sentidos desde el foco visible. Axe: 29 comprobaciones, cero hallazgos serios o críticos. Se revisaron visualmente Entrada y Procesamiento. El alcance es esta revisión puntual de F01. [Evidencia del navegador](evidence/F01_320PX_ACCESSIBILITY.json).

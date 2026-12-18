@@ -78,4 +78,4 @@ Revocación es local y efectiva en solicitudes posteriores al commit; no cancela
 
 F00 conserva CONDITIONAL GO 17/20 y [sus excepciones](EXCEPCIONES_F00.md), sin reescribir historia ni inventar aprobaciones nuevas. No se avanzó a A.4/F01-B/F02 ni se implementó frontend, Wazuh, Ollama, Telegram, RAG o SOAR.
 
-[ADR-016](../../adr/ADR-016-effective-scoped-authorization.md) · [Reproducción](../../../infrastructure/f01/oidc/RBAC_RUNBOOK.md).
+[ADR-016](../../adr/ADR-016-effective-scoped-authorization.md) · [Reproducción](../../runbooks/F01/oidc/RBAC_RUNBOOK.md).

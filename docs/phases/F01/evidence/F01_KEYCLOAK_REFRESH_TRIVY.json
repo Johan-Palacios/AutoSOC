@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-14",
+  "scope": "Comparison of the pinned Keycloak image with official 26.8.2-4 and 26.8.2-5 candidates; no service defaults or CI image references changed by this evidence task.",
+  "scanner": {
+    "name": "Trivy",
+    "image": "aquasec/trivy@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c",
+    "database_updated_at": "2026-12-14T13:06:27Z",
+    "command": "trivy image --scanners vuln --list-all-pkgs --format json <digest-pinned-image>",
+    "platform": "linux/amd64"
+  },
+  "registry_verification": {
+    "26.8.2-3": {
+      "index_digest": "sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3",
+      "result": "Same index digest as the currently pinned 26.8.2 image."
+    },
+    "26.8.2-4": {
+      "index_digest": "sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43",
+      "amd64_manifest_digest": "sha256:410dba713cf9941eb26caf66ab3e382d7a5600b478906f476345503432cfaa51",
+      "candidate_reference": "quay.io/keycloak/keycloak@sha256:410dba713cf9941eb26caf66ab3e382d7a5600b478906f476345503432cfaa51",
+      "result": "Digest-pinned pull succeeded; Trivy report ImageID matched the amd64 manifest digest."
+    },
+    "26.8.2-5": {
+      "index_digest": "sha256:8671e6d0c04be1cbad611282a4f01180c548af08a2b028686b00245e90c24406",
+      "amd64_manifest_digest": "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+      "candidate_reference": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+      "result": "Index digest matches the stable 26.8.2 index reported by registry inspection; digest-pinned amd64 pull succeeded and Trivy report ImageID matched."
+    }
+  },
+  "comparison": {
+    "pinned": {
+      "reference": "quay.io/keycloak/keycloak@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3",
+      "image_id": "sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3",
+      "vulnerability_rows": {
+        "CRITICAL": 0,
+        "HIGH": 8,
+        "MEDIUM": 39,
+        "LOW": 33,
+        "UNKNOWN": 0
+      }
+    },
+    "candidate": {
+      "reference": "quay.io/keycloak/keycloak@sha256:410dba713cf9941eb26caf66ab3e382d7a5600b478906f476345503432cfaa51",
+      "image_id": "sha256:410dba713cf9941eb26caf66ab3e382d7a5600b478906f476345503432cfaa51",
+      "vulnerability_rows": {
+        "CRITICAL": 0,
+        "HIGH": 5,
+        "MEDIUM": 33,
+        "LOW": 33,
+        "UNKNOWN": 0
+      },
+      "high_rows": 5,
+      "distinct_high_cves": 3,
+      "fixed_sqlite_high_rows_removed": 3
+    }
+    ,
+    "candidate_26_8_2_5": {
+      "reference": "quay.io/keycloak/keycloak@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+      "image_id": "sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+      "vulnerability_rows": {
+        "CRITICAL": 0,
+        "HIGH": 2,
+        "MEDIUM": 30,
+        "LOW": 33,
+        "UNKNOWN": 0
+      },
+      "high_rows": 2,
+      "distinct_high_cves": 2,
+      "fixed_glibc_high_rows_removed": 3
+    }
+  },
+  "candidate_26_8_2_4_high_findings": [
+    {
+      "cve": "CVE-2026-136270",
+      "package_rows": [
+        {
+          "package": "glibc",
+          "installed": "2.34-290.el9_9",
+          "fixed": "2.34-290.el9_9.2"
+        },
+        {
+          "package": "glibc-common",
+          "installed": "2.34-290.el9_9",
+          "fixed": "2.34-290.el9_9.2"
+        },
+        {
+          "package": "glibc-langpack-en",
+          "installed": "2.34-290.el9_9",
+          "fixed": "2.34-290.el9_9.2"
+        }
+      ],
+      "rows": 3
+    },
+    {
+      "cve": "CVE-2026-91403",
+      "package_rows": [
+        {
+          "package": "java-21-openjdk-headless",
+          "installed": "1:21.0.13.1.2-1.2.el9",
+          "fixed": null
+        }
+      ],
+      "rows": 1
+    },
+    {
+      "cve": "CVE-2026-102554",
+      "package_rows": [
+        {
+          "package": "com.google.guava:guava",
+          "installed": "33.6.0-jre",
+          "fixed": "33.7.2-android"
+        }
+      ],
+      "rows": 1
+    }
+  ],
+  "candidate_26_8_2_5_high_findings": [
+    {
+      "cve": "CVE-2026-91403",
+      "package": "java-21-openjdk-headless",
+      "installed": "1:21.0.13.1.2-1.2.el9",
+      "fixed": null
+    },
+    {
+      "cve": "CVE-2026-102554",
+      "package": "com.google.guava:guava",
+      "installed": "33.6.0-jre",
+      "fixed": "33.7.2-android"
+    }
+  ],
+  "removed_high_findings": [
+    {
+      "cves": [
+        "CVE-2026-119373",
+        "CVE-2026-119379",
+        "CVE-2026-119586"
+      ],
+      "package": "sqlite-libs",
+      "pinned_release": "3.34.1-11.el9_8",
+      "candidate_release": "3.34.1-12.el9_9",
+      "rows_removed": 3
+    },
+    {
+      "cve": "CVE-2026-136270",
+      "package_rows": [
+        {
+          "package": "glibc",
+          "candidate_26_8_2_4_release": "2.34-290.el9_9",
+          "candidate_26_8_2_5_release": "2.34-290.el9_9.2"
+        },
+        {
+          "package": "glibc-common",
+          "candidate_26_8_2_4_release": "2.34-290.el9_9",
+          "candidate_26_8_2_5_release": "2.34-290.el9_9.2"
+        },
+        {
+          "package": "glibc-langpack-en",
+          "candidate_26_8_2_4_release": "2.34-290.el9_9",
+          "candidate_26_8_2_5_release": "2.34-290.el9_9.2"
+        }
+      ],
+      "rows_removed_by_26_8_2_5": 3
+    }
+  ],
+  "decision": "The official 26.8.2-5 amd64 image reduces HIGH findings from 8 to 2: -4 updated sqlite-libs and -5 updated glibc to the fixed release. Two HIGH CVEs remain, one OpenJDK and one Guava. The -5 image is the preferred candidate for compatibility validation and digest-pinned adoption; it is not a clean image and does not support a production-readiness claim.",
+  "raw_report_note": "Full Trivy JSON reports were generated at /tmp/keycloak-pinned-26.8.2.json, /tmp/keycloak-26.8.2-4.json and /tmp/keycloak-26.8.2-5.json during this run and were not copied into the repository. Counts and package versions above are the sanitized comparison needed for the decision."
+}

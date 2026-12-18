@@ -1,0 +1,1356 @@
+{
+  "status": "PASSED",
+  "keycloak": "quay.io/keycloak/keycloak:26.8.2-5@sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4",
+  "postgres": "autosoc-f01-postgres:17.12-alpine-gosu-go1.27.5",
+  "browser": {
+    "date": "2026-12-15",
+    "browser_requested": "/usr/bin/google-chrome",
+    "browser_actual": "158.0.8127.36",
+    "axe_standard": [
+      "WCAG 2.0 A/AA",
+      "WCAG 2.1 A/AA"
+    ],
+    "routes": [
+      {
+        "route": "/login",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/login",
+        "theme": "dark-320px",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/",
+        "theme": "light",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/alerts",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/alerts/[synthetic-id]",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/cases",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/cases/[synthetic-id]",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/processing",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/roles",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/health",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/users",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/services",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/settings",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/profile",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/",
+        "theme": "dark-320px",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/alerts",
+        "theme": "dark-320px",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/alerts/[synthetic-id]",
+        "theme": "dark-320px",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/cases",
+        "theme": "dark-320px",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/cases/[synthetic-id]",
+        "theme": "dark-320px",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/processing",
+        "theme": "dark-320px",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/roles",
+        "theme": "dark-320px",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/health",
+        "theme": "dark-320px",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/users",
+        "theme": "dark-320px",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/services",
+        "theme": "dark-320px",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/settings",
+        "theme": "dark-320px",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/profile",
+        "theme": "dark-320px",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      },
+      {
+        "route": "/audit",
+        "theme": "dark",
+        "violations": [],
+        "serious_critical": 0,
+        "contrast_violations": 0
+      }
+    ],
+    "keyboard_focus": "visible",
+    "contrast": "axe color-contrast included in WCAG A/AA scan",
+    "responsive_390px": {
+      "viewport": 390,
+      "page": 390
+    },
+    "responsive_alerts_390px": {
+      "viewport": 390,
+      "page": 390
+    },
+    "responsive_login_320px": {
+      "viewport": 320,
+      "document": 320,
+      "body": 320
+    },
+    "responsive_320px": [
+      {
+        "route": "/",
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "main": 320,
+        "tables": [],
+        "navigation": [
+          {
+            "label": "Operaciones",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Vista general",
+                "client": 119,
+                "scroll": 119,
+                "left": 12.796875,
+                "right": 131.5625
+              },
+              {
+                "text": "Alertas",
+                "client": 75,
+                "scroll": 75,
+                "left": 134.75,
+                "right": 209.328125
+              },
+              {
+                "text": "Casos",
+                "client": 67,
+                "scroll": 67,
+                "left": 212.515625,
+                "right": 279.1875
+              },
+              {
+                "text": "Procesamiento",
+                "client": 130,
+                "scroll": 130,
+                "left": 12.796875,
+                "right": 143.15625
+              }
+            ]
+          },
+          {
+            "label": "Administración",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Identidades",
+                "client": 108,
+                "scroll": 108,
+                "left": 12.796875,
+                "right": 121.234375
+              },
+              {
+                "text": "Servicios",
+                "client": 89,
+                "scroll": 89,
+                "left": 124.421875,
+                "right": 213.0625
+              },
+              {
+                "text": "Roles y permisos",
+                "client": 146,
+                "scroll": 146,
+                "left": 12.796875,
+                "right": 158.4375
+              },
+              {
+                "text": "Configuración",
+                "client": 124,
+                "scroll": 124,
+                "left": 161.625,
+                "right": 285.5
+              },
+              {
+                "text": "Salud del sistema",
+                "client": 152,
+                "scroll": 152,
+                "left": 12.796875,
+                "right": 164.46875
+              }
+            ]
+          }
+        ],
+        "roleCards": []
+      },
+      {
+        "route": "/alerts",
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "main": 320,
+        "tables": [],
+        "navigation": [
+          {
+            "label": "Operaciones",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Vista general",
+                "client": 119,
+                "scroll": 119,
+                "left": 12.796875,
+                "right": 131.5625
+              },
+              {
+                "text": "Alertas",
+                "client": 75,
+                "scroll": 75,
+                "left": 134.75,
+                "right": 209.328125
+              },
+              {
+                "text": "Casos",
+                "client": 67,
+                "scroll": 67,
+                "left": 212.515625,
+                "right": 279.1875
+              },
+              {
+                "text": "Procesamiento",
+                "client": 130,
+                "scroll": 130,
+                "left": 12.796875,
+                "right": 143.15625
+              }
+            ]
+          },
+          {
+            "label": "Administración",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Identidades",
+                "client": 108,
+                "scroll": 108,
+                "left": 12.796875,
+                "right": 121.234375
+              },
+              {
+                "text": "Servicios",
+                "client": 89,
+                "scroll": 89,
+                "left": 124.421875,
+                "right": 213.0625
+              },
+              {
+                "text": "Roles y permisos",
+                "client": 146,
+                "scroll": 146,
+                "left": 12.796875,
+                "right": 158.4375
+              },
+              {
+                "text": "Configuración",
+                "client": 124,
+                "scroll": 124,
+                "left": 161.625,
+                "right": 285.5
+              },
+              {
+                "text": "Salud del sistema",
+                "client": 152,
+                "scroll": 152,
+                "left": 12.796875,
+                "right": 164.46875
+              }
+            ]
+          }
+        ],
+        "roleCards": []
+      },
+      {
+        "route": "/alerts/[synthetic-id]",
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "main": 320,
+        "tables": [],
+        "navigation": [
+          {
+            "label": "Operaciones",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Vista general",
+                "client": 119,
+                "scroll": 119,
+                "left": 12.796875,
+                "right": 131.5625
+              },
+              {
+                "text": "Alertas",
+                "client": 75,
+                "scroll": 75,
+                "left": 134.75,
+                "right": 209.328125
+              },
+              {
+                "text": "Casos",
+                "client": 67,
+                "scroll": 67,
+                "left": 212.515625,
+                "right": 279.1875
+              },
+              {
+                "text": "Procesamiento",
+                "client": 130,
+                "scroll": 130,
+                "left": 12.796875,
+                "right": 143.15625
+              }
+            ]
+          },
+          {
+            "label": "Administración",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Identidades",
+                "client": 108,
+                "scroll": 108,
+                "left": 12.796875,
+                "right": 121.234375
+              },
+              {
+                "text": "Servicios",
+                "client": 89,
+                "scroll": 89,
+                "left": 124.421875,
+                "right": 213.0625
+              },
+              {
+                "text": "Roles y permisos",
+                "client": 146,
+                "scroll": 146,
+                "left": 12.796875,
+                "right": 158.4375
+              },
+              {
+                "text": "Configuración",
+                "client": 124,
+                "scroll": 124,
+                "left": 161.625,
+                "right": 285.5
+              },
+              {
+                "text": "Salud del sistema",
+                "client": 152,
+                "scroll": 152,
+                "left": 12.796875,
+                "right": 164.46875
+              }
+            ]
+          }
+        ],
+        "roleCards": []
+      },
+      {
+        "route": "/cases",
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "main": 320,
+        "tables": [],
+        "navigation": [
+          {
+            "label": "Operaciones",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Vista general",
+                "client": 119,
+                "scroll": 119,
+                "left": 12.796875,
+                "right": 131.5625
+              },
+              {
+                "text": "Alertas",
+                "client": 75,
+                "scroll": 75,
+                "left": 134.75,
+                "right": 209.328125
+              },
+              {
+                "text": "Casos",
+                "client": 67,
+                "scroll": 67,
+                "left": 212.515625,
+                "right": 279.1875
+              },
+              {
+                "text": "Procesamiento",
+                "client": 130,
+                "scroll": 130,
+                "left": 12.796875,
+                "right": 143.15625
+              }
+            ]
+          },
+          {
+            "label": "Administración",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Identidades",
+                "client": 108,
+                "scroll": 108,
+                "left": 12.796875,
+                "right": 121.234375
+              },
+              {
+                "text": "Servicios",
+                "client": 89,
+                "scroll": 89,
+                "left": 124.421875,
+                "right": 213.0625
+              },
+              {
+                "text": "Roles y permisos",
+                "client": 146,
+                "scroll": 146,
+                "left": 12.796875,
+                "right": 158.4375
+              },
+              {
+                "text": "Configuración",
+                "client": 124,
+                "scroll": 124,
+                "left": 161.625,
+                "right": 285.5
+              },
+              {
+                "text": "Salud del sistema",
+                "client": 152,
+                "scroll": 152,
+                "left": 12.796875,
+                "right": 164.46875
+              }
+            ]
+          }
+        ],
+        "roleCards": []
+      },
+      {
+        "route": "/cases/[synthetic-id]",
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "main": 320,
+        "tables": [],
+        "navigation": [
+          {
+            "label": "Operaciones",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Vista general",
+                "client": 119,
+                "scroll": 119,
+                "left": 12.796875,
+                "right": 131.5625
+              },
+              {
+                "text": "Alertas",
+                "client": 75,
+                "scroll": 75,
+                "left": 134.75,
+                "right": 209.328125
+              },
+              {
+                "text": "Casos",
+                "client": 67,
+                "scroll": 67,
+                "left": 212.515625,
+                "right": 279.1875
+              },
+              {
+                "text": "Procesamiento",
+                "client": 130,
+                "scroll": 130,
+                "left": 12.796875,
+                "right": 143.15625
+              }
+            ]
+          },
+          {
+            "label": "Administración",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Identidades",
+                "client": 108,
+                "scroll": 108,
+                "left": 12.796875,
+                "right": 121.234375
+              },
+              {
+                "text": "Servicios",
+                "client": 89,
+                "scroll": 89,
+                "left": 124.421875,
+                "right": 213.0625
+              },
+              {
+                "text": "Roles y permisos",
+                "client": 146,
+                "scroll": 146,
+                "left": 12.796875,
+                "right": 158.4375
+              },
+              {
+                "text": "Configuración",
+                "client": 124,
+                "scroll": 124,
+                "left": 161.625,
+                "right": 285.5
+              },
+              {
+                "text": "Salud del sistema",
+                "client": 152,
+                "scroll": 152,
+                "left": 12.796875,
+                "right": 164.46875
+              }
+            ]
+          }
+        ],
+        "roleCards": []
+      },
+      {
+        "route": "/processing",
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "main": 320,
+        "tables": [
+          {
+            "client": 286,
+            "scroll": 1129
+          }
+        ],
+        "navigation": [
+          {
+            "label": "Operaciones",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Vista general",
+                "client": 119,
+                "scroll": 119,
+                "left": 12.796875,
+                "right": 131.5625
+              },
+              {
+                "text": "Alertas",
+                "client": 75,
+                "scroll": 75,
+                "left": 134.75,
+                "right": 209.328125
+              },
+              {
+                "text": "Casos",
+                "client": 67,
+                "scroll": 67,
+                "left": 212.515625,
+                "right": 279.1875
+              },
+              {
+                "text": "Procesamiento",
+                "client": 130,
+                "scroll": 130,
+                "left": 12.796875,
+                "right": 143.15625
+              }
+            ]
+          },
+          {
+            "label": "Administración",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Identidades",
+                "client": 108,
+                "scroll": 108,
+                "left": 12.796875,
+                "right": 121.234375
+              },
+              {
+                "text": "Servicios",
+                "client": 89,
+                "scroll": 89,
+                "left": 124.421875,
+                "right": 213.0625
+              },
+              {
+                "text": "Roles y permisos",
+                "client": 146,
+                "scroll": 146,
+                "left": 12.796875,
+                "right": 158.4375
+              },
+              {
+                "text": "Configuración",
+                "client": 124,
+                "scroll": 124,
+                "left": 161.625,
+                "right": 285.5
+              },
+              {
+                "text": "Salud del sistema",
+                "client": 152,
+                "scroll": 152,
+                "left": 12.796875,
+                "right": 164.46875
+              }
+            ]
+          }
+        ],
+        "roleCards": []
+      },
+      {
+        "route": "/roles",
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "main": 320,
+        "tables": [],
+        "navigation": [
+          {
+            "label": "Operaciones",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Vista general",
+                "client": 119,
+                "scroll": 119,
+                "left": 12.796875,
+                "right": 131.5625
+              },
+              {
+                "text": "Alertas",
+                "client": 75,
+                "scroll": 75,
+                "left": 134.75,
+                "right": 209.328125
+              },
+              {
+                "text": "Casos",
+                "client": 67,
+                "scroll": 67,
+                "left": 212.515625,
+                "right": 279.1875
+              },
+              {
+                "text": "Procesamiento",
+                "client": 130,
+                "scroll": 130,
+                "left": 12.796875,
+                "right": 143.15625
+              }
+            ]
+          },
+          {
+            "label": "Administración",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Identidades",
+                "client": 108,
+                "scroll": 108,
+                "left": 12.796875,
+                "right": 121.234375
+              },
+              {
+                "text": "Servicios",
+                "client": 89,
+                "scroll": 89,
+                "left": 124.421875,
+                "right": 213.0625
+              },
+              {
+                "text": "Roles y permisos",
+                "client": 146,
+                "scroll": 146,
+                "left": 12.796875,
+                "right": 158.4375
+              },
+              {
+                "text": "Configuración",
+                "client": 124,
+                "scroll": 124,
+                "left": 161.625,
+                "right": 285.5
+              },
+              {
+                "text": "Salud del sistema",
+                "client": 152,
+                "scroll": 152,
+                "left": 12.796875,
+                "right": 164.46875
+              }
+            ]
+          }
+        ],
+        "roleCards": [
+          {
+            "client": 286,
+            "scroll": 286
+          },
+          {
+            "client": 286,
+            "scroll": 286
+          },
+          {
+            "client": 286,
+            "scroll": 286
+          },
+          {
+            "client": 286,
+            "scroll": 286
+          },
+          {
+            "client": 286,
+            "scroll": 286
+          },
+          {
+            "client": 286,
+            "scroll": 286
+          },
+          {
+            "client": 286,
+            "scroll": 286
+          }
+        ]
+      },
+      {
+        "route": "/health",
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "main": 320,
+        "tables": [],
+        "navigation": [
+          {
+            "label": "Operaciones",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Vista general",
+                "client": 119,
+                "scroll": 119,
+                "left": 12.796875,
+                "right": 131.5625
+              },
+              {
+                "text": "Alertas",
+                "client": 75,
+                "scroll": 75,
+                "left": 134.75,
+                "right": 209.328125
+              },
+              {
+                "text": "Casos",
+                "client": 67,
+                "scroll": 67,
+                "left": 212.515625,
+                "right": 279.1875
+              },
+              {
+                "text": "Procesamiento",
+                "client": 130,
+                "scroll": 130,
+                "left": 12.796875,
+                "right": 143.15625
+              }
+            ]
+          },
+          {
+            "label": "Administración",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Identidades",
+                "client": 108,
+                "scroll": 108,
+                "left": 12.796875,
+                "right": 121.234375
+              },
+              {
+                "text": "Servicios",
+                "client": 89,
+                "scroll": 89,
+                "left": 124.421875,
+                "right": 213.0625
+              },
+              {
+                "text": "Roles y permisos",
+                "client": 146,
+                "scroll": 146,
+                "left": 12.796875,
+                "right": 158.4375
+              },
+              {
+                "text": "Configuración",
+                "client": 124,
+                "scroll": 124,
+                "left": 161.625,
+                "right": 285.5
+              },
+              {
+                "text": "Salud del sistema",
+                "client": 152,
+                "scroll": 152,
+                "left": 12.796875,
+                "right": 164.46875
+              }
+            ]
+          }
+        ],
+        "roleCards": []
+      },
+      {
+        "route": "/users",
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "main": 320,
+        "tables": [
+          {
+            "client": 286,
+            "scroll": 842
+          }
+        ],
+        "navigation": [
+          {
+            "label": "Operaciones",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Vista general",
+                "client": 119,
+                "scroll": 119,
+                "left": 12.796875,
+                "right": 131.5625
+              },
+              {
+                "text": "Alertas",
+                "client": 75,
+                "scroll": 75,
+                "left": 134.75,
+                "right": 209.328125
+              },
+              {
+                "text": "Casos",
+                "client": 67,
+                "scroll": 67,
+                "left": 212.515625,
+                "right": 279.1875
+              },
+              {
+                "text": "Procesamiento",
+                "client": 130,
+                "scroll": 130,
+                "left": 12.796875,
+                "right": 143.15625
+              }
+            ]
+          },
+          {
+            "label": "Administración",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Identidades",
+                "client": 108,
+                "scroll": 108,
+                "left": 12.796875,
+                "right": 121.234375
+              },
+              {
+                "text": "Servicios",
+                "client": 89,
+                "scroll": 89,
+                "left": 124.421875,
+                "right": 213.0625
+              },
+              {
+                "text": "Roles y permisos",
+                "client": 146,
+                "scroll": 146,
+                "left": 12.796875,
+                "right": 158.4375
+              },
+              {
+                "text": "Configuración",
+                "client": 124,
+                "scroll": 124,
+                "left": 161.625,
+                "right": 285.5
+              },
+              {
+                "text": "Salud del sistema",
+                "client": 152,
+                "scroll": 152,
+                "left": 12.796875,
+                "right": 164.46875
+              }
+            ]
+          }
+        ],
+        "roleCards": []
+      },
+      {
+        "route": "/services",
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "main": 320,
+        "tables": [
+          {
+            "client": 286,
+            "scroll": 839
+          }
+        ],
+        "navigation": [
+          {
+            "label": "Operaciones",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Vista general",
+                "client": 119,
+                "scroll": 119,
+                "left": 12.796875,
+                "right": 131.5625
+              },
+              {
+                "text": "Alertas",
+                "client": 75,
+                "scroll": 75,
+                "left": 134.75,
+                "right": 209.328125
+              },
+              {
+                "text": "Casos",
+                "client": 67,
+                "scroll": 67,
+                "left": 212.515625,
+                "right": 279.1875
+              },
+              {
+                "text": "Procesamiento",
+                "client": 130,
+                "scroll": 130,
+                "left": 12.796875,
+                "right": 143.15625
+              }
+            ]
+          },
+          {
+            "label": "Administración",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Identidades",
+                "client": 108,
+                "scroll": 108,
+                "left": 12.796875,
+                "right": 121.234375
+              },
+              {
+                "text": "Servicios",
+                "client": 89,
+                "scroll": 89,
+                "left": 124.421875,
+                "right": 213.0625
+              },
+              {
+                "text": "Roles y permisos",
+                "client": 146,
+                "scroll": 146,
+                "left": 12.796875,
+                "right": 158.4375
+              },
+              {
+                "text": "Configuración",
+                "client": 124,
+                "scroll": 124,
+                "left": 161.625,
+                "right": 285.5
+              },
+              {
+                "text": "Salud del sistema",
+                "client": 152,
+                "scroll": 152,
+                "left": 12.796875,
+                "right": 164.46875
+              }
+            ]
+          }
+        ],
+        "roleCards": []
+      },
+      {
+        "route": "/settings",
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "main": 320,
+        "tables": [],
+        "navigation": [
+          {
+            "label": "Operaciones",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Vista general",
+                "client": 119,
+                "scroll": 119,
+                "left": 12.796875,
+                "right": 131.5625
+              },
+              {
+                "text": "Alertas",
+                "client": 75,
+                "scroll": 75,
+                "left": 134.75,
+                "right": 209.328125
+              },
+              {
+                "text": "Casos",
+                "client": 67,
+                "scroll": 67,
+                "left": 212.515625,
+                "right": 279.1875
+              },
+              {
+                "text": "Procesamiento",
+                "client": 130,
+                "scroll": 130,
+                "left": 12.796875,
+                "right": 143.15625
+              }
+            ]
+          },
+          {
+            "label": "Administración",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Identidades",
+                "client": 108,
+                "scroll": 108,
+                "left": 12.796875,
+                "right": 121.234375
+              },
+              {
+                "text": "Servicios",
+                "client": 89,
+                "scroll": 89,
+                "left": 124.421875,
+                "right": 213.0625
+              },
+              {
+                "text": "Roles y permisos",
+                "client": 146,
+                "scroll": 146,
+                "left": 12.796875,
+                "right": 158.4375
+              },
+              {
+                "text": "Configuración",
+                "client": 124,
+                "scroll": 124,
+                "left": 161.625,
+                "right": 285.5
+              },
+              {
+                "text": "Salud del sistema",
+                "client": 152,
+                "scroll": 152,
+                "left": 12.796875,
+                "right": 164.46875
+              }
+            ]
+          }
+        ],
+        "roleCards": []
+      },
+      {
+        "route": "/profile",
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "main": 320,
+        "tables": [],
+        "navigation": [
+          {
+            "label": "Operaciones",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Vista general",
+                "client": 119,
+                "scroll": 119,
+                "left": 12.796875,
+                "right": 131.5625
+              },
+              {
+                "text": "Alertas",
+                "client": 75,
+                "scroll": 75,
+                "left": 134.75,
+                "right": 209.328125
+              },
+              {
+                "text": "Casos",
+                "client": 67,
+                "scroll": 67,
+                "left": 212.515625,
+                "right": 279.1875
+              },
+              {
+                "text": "Procesamiento",
+                "client": 130,
+                "scroll": 130,
+                "left": 12.796875,
+                "right": 143.15625
+              }
+            ]
+          },
+          {
+            "label": "Administración",
+            "client": 294,
+            "scroll": 294,
+            "links": [
+              {
+                "text": "Identidades",
+                "client": 108,
+                "scroll": 108,
+                "left": 12.796875,
+                "right": 121.234375
+              },
+              {
+                "text": "Servicios",
+                "client": 89,
+                "scroll": 89,
+                "left": 124.421875,
+                "right": 213.0625
+              },
+              {
+                "text": "Roles y permisos",
+                "client": 146,
+                "scroll": 146,
+                "left": 12.796875,
+                "right": 158.4375
+              },
+              {
+                "text": "Configuración",
+                "client": 124,
+                "scroll": 124,
+                "left": 161.625,
+                "right": 285.5
+              },
+              {
+                "text": "Salud del sistema",
+                "client": 152,
+                "scroll": 152,
+                "left": 12.796875,
+                "right": 164.46875
+              }
+            ]
+          }
+        ],
+        "roleCards": []
+      }
+    ],
+    "table_region_keyboard_320px": "reachable_with_visible_focus",
+    "table_scroll_keyboard_320px": {
+      "before": 0,
+      "afterRight": 200,
+      "afterLeft": 160,
+      "max": 843
+    },
+    "keyboard_navigation_320px": "cases_link_focused_and_activated",
+    "reduced_motion": {
+      "preference": true,
+      "transitionDuration": [
+        0.01
+      ],
+      "animationDuration": [
+        0.01
+      ]
+    },
+    "pagination": "next_and_previous_passed",
+    "target_alert_page": 2,
+    "auditor_ui": "authorized_and_denied_roles_passed"
+  }
+}

@@ -37,7 +37,7 @@ Para F01, una decisión de avance debe aprobar las excepciones con responsables.
 - `docs/phases/F00/` y `evidence/`: plan, matrices, resultados, riesgo, arquitectura, estado y aceptación.
 - `docs/dss/`: línea base preservada y revisión v0.2.0 por volumen con trazabilidad.
 - `docs/adr/` y `docs/security/`: decisiones justificadas y modelo de amenazas.
-- `experiments/f00/`: Compose, imágenes fijadas, conector, cola, adaptadores, benchmark, fixtures, suite de integración y runbook.
+- `experiments/lab/`: Compose, imágenes fijadas, conector, cola, adaptadores, benchmark, fixtures, suite de integración y runbook.
 - `scripts/diagnostics/`: diagnósticos Windows y WSL. `README.md` enlaza los entregables y `.gitignore` excluye el runtime y secretos.
 
 La factibilidad de laboratorio se considera demostrada. El cierre completo sigue condicionado a las tres comprobaciones pendientes. El trabajo queda disponible en la rama local para revisión.

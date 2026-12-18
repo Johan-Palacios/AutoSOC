@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-14",
+  "browser_requested": "/usr/bin/google-chrome",
+  "browser_actual": "158.0.8127.36",
+  "axe_standard": [
+    "WCAG 2.0 A/AA",
+    "WCAG 2.1 A/AA"
+  ],
+  "routes": [
+    {
+      "route": "/login",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/",
+      "theme": "light",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/alerts",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/alerts/e64a1729-ee5d-4685-8236-ac002b522a8f",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/cases",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/cases/6747cdb4-042b-48b5-be9e-d40219a95dff",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/processing",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/roles",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/health",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/users",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/services",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/settings",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/profile",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    },
+    {
+      "route": "/audit",
+      "theme": "dark",
+      "violations": [],
+      "serious_critical": 0,
+      "contrast_violations": 0
+    }
+  ],
+  "keyboard_focus": "visible",
+  "contrast": "axe color-contrast included in WCAG A/AA scan",
+  "responsive_390px": {
+    "viewport": 390,
+    "page": 390
+  },
+  "responsive_alerts_390px": {
+    "viewport": 390,
+    "page": 390
+  },
+  "reduced_motion": {
+    "preference": true,
+    "transitionDuration": [
+      0.01
+    ],
+    "animationDuration": [
+      0.01
+    ]
+  },
+  "pagination": "next_and_previous_passed",
+  "target_alert_page": 2,
+  "auditor_ui": "authorized_and_denied_roles_passed"
+}

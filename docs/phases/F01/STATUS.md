@@ -30,7 +30,7 @@ Migración 0004 y Alembic check sin drift. Carga sintética concurrente: 100/100
 
 Al cierre, Keycloak B quedó detenido conservando su volumen; PostgreSQL F01 quedó saludable. Wazuh y Ollama permanecieron apagados. F01-B no valida Wazuh productivo, capacidad empresarial, HA ni TLS PostgreSQL productivo. Se mantienen rate limit por proceso y documentación OpenAPI pública por defecto. No se ejecutaron CI remoto ni Docker Scout en este bloque. F01 general continúa **IN_PROGRESS**. No se inició F01-C.
 
-[Informe F01-B](F01-B_REPORT.md) · [Aceptación](F01-B_ACCEPTANCE.md) · [Flujo](evidence/OPERATIONAL_FLOW.md) · [Seguridad](evidence/F01-B_SECURITY_VALIDATION.md) · [Runbook](../../../infrastructure/f01/INGESTION_RUNBOOK.md)
+[Informe F01-B](F01-B_REPORT.md) · [Aceptación](F01-B_ACCEPTANCE.md) · [Flujo](evidence/OPERATIONAL_FLOW.md) · [Seguridad](evidence/F01-B_SECURITY_VALIDATION.md) · [Runbook](../../runbooks/F01/INGESTION_RUNBOOK.md)
 
 ## F01-A · 30 de noviembre de 2026
 
@@ -44,7 +44,7 @@ FastAPI integra el verificador en una dependencia bearer y expone GET /api/v1/au
 
 La regresión final dio 43 PASSED, 0 FAILED y 0 SKIPPED. La prueba real, separada de la suite simulada, completó seis escenarios satisfactorios. Keycloak y PostgreSQL F01 están saludables. El proceso FastAPI del harness se detuvo al terminar.
 
-[Tabla de aceptación F01-A.1](F01-A1_ACCEPTANCE.md) · [Evidencia y límites](evidence/OIDC_INTEGRATION.md) · [Runbook](../../../infrastructure/f01/oidc/README.md)
+[Tabla de aceptación F01-A.1](F01-A1_ACCEPTANCE.md) · [Evidencia y límites](evidence/OIDC_INTEGRATION.md) · [Runbook](../../runbooks/F01/oidc/README.md)
 
 Sesiones, bootstrap, RBAC efectivo y privilegios PostgreSQL siguen pendientes de sus bloques correspondientes.
 
@@ -58,7 +58,7 @@ Migración nueva 0002 aplicada en F01, metadata sin drift y reversión verificad
 
 Keycloak y PostgreSQL F01 saludables; procesos API de prueba detenidos. F00 conserva sus dieciséis volúmenes y cinco servicios detenidos. No se realizaron commits, push ni merge. La instalación sigue siendo de laboratorio; faltan RBAC por recurso (A.3), roles mínimos y protección avanzada de auditoría PostgreSQL (A.4), además de los otros bloques F01.
 
-[Aceptación A.2](F01-A2_ACCEPTANCE.md) · [Informe](F01-A2_REPORT.md) · [ADR-015](../../adr/ADR-015-local-identity-and-bff-sessions.md) · [Runbook](../../../infrastructure/f01/oidc/SESSION_RUNBOOK.md)
+[Aceptación A.2](F01-A2_ACCEPTANCE.md) · [Informe](F01-A2_REPORT.md) · [ADR-015](../../adr/ADR-015-local-identity-and-bff-sessions.md) · [Runbook](../../runbooks/F01/oidc/SESSION_RUNBOOK.md)
 
 ## F01-A.3 · RBAC efectivo y recursos
 
@@ -72,7 +72,7 @@ Por petición del mantenedor se deja **main activa**, preservando las ramas feat
 
 Roles mínimos PostgreSQL y protección avanzada de auditoría A.4, seguridad restante A.5 y otros bloques F01 siguen pendientes; no se declara producción ni multi-tenancy empresarial.
 
-[Informe A.3](F01-A3_REPORT.md) · [Aceptación](F01-A3_ACCEPTANCE.md) · [RBAC](evidence/RBAC_VALIDATION.md) · [Recursos](evidence/RESOURCE_AUTHORIZATION.md) · [Runbook](../../../infrastructure/f01/oidc/RBAC_RUNBOOK.md)
+[Informe A.3](F01-A3_REPORT.md) · [Aceptación](F01-A3_ACCEPTANCE.md) · [RBAC](evidence/RBAC_VALIDATION.md) · [Recursos](evidence/RESOURCE_AUTHORIZATION.md) · [Runbook](../../runbooks/F01/oidc/RBAC_RUNBOOK.md)
 
 ## F01-A.4 · PostgreSQL y auditoría protegida
 
@@ -86,7 +86,7 @@ Regresión: **214 PASSED, 0 FAILED, 0 SKIPPED**, sin advertencias; incluye las 1
 
 La copia privada se restauró sólo en una base descartable. Los siete registros históricos y tres jobs persistentes se conservaron. F00 mantiene cinco contenedores detenidos y dieciséis volúmenes presentes. UTF-8 original A.3 correcto, sin conversión masiva. main continúa activa sobre a173125; cambios A.4 sin commit, push ni merge.
 
-[Informe](F01-A4_REPORT.md) · [Aceptación](F01-A4_ACCEPTANCE.md) · [Permisos](evidence/DATABASE_PERMISSIONS.md) · [Auditoría](evidence/AUDIT_PROTECTION.md) · [Runbook](../../../infrastructure/f01/DATABASE_RUNBOOK.md)
+[Informe](F01-A4_REPORT.md) · [Aceptación](F01-A4_ACCEPTANCE.md) · [Permisos](evidence/DATABASE_PERMISSIONS.md) · [Auditoría](evidence/AUDIT_PROTECTION.md) · [Runbook](../../runbooks/F01/DATABASE_RUNBOOK.md)
 
 ## F01-A.4 · Revalidación del 4 de diciembre de 2026
 
@@ -109,4 +109,26 @@ Corregidos 503/correlación de identidad, MFA humano obligatorio, dos dependenci
 
 F00 conserva CONDITIONAL GO 17/20, cinco contenedores apagados y dieciséis volúmenes. Siete registros históricos y tres trabajos persistentes intactos; fixtures limpios y servicios F01 saludables. TLS PG productivo va a F02 según V14; permanecen límites de laboratorio y otros bloques F01.
 
-La aceptación se ejecutó antes del commit `d33ad625` sobre `a173125`; al iniciar la reconciliación, `main` estaba en ese commit con árbol limpio y huellas válidas. Gitleaks volvió a escanear los cinco commits y pasó. La actualización documental posterior tiene ocho rutas sin stage. No se inició F01-B. [Informe A5](F01-A5_REPORT.md) · [Aceptación original](F01-A_ACCEPTANCE.md) · [Validación](evidence/SECURITY_VALIDATION.md) · [Runbook](../../../infrastructure/f01/SECURITY_RUNBOOK.md).
+La aceptación se ejecutó antes del commit `d33ad625` sobre `a173125`; al iniciar la reconciliación, `main` estaba en ese commit con árbol limpio y huellas válidas. Gitleaks volvió a escanear los cinco commits y pasó. La actualización documental posterior tiene ocho rutas sin stage. No se inició F01-B. [Informe A5](F01-A5_REPORT.md) · [Aceptación original](F01-A_ACCEPTANCE.md) · [Validación](evidence/SECURITY_VALIDATION.md) · [Runbook](../../runbooks/F01/SECURITY_RUNBOOK.md).
+
+## Remediación sobre `fc236d7`
+
+F01 continúa **IN_PROGRESS**. El workflow ya invoca el E2E real y aplica el gate de imágenes también a la aplicación y al análisis Java de Keycloak. La regresión de backend, frontend y los controles estáticos locales pasaron. Persisten hallazgos críticos/altos y GitHub Actions remoto queda **NOT RUN** para la revisión de remediación. [Informe integral](F01_REPORT.md) · [Seguimiento de CI](evidence/F01_CI_VALIDATION.md).
+
+## Resultado local del 14 de diciembre de 2026
+
+El runner E2E aislado pasa localmente. F01 sigue IN_PROGRESS y NO-GO por los hallazgos de imagen y la ejecución remota pendiente. [E2E local del 14 de diciembre](evidence/F01_REMEDIATION_E2E.json).
+
+## Remediación de F01 · seguimiento
+
+PostgreSQL endurecido para CI pasó la suite de 251 pruebas, sin fallos ni omisiones, sobre el artefacto Linux exacto registrado en la evidencia Trivy. El workflow se validó con actionlint 1.7.12 y el gate agregado se verificó con un caso positivo y 15 negativos. GitHub Actions remoto sigue pendiente para esta revisión. El estado integral permanece NO-GO por los hallazgos altos de aplicación y Keycloak. [Imágenes](evidence/F01_IMAGE_REMEDIATION.json) · [CI](evidence/F01_CI_VALIDATION.md).
+
+## Resultado final de la revisión a 320 px
+
+Revisión puntual a 320 px aprobada. PostgreSQL de CI aprobado en regresión y E2E local. F01 continúa IN_PROGRESS y NO-GO por los altos de la aplicación y de Keycloak y por CI remoto pendiente. [Evidencia del navegador](evidence/F01_320PX_ACCESSIBILITY.json).
+
+## Estado tras la revalidación de imágenes
+
+Keycloak en CI pasó de 8 a **2 altos** con la revisión oficial `26.8.2-5` y aprobó el E2E local. La aplicación conserva **47 altos** sin versión corregida indicada por Trivy. Se consultaron candidatos Debian y se simuló retirar paquetes; se conserva la imagen validada para mantener sus dependencias y capacidades. El gate D-013 sigue fallido y D-015 sigue pendiente de ejecución remota. F01 permanece **NO-GO / IN_PROGRESS**.
+
+[Escaneo de Keycloak](evidence/F01_KEYCLOAK_REFRESH_TRIVY.json) · [Revisión de la aplicación](evidence/F01_APP_IMAGE_REFRESH_VALIDATION.json).

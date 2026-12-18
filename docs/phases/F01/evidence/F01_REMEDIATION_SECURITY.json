@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-07",
+  "scanner": {
+    "name": "Trivy",
+    "version": "0.69.3",
+    "image": "aquasec/trivy@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c",
+    "vulnerability_db": {"schema_version": 2, "updated_at": "2026-12-07T13:03:22.937858219Z"},
+    "java_db": {"schema_version": 1, "updated_at": "2026-12-07T01:00:23.190710995Z"},
+    "reports_and_sboms": {
+      "baseline": "/tmp/f01-security-evidence-sanitized",
+      "application_after_pinned_fixes": "/tmp/f01-app-fixed"
+    },
+    "note": "Raw machine reports and CycloneDX SBOMs are kept outside Git. Trivy JSON redacts embedded public GPG_KEY fields."
+  },
+  "images": {
+    "application": {
+      "reference": "autosoc-f01-app:security-fixed",
+      "image_id": "sha256:7ec2f5f038321a50f2251c10201a3fe7bc022c21dfb284f46753cae344e4068a",
+      "base": "python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "pinned_security_packages": {
+        "libssl3t64": "3.5.10-1~deb13u1",
+        "openssl": "3.5.10-1~deb13u1",
+        "openssl-provider-legacy": "3.5.10-1~deb13u1",
+        "libzstd1": "1.5.7+dfsg-1+deb13u1"
+      },
+      "debian_source": "trixie-security/main",
+      "previous_image_id": "sha256:d447c40669d7b4e157b69ec0d178de7747f8027388a765fc5c6337ee199cd6ab",
+      "previous_critical": 0,
+      "previous_high": 54,
+      "critical": 0,
+      "high": 47,
+      "medium": 69,
+      "low": 75,
+      "unknown": 12,
+      "sbom": "F01_APP_SBOM.json",
+      "targeted_high_findings_removed": 7,
+      "targeted_packages_remaining_critical_or_high": 0,
+      "remaining_high_triage": {
+        "count": 47,
+        "with_trivy_fixed_version": 0,
+        "result": "No listed fixed-version candidate remains in the final application report."
+      }
+    },
+    "postgres_bookworm_current": {
+      "reference": "postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+      "critical": 4,
+      "high": 123,
+      "medium": 265,
+      "low": 215,
+      "unknown": 16,
+      "note": "Current default image retained for compatibility; volume and service were not changed."
+    },
+    "postgres_alpine_candidate": {
+      "reference": "postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+      "critical": 1,
+      "high": 39,
+      "medium": 44,
+      "low": 16,
+      "unknown": 1,
+      "remaining_critical": {
+        "id": "CVE-2025-68121",
+        "package": "stdlib",
+        "version": "1.24.6",
+        "path": "usr/local/bin/gosu",
+        "fixed_versions": "1.24.13, 1.25.7, 1.26.0-rc.3",
+        "note": "Official tianon/gosu 1.20 release notes still identify Go 1.24.6; replacing gosu with that upstream binary would not clear the finding."
+      },
+      "note": "Scanned as a disposable candidate; no PostgreSQL service or existing volume was changed."
+    },
+    "keycloak": {
+      "reference": "quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3",
+      "critical": 0,
+      "high": 5,
+      "medium": 36,
+      "low": 33,
+      "java_archive_results": 1,
+      "java_high": {
+        "id": "CVE-2026-102554",
+        "package": "com.google.guava:guava",
+        "version": "33.6.0-jre",
+        "fixed_version": "33.7.2-android"
+      },
+      "sqlite_os_triage": {
+        "ids": ["CVE-2026-119373", "CVE-2026-119379", "CVE-2026-119586"],
+        "package": "sqlite-libs",
+        "installed": "3.34.1-11.el9_8",
+        "fixed": "3.34.1-12.el9_9",
+        "official_ubi_query": {
+          "image": "registry.access.redhat.com/ubi9/ubi-minimal:9.9@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411",
+          "command": "microdnf repoquery sqlite-libs",
+          "result": "sqlite-libs-3.34.1-12.el9_9.x86_64 is available"
+        },
+        "upstream_errata": "https://access.redhat.com/errata/RHSA-2026:104830",
+        "risk": "Patch is available in the official compatible UBI 9.9 repository, but the pinned Keycloak image still contains the previous build. No custom Keycloak image was made. Track upstream Keycloak image refresh and update the pinned digest after compatibility verification."
+      },
+      "note": "The 5 HIGH findings include 4 OS and 1 Java. Upstream Keycloak 26.8.2 is the current stable release; no newer compatible release was verified."
+    }
+  },
+  "gitleaks": {
+    "version": "8.30.0",
+    "candidate_files": 391,
+    "candidate_bytes": 11622700,
+    "candidate_result": "no leaks after exact-fingerprint allowlist",
+    "history_commits": 7,
+    "history_bytes": 10661361,
+    "history_result": "no leaks after exact-fingerprint allowlist",
+    "allowlist_scope": "Four exact fingerprints for two generic-api-key detections of the Python base image's public GPG_KEY in the existing Trivy report.",
+    "generated_report_triage": "Gitleaks separately flagged two package-name lines in the Keycloak Trivy report (org.keycloak:keycloak-crypto-fips1402); raw machine reports remain outside Git."
+  },
+  "build": {
+    "result": "passed",
+    "image": "autosoc-f01-app:security-fixed",
+    "note": "Built the F01 Dockerfile with pinned Python trixie base and exact Debian security package versions. Executed the scanned image ID without network and verified UID 10001, API import, worker import and dashboard artifact; an additional `import autosoc.main` smoke passed."
+  },
+  "decision": "F01 image gate remains failed: 47 HIGH application (no Trivy fixed versions listed), 4 CRITICAL/123 HIGH current PostgreSQL, 1 CRITICAL/39 HIGH PostgreSQL Alpine candidate, and 5 HIGH Keycloak. The Keycloak sqlite-libs patch is available from UBI 9.9 but awaits an upstream Keycloak image refresh."
+}

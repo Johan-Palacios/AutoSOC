@@ -28,4 +28,36 @@ La aceptación integral se registra en [F01_ACCEPTANCE.md](F01_ACCEPTANCE.md); C
 
 ## Estado de Git y reproducción
 
-Rama `main`, HEAD de referencia `8564b97`, localmente ahead 2 según última inspección. Se conservaron las modificaciones staged históricas de F01-A y los cambios nuevos quedan sin commit. No hubo push ni merge. Reproducir con [F01_RUNBOOK.md](F01_RUNBOOK.md). El estado preciso al terminar se registra en el mensaje de entrega; no se ha creado commit.
+Rama `main`, HEAD de referencia `8564b97`, localmente ahead 2 según última inspección. Se conservaron las modificaciones staged históricas de F01-A y los cambios nuevos quedan sin commit. No hubo push ni merge. Reproducir con [FOUNDATION_RUNBOOK.md](../../runbooks/F01/FOUNDATION_RUNBOOK.md). El estado preciso al terminar se registra en el mensaje de entrega; no se ha creado commit.
+
+## Remediación sobre `fc236d7`
+
+La regresión PostgreSQL registró 251 pruebas aprobadas, sin fallos u omisiones. Las nueve pruebas frontend, los controles de contrato, tipado, lint y formato y las auditorías de Python y npm también pasaron. El nuevo job E2E llama al runner aislado. `actionlint` y las 15 combinaciones negativas del gate agregado pasaron. La ejecución remota sigue pendiente de una revisión publicada.
+
+El reescaneo del artefacto de aplicación bajó de 5 críticos y 96 altos a 0 críticos y 47 altos tras cambiar la base y fijar cuatro paquetes corregidos. Se verificó el mismo ID mediante una prueba de ejecución sin red. PostgreSQL vigente conserva 4 críticos y 123 altos. Alpine se evaluó como candidato y conserva 1 crítico y 39 altos. Keycloak se escaneó con cobertura Java y conserva 5 altos, uno de ellos en Java. El gate de imágenes sigue fallando. [Escaneos y SBOM](evidence/F01_REMEDIATION_SECURITY.json).
+
+La rama de trabajo es `main` sobre `fc236d7`, con índice vacío al inicio. Se utilizaron Sol como coordinador y tres tareas concurrentes como máximo, solicitadas a Luna; el modelo efectivo de cada agente y sus tokens no están expuestos al coordinador. La política se conserva en [Orquestación de desarrollo](../../engineering/AGENT_ORCHESTRATION.md).
+
+## Resultado local del 14 de diciembre de 2026
+
+El E2E local integrado terminó con código 0. Pasaron paginación, auditoría por rol, revocación y logout. Axe realizó 16 comprobaciones de vistas y temas sin hallazgos serios/críticos. F01 sigue IN_PROGRESS con veredicto técnico NO-GO por el gate de imágenes y la ejecución remota pendiente. [E2E local del 14 de diciembre](evidence/F01_REMEDIATION_E2E.json).
+
+## Remediación adicional de imágenes
+
+La aplicación incorpora las versiones corregidas de `libc6` y `libc-bin`. La reconstrucción limpia y el escaneo actualizado registraron 0 críticos y 47 altos. Trivy no indicó versión corregida para los altos restantes. El escaneo actualizado de Keycloak 26.8.2 registró 8 altos, incluidos hallazgos del sistema operativo y de Java. Se conserva el artefacto oficial fijado mientras no exista una ruta compatible validada para actualizarlo.
+
+La imagen PostgreSQL 17.12 para CI conserva el entrypoint oficial y recompila `gosu` desde la revisión upstream fijada con Go corregido. Trivy registró 0 críticos y 0 altos en el artefacto Linux, con un hallazgo `UNKNOWN` que el aviso oficial de Go limita a Windows. El cambio de imagen se circunscribe a CI y su laboratorio descartable. [Evidencia de imágenes](evidence/F01_IMAGE_REMEDIATION.json) · [Aviso de Go](https://pkg.go.dev/vuln/GO-2026-5024).
+
+## Remediación de F01 · seguimiento
+
+PostgreSQL endurecido para CI pasó la suite de 251 pruebas, sin fallos ni omisiones, sobre el artefacto Linux exacto registrado en la evidencia Trivy. El workflow se validó con actionlint 1.7.12 y el gate agregado se verificó con un caso positivo y 15 negativos. GitHub Actions remoto sigue pendiente para esta revisión. El estado integral permanece NO-GO por los hallazgos altos de aplicación y Keycloak. [Imágenes](evidence/F01_IMAGE_REMEDIATION.json) · [CI](evidence/F01_CI_VALIDATION.md).
+
+## Resultado final de la revisión a 320 px
+
+El E2E definitivo aprobó Entrada y 12 vistas a 320 px, reflujo de navegación, foco visible y desplazamiento de tablas con ambas flechas. Axe completó 29 comprobaciones sin hallazgos serios o críticos. La regresión PostgreSQL exacta aprobó 251 pruebas, y el frontend 9. F01 continúa NO-GO por los altos de aplicación y Keycloak y por GitHub Actions remoto pendiente. [Evidencia del navegador](evidence/F01_320PX_ACCESSIBILITY.json).
+
+## Revalidación de Keycloak en CI
+
+CI usa la revisión oficial `26.8.2-5` fijada al digest Linux amd64 `sha256:0b4b4b816b16e81ffaac5d1db0860e8ec41a490e8d28b1a0a8493d8dd34e8ab4` en el escaneo y en el E2E descartable. Trivy registró **8 → 5 → 2 altos** al comparar el artefacto original con las revisiones `-4` y `-5`. SQLite se corrigió en `-4` y glibc en `-5`. Persisten dos altos en OpenJDK y Guava. El E2E pasó con ambos candidatos; la revisión `-5` aprobó MFA, RBAC, worker y 29 comprobaciones de accesibilidad. GitHub Actions remoto sigue pendiente para esta revisión local.
+
+[Evidencia Trivy](evidence/F01_KEYCLOAK_REFRESH_TRIVY.json) · [E2E de la imagen fijada](evidence/F01_KEYCLOAK_REFRESH_5_E2E.json).

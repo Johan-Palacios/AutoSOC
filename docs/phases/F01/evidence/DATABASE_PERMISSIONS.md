@@ -44,7 +44,7 @@ Todas las reglas trust del contenedor F01 se sustituyeron por SCRAM y se probó 
 
 La rotación real del worker rechazó el secreto anterior y el proceso renovado completó un segundo trabajo sintético. No se promete invalidar sesiones PostgreSQL ya abiertas: hay que detener/drenar y renovar pools. Los tres trabajos persistentes originales no se consumieron ni alteraron.
 
-Los archivos de rol son 0600 y el runtime 0700, fuera de Git. Separar carga de secretos no aísla procesos frente al compromiso del usuario OS compartido. No hay RLS empresarial ni control absoluto frente a DBA. [ADR-017](../../../adr/ADR-017-postgresql-least-privilege.md) · [Runbook](../../../../infrastructure/f01/DATABASE_RUNBOOK.md).
+Los archivos de rol son 0600 y el runtime 0700, fuera de Git. Separar carga de secretos no aísla procesos frente al compromiso del usuario OS compartido. No hay RLS empresarial ni control absoluto frente a DBA. [ADR-017](../../../adr/ADR-017-postgresql-least-privilege.md) · [Runbook](../../../runbooks/F01/DATABASE_RUNBOOK.md).
 
 ## Revalidación actual
 

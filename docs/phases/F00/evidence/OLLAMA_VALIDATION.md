@@ -1,6 +1,6 @@
 # Validación de Ollama
 
-Estado **PASSED** para inferencia local por CPU en Compose el 28 de noviembre de 2026. Versión de servidor probada 0.40.4, fijada en [images.lock.yaml](../../../../experiments/f00/images.lock.yaml). API local en loopback, ausencia del campo de herramientas y variables de proceso con servicio cloud deshabilitado. La concurrencia 1, un modelo cargado a la vez y 4096 tokens de contexto se usan como configuración inicial de laboratorio. Límite Docker de 8 GiB. El modelo retorna streaming por API y el adaptador valida JSON y referencias externamente.
+Estado **PASSED** para inferencia local por CPU en Compose el 28 de noviembre de 2026. Versión de servidor probada 0.40.4, fijada en [images.lock.yaml](../../../../experiments/lab/images.lock.yaml). API local en loopback, ausencia del campo de herramientas y variables de proceso con servicio cloud deshabilitado. La concurrencia 1, un modelo cargado a la vez y 4096 tokens de contexto se usan como configuración inicial de laboratorio. Límite Docker de 8 GiB. El modelo retorna streaming por API y el adaptador valida JSON y referencias externamente.
 
 | Modelo | Bytes del artefacto | ID de digest | Resultado de ejecución |
 |---|---|---|---|

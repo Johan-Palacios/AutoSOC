@@ -47,9 +47,7 @@ Conserva cualquier autorización documental anterior exclusivamente dentro de su
 
 ## 3. Contexto actual del proyecto
 
-Repositorio:
-
-    /home/johan/workspace/autosoc
+Repositorio: raíz del repositorio (`.`).
 
 Rama activa reportada:
 
@@ -328,7 +326,7 @@ Revisa:
     docs/phases/F01/evidence/
     docs/adr/
     docs/security/
-    infrastructure/f01/
+    infrastructure/
     apps/
 
 Identifica:

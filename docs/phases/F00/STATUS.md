@@ -22,4 +22,4 @@ Actualizado el 28 de noviembre de 2026, zona America/Guatemala. Rama `feature/f0
 | F00.16 | PASSED | Modelo de amenazas y registro de riesgos. |
 | F00.17 | PASSED | Entregables de cierre y DSS v0.2.0 disponibles para revisión. |
 
-[Todos los criterios](ACCEPTANCE.md) · [Informe de cierre](CLOSURE_REPORT.md) · [PoC reproducible](../../../experiments/f00/README.md)
+[Todos los criterios](ACCEPTANCE.md) · [Informe de cierre](CLOSURE_REPORT.md) · [PoC reproducible](../../../experiments/lab/README.md)

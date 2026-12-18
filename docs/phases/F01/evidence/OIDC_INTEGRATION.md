@@ -27,7 +27,7 @@ En una muestra, Keycloak usó 699,6 MiB de un límite de 2 GiB y 0,53 % CPU. Pos
 
 ## Reproducción y limitaciones
 
-[Runbook del laboratorio](../../../../infrastructure/f01/oidc/README.md) · [ADR-014](../../../adr/ADR-014-oidc-laboratory.md)
+[Runbook del laboratorio](../../../runbooks/F01/oidc/README.md) · [ADR-014](../../../adr/ADR-014-oidc-laboratory.md)
 
 El generador conserva secretos y certificados en un runtime privado fuera de Git. La CA y el perfil TLS son exclusivos del ensayo. Keycloak usa modo de desarrollo y H2 con persistencia propia. Producción exige HTTPS y clientes configurados, mientras la topología productiva y las garantías de sesiones, revocación, bootstrap y RBAC pertenecen a bloques posteriores. Se mantiene el requisito de comprobar compatibilidad de otro proveedor antes de sustituir su perfil de access tokens.
 

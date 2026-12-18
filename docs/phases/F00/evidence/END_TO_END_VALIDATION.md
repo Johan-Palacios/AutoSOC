@@ -13,7 +13,7 @@ Fecha 2026-11-28. **PASSED para el recorrido de laboratorio. BLOCKED para CA-F00
 | IA local | Qwen3 1.7B completó análisis estructurado con validación externa de esquema e identidad. |
 | Auditoría | `event_received`, `event_replayed`, `create_case_done`, `notify_done`, `notification_receipt_42` y `analyze_done` conservaron el mismo ID de correlación. |
 
-La primera llegada fue un evento benigno generado en el Manager. El backend central y PostgreSQL eran servicios reales y el destino de notificación era un simulador local. El recorrido a validar sigue siendo alerta de los agentes de ambas VMs, recepción por Manager, Indexer, caso y notificación a un bot y chat autorizados. [Conector](WAZUH_CONNECTOR_VALIDATION.md) · [Endpoints pendientes](ENDPOINT_VALIDATION.md) · [Opciones de reproducción](../../../../experiments/f00/README.md)
+La primera llegada fue un evento benigno generado en el Manager. El backend central y PostgreSQL eran servicios reales y el destino de notificación era un simulador local. El recorrido a validar sigue siendo alerta de los agentes de ambas VMs, recepción por Manager, Indexer, caso y notificación a un bot y chat autorizados. [Conector](WAZUH_CONNECTOR_VALIDATION.md) · [Endpoints pendientes](ENDPOINT_VALIDATION.md) · [Opciones de reproducción](../../../../experiments/lab/README.md)
 
 ## Segunda prueba con Ollama detenido
 

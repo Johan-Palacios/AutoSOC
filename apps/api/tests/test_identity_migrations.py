@@ -21,7 +21,7 @@ def test_migrations_order_downgrade_and_schema_drift(monkeypatch):
     import sys
     from pathlib import Path
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "infrastructure/f01"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "infrastructure"))
     from database import role_url
 
     admin = create_engine(URL)

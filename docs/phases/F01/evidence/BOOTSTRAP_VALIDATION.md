@@ -14,7 +14,7 @@ Fecha: 2026-11-30. Resultado: **PASSED** en PostgreSQL F01 real.
 - Un fallo después de flush revierte organización, usuario, estado y auditoría de éxito.
 - La protección del último administrador rechaza su desactivación.
 
-El [recorrido real](../../../../infrastructure/f01/oidc/verify_sessions.py) recibe un access token humano por Authorization Code con PKCE desde Keycloak, lo verifica, crea un manifiesto local autorizado y ejecuta el CLI real dos veces mediante stdin. Ambas invocaciones devuelven el mismo UUID. Un token real de servicio no puede completar bootstrap y el rechazo queda auditado. Se registra además un segundo administrador con un token humano real distinto antes de desactivar el primero.
+El [recorrido real](../../../../infrastructure/oidc/verify_sessions.py) recibe un access token humano por Authorization Code con PKCE desde Keycloak, lo verifica, crea un manifiesto local autorizado y ejecuta el CLI real dos veces mediante stdin. Ambas invocaciones devuelven el mismo UUID. Un token real de servicio no puede completar bootstrap y el rechazo queda auditado. Se registra además un segundo administrador con un token humano real distinto antes de desactivar el primero.
 
 La autoridad de la aprobación procede del operador local con acceso OS al manifiesto y a la conexión administrativa; no de email, claims de rol ni del primer login. No existe endpoint público de bootstrap.
 

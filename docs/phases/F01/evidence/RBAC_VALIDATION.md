@@ -43,7 +43,7 @@ Keycloak real, tres humanos, dos organizaciones sintéticas y un servicio:
 - Intento de escalamiento de humano limitado 403 con actor, recurso, permiso y Correlation ID auditados.
 - Auditor obtiene lectura autorizada 200 después de asignación por otro administrador.
 
-[Harness real](../../../../infrastructure/f01/oidc/verify_rbac.py) · [Escenarios](../../../../infrastructure/f01/oidc/a3_scenarios.py). No se usó ROPC, ni se simularon tokens en estos recorridos. Los esquemas y manifiestos de ensayo se retiran al finalizar; los tokens no se imprimen.
+[Harness real](../../../../infrastructure/oidc/verify_rbac.py) · [Escenarios](../../../../infrastructure/oidc/a3_scenarios.py). No se usó ROPC, ni se simularon tokens en estos recorridos. Los esquemas y manifiestos de ensayo se retiran al finalizar; los tokens no se imprimen.
 
 ## Auditoría y límites
 

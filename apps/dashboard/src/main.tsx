@@ -232,7 +232,26 @@ function Collection({ session, kind }: { session: Session; kind: string }) {
           (q.data.items.length === 0 ? (
             <div className="panel message">{t("empty")}</div>
           ) : (
-            <div className="panel table-wrap">
+            <div
+              className="panel table-wrap"
+              role="region"
+              aria-label={t(kind)}
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (
+                  event.target === event.currentTarget &&
+                  !event.altKey &&
+                  !event.ctrlKey &&
+                  !event.metaKey &&
+                  !event.shiftKey &&
+                  (event.key === "ArrowLeft" || event.key === "ArrowRight")
+                ) {
+                  event.preventDefault();
+                  event.currentTarget.scrollLeft +=
+                    event.key === "ArrowRight" ? 40 : -40;
+                }
+              }}
+            >
               <table>
                 <thead>
                   <tr>
@@ -264,7 +283,14 @@ function Collection({ session, kind }: { session: Session; kind: string }) {
                             ].includes(k),
                         )
                         .map((k) => (
-                          <td key={k}>
+                          <td
+                            key={k}
+                            className={
+                              k === "id" || k.endsWith("_id")
+                                ? "identifier"
+                                : undefined
+                            }
+                          >
                             <Value value={row[k]} />
                           </td>
                         ))}

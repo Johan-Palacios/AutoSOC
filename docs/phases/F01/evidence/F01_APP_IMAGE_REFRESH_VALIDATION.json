@@ -1,0 +1,226 @@
+{
+  "observed_date_local": "2026-12-14",
+  "timezone": "America/Guatemala",
+  "scope": "Exact final application image scan and package-removal assessment; no actual packages were removed.",
+  "scanner": {
+    "name": "Trivy",
+    "version": "0.69.3",
+    "image": "aquasec/trivy@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c",
+    "vulnerability_db_updated_at": "2026-12-14T13:06:27.776142387Z"
+  },
+  "image": {
+    "reference": "autosoc-f01-app:320-keyboard",
+    "image_id": "sha256:0576253eabc2c5516f7ea861bb14f21582bb99579ad0a7b9e1978c30cfa6db59",
+    "platform": "linux/amd64",
+    "os": {
+      "family": "debian",
+      "name": "13.8"
+    },
+    "dockerfile": "infrastructure/f01/Dockerfile",
+    "pinned_python_base": "python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "upstream_tag_check": {
+      "tag": "python:3.12-slim-trixie",
+      "observed_index_digest": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "observed_version": "3.12.16-slim-trixie",
+      "result": "Current official tag still resolves to the pinned digest."
+    }
+  },
+  "counts": {
+    "CRITICAL": 0,
+    "HIGH": 47,
+    "MEDIUM": 64,
+    "LOW": 71,
+    "UNKNOWN": 16,
+    "high_records_with_fixed_version": 0,
+    "unique_high_cves": 11,
+    "affected_binary_packages": 18
+  },
+  "high_findings_by_package": {
+    "bsdutils": {
+      "records": 4,
+      "cves": [
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410"
+      ]
+    },
+    "libacl1": {
+      "records": 1,
+      "cves": [
+        "CVE-2026-54369"
+      ]
+    },
+    "libblkid1": {
+      "records": 4,
+      "cves": [
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410"
+      ]
+    },
+    "liblastlog2-2": {
+      "records": 4,
+      "cves": [
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410"
+      ]
+    },
+    "libmount1": {
+      "records": 4,
+      "cves": [
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410"
+      ]
+    },
+    "libncursesw6": {
+      "records": 1,
+      "cves": [
+        "CVE-2025-69720"
+      ]
+    },
+    "libsmartcols1": {
+      "records": 4,
+      "cves": [
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410"
+      ]
+    },
+    "libsqlite3-0": {
+      "records": 3,
+      "cves": [
+        "CVE-2026-119373",
+        "CVE-2026-119374",
+        "CVE-2026-119379"
+      ]
+    },
+    "libsystemd0": {
+      "records": 1,
+      "cves": [
+        "CVE-2026-16742"
+      ]
+    },
+    "libtinfo6": {
+      "records": 1,
+      "cves": [
+        "CVE-2025-69720"
+      ]
+    },
+    "libudev1": {
+      "records": 1,
+      "cves": [
+        "CVE-2026-16742"
+      ]
+    },
+    "libuuid1": {
+      "records": 4,
+      "cves": [
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410"
+      ]
+    },
+    "login": {
+      "records": 4,
+      "cves": [
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410"
+      ]
+    },
+    "mount": {
+      "records": 4,
+      "cves": [
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410"
+      ]
+    },
+    "ncurses-base": {
+      "records": 1,
+      "cves": [
+        "CVE-2025-69720"
+      ]
+    },
+    "ncurses-bin": {
+      "records": 1,
+      "cves": [
+        "CVE-2025-69720"
+      ]
+    },
+    "perl-base": {
+      "records": 1,
+      "cves": [
+        "CVE-2026-9538"
+      ]
+    },
+    "util-linux": {
+      "records": 4,
+      "cves": [
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410"
+      ]
+    }
+  },
+  "package_update_check": {
+    "method": "apt-get update against official Debian Trixie and Trixie Security indexes; apt-cache policy compared Installed and Candidate. No package upgrades or purges were applied.",
+    "observed_no_new_candidate": {
+      "bsdutils": "1:2.41.5-0+deb13u1",
+      "libacl1": "2.3.2-2+b1",
+      "libblkid1": "2.41.5-0+deb13u1",
+      "libmount1": "2.41.5-0+deb13u1",
+      "libncursesw6": "6.5+20250216-2",
+      "libsqlite3-0": "3.46.1-7+deb13u2",
+      "libsystemd0": "257.13-1~deb13u1",
+      "libudev1": "257.13-1~deb13u1",
+      "perl-base": "5.40.1-6+deb13u1"
+    },
+    "security_updates_already_pinned_and_present": {
+      "libc_bin": "2.41-12+deb13u6",
+      "libc6": "2.41-12+deb13u6",
+      "libssl3t64": "3.5.10-1~deb13u1",
+      "openssl": "3.5.10-1~deb13u1",
+      "openssl_provider_legacy": "3.5.10-1~deb13u1",
+      "libzstd1": "1.5.7+dfsg-1+deb13u1"
+    },
+    "result": "None of the 47 HIGH findings has a Trivy FixedVersion. Sampled affected packages have no newer Debian candidate; security fixes available for libc, OpenSSL and zstd are already present in the scanned image."
+  },
+  "removal_assessment": {
+    "method": "dpkg Essential/Priority metadata and apt-get -s purge on an ephemeral container based on the exact image; no purges applied.",
+    "essential_packages": [
+      "bsdutils",
+      "ncurses-base",
+      "ncurses-bin",
+      "perl-base",
+      "util-linux"
+    ],
+    "required_packages": [
+      "login",
+      "mount"
+    ],
+    "apt_simulation": {
+      "libncursesw6": "Apt simulation would remove this single package; retain it because Python _curses import succeeds and removal changes the runtime's shipped standard-library capability.",
+      "libsqlite3-0": "Apt resolver rejected removal due to reverse dependencies; Python sqlite3 import succeeds.",
+      "other_affected_libraries": "Apt simulations for affected libraries either rejected removal because of reverse dependencies or require retaining essential/required base packages."
+    },
+    "result": "No affected package was safely removed. Python imports _curses, sqlite3 and ssl successfully on the unchanged image."
+  },
+  "report_integrity": {
+    "raw_report_saved": false,
+    "reason": "The raw image config includes GPG_KEY environment metadata. Only this sanitized package/CVE summary is retained."
+  },
+  "result": "BLOCKED_UPSTREAM_FIX_UNAVAILABLE",
+  "limitation": "The exact integration-tested image retains 47 HIGH findings with no fixed version in the current Trivy database. Refreshing to a different runtime base requires a compatibility build and full regression; no unsupported package stripping was performed."
+}

@@ -17,7 +17,7 @@ Fecha 2026-11-30. **GO para F01-A.1**, 12/12 criterios satisfechos. F01-A y F01 
 | A1-011 | Despliegue reproducible | PASSED | Generador y scripts documentados | Imagen por digest, volumen propio, runbook y generador sin sobrescritura |
 | A1-012 | Evidencia real registrada | PASSED | Recorrido reproducido dos veces | Seis escenarios HTTP reales satisfactorios |
 
-Evidencia común [OIDC_INTEGRATION](evidence/OIDC_INTEGRATION.md), [pruebas HTTP](../../../apps/api/tests/test_auth_http.py), [verificación real](../../../infrastructure/f01/oidc/verify.py) y [runbook](../../../infrastructure/f01/oidc/README.md).
+Evidencia común [OIDC_INTEGRATION](evidence/OIDC_INTEGRATION.md), [pruebas HTTP](../../../apps/api/tests/test_auth_http.py), [verificación real](../../../infrastructure/oidc/verify.py) y [runbook](../../runbooks/F01/oidc/README.md).
 
 La regresión inicial registró 23 PASSED. La última regresión registró **43 PASSED, 0 FAILED y 0 SKIPPED** en 6,25 segundos. Incluye siete pruebas PostgreSQL, nueve pruebas unitarias del verificador previas, siete pruebas anteriores de dominio/salud, dieciséis pruebas HTTP/configuración nuevas y cuatro pruebas nuevas de discovery/JWKS. La integración contra Keycloak se ejecutó por separado con seis escenarios, todos satisfactorios. No hay criterios bloqueados en este bloque.
 

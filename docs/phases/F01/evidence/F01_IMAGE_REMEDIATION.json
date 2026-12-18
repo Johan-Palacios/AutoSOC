@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-14",
+  "scope": "F01 container image findings only; no service defaults or existing lab volumes changed",
+  "scanner": {
+    "name": "Trivy",
+    "version": "0.69.3",
+    "image": "aquasec/trivy@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c",
+    "vulnerability_db_updated_at": "2026-12-14T13:06:27Z",
+    "candidate_postgres_report": "F01_POSTGRES_CANDIDATE_TRIVY.json",
+    "other_raw_reports": "/tmp/f01-current-image-scan (local temporary evidence)"
+  },
+  "application": {
+    "dockerfile": "infrastructure/f01/Dockerfile",
+    "temporary_image": "autosoc-f01-app:security-recheck",
+    "image_id": "sha256:83ad5538c128835dbcba7c4360ddb06a77460e2c5492e3d7771488a2e424fa44",
+    "build": "docker build --pull=false --no-cache --tag autosoc-f01-app:security-recheck --file infrastructure/f01/Dockerfile .",
+    "build_result": "PASSED; exact Debian apt pins were resolved from trixie-security and installed in a clean no-cache build",
+    "security_pins_added": {
+      "libc-bin": "2.41-12+deb13u6",
+      "libc6": "2.41-12+deb13u6"
+    },
+    "existing_pins_retained": {
+      "libssl3t64": "3.5.10-1~deb13u1",
+      "openssl": "3.5.10-1~deb13u1",
+      "openssl-provider-legacy": "3.5.10-1~deb13u1",
+      "libzstd1": "1.5.7+dfsg-1+deb13u1"
+    },
+    "trivy_counts": {
+      "CRITICAL": 0,
+      "HIGH": 47,
+      "MEDIUM": 64,
+      "LOW": 71,
+      "UNKNOWN": 16
+    },
+    "final_dashboard_artifact": {"image_id": "sha256:0576253eabc2c5516f7ea861bb14f21582bb99579ad0a7b9e1978c30cfa6db59", "runtime_smoke": "PASSED", "critical": 0, "high": 47, "medium": 64, "low": 71, "unknown": 16},
+    "remaining_high_with_trivy_fixed_version": 0,
+    "result": "The two newly surfaced glibc HIGH findings were removed. The remaining HIGH findings have no fixed version listed by the current Trivy database."
+  },
+  "postgres_candidate": {
+    "dockerfile": "infrastructure/f01/postgres.Dockerfile",
+    "temporary_image": "autosoc-f01-postgres:17.12-alpine-gosu-go1.27.5",
+    "image_id": "sha256:53593ec4699200c7386d1994e3be0c6283870377a77e30146e38dabe2724ce08",
+    "build": "docker build --pull=false --no-cache --tag autosoc-f01-postgres:17.12-alpine-gosu-go1.27.5 --file infrastructure/f01/postgres.Dockerfile .",
+    "base": "postgres:17-alpine3.25@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67",
+    "builder": "golang:1.27.5-alpine3.25@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1",
+    "gosu_source": {
+      "project": "https://github.com/tianon/gosu",
+      "release": "1.20",
+      "commit": "29b939aa5bd4dc588af765b8248f6e39150d2565",
+      "source_archive_sha256": "2b70da8a5480fafedc16bb1fc91b572f064d03df736cbd91a616af2f1b66ab51",
+      "go_modules": "go.sum from the pinned source commit; go mod download and go mod verify passed"
+    },
+    "architecture": "linux/amd64; builder follows BUILDPLATFORM and compiled binary follows TARGETARCH",
+    "smoke_checks": {
+      "build": "PASSED; no-cache build from the persisted Dockerfile",
+      "gosu": "PASSED; gosu 1.20 reports go1.27.5 linux/amd64, drops to UID 65534",
+      "postgres_tmpfs": "PASSED; fresh disposable container, no bind/named volume, pg_isready accepted connections",
+      "sql": "PASSED; SELECT returned PostgreSQL 17.12 and current_user postgres",
+      "lab_changes": "NONE; candidate test container stopped; existing services and volumes were not modified"
+    },
+    "comparison_same_trivy_database": {
+      "official_alpine_base": {
+        "reference": "postgres:17-alpine3.25@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67",
+        "CRITICAL": 1,
+        "HIGH": 25,
+        "MEDIUM": 31,
+        "LOW": 3,
+        "UNKNOWN": 6
+      },
+      "candidate": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 1
+      }
+    },
+    "remaining_unknown": {
+      "id": "CVE-2026-39824",
+      "package": "golang.org/x/sys",
+      "version": "v0.1.0",
+      "fixed_version": "0.44.0",
+      "upstream_advisory": "https://pkg.go.dev/vuln/GO-2026-5024",
+      "detail": "Trivy title scopes the finding to Windows NewNTUnicodeString; the artifact is linux/amd64 and gosu imports the Unix package. Kept visible as UNKNOWN rather than treated as a clean scan."
+    },
+    "decision": "Exact image passed the backend regression (251 tests), migrations and restricted-role browser integration. Adopted for ephemeral CI jobs. Existing lab service references and volumes remain in place."
+  },
+  "postgres_current_default": {
+    "reference": "postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+    "trivy_counts": {
+      "CRITICAL": 4,
+      "HIGH": 126,
+      "MEDIUM": 275,
+      "LOW": 215,
+      "UNKNOWN": 31
+    },
+    "decision": "Scanned only; default and current service were not changed."
+  },
+  "keycloak": {
+    "official_reference": "quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3",
+    "registry_check": "Tags 26.8.3, 26.8.4, 26.9.0, 26.8.2-ubi9, 26.8.2-legacy and 26.8.2-ubuntu were not found; latest/26.8 still resolve to the current 26.8.2 manifest.",
+    "trivy_counts": {
+      "CRITICAL": 0,
+      "HIGH": 8,
+      "MEDIUM": 39,
+      "LOW": 33,
+      "UNKNOWN": 0
+    },
+    "high_findings": [
+      "CVE-2026-136270: glibc family; fix 2.34-290.el9_9.2",
+      "CVE-2026-91403: java-21-openjdk-headless; no fixed version listed",
+      "CVE-2026-119373, CVE-2026-119379, CVE-2026-119586: sqlite-libs; fix 3.34.1-12.el9_9",
+      "CVE-2026-102554: com.google.guava:guava; fix 33.7.2-android"
+    ],
+    "inspection": "Image reports RHEL 9.9, contains sqlite-libs 3.34.1-11.el9_8, and has no microdnf/rpm package-manager binary.",
+    "decision": "No local Keycloak rebuild: patching vendor JDK/JAR/runtime contents without an upstream image or supported package manager was not considered safe. Keep the pinned image and record upstream blocker; do not claim image-clean or production-ready."
+  },
+  "overall": "BLOCKED: application and Keycloak retain HIGH findings. PostgreSQL passed compatibility and is configured for ephemeral CI. Remote GitHub Actions of this revision is pending."
+}

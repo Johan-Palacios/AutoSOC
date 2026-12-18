@@ -55,7 +55,7 @@ Los roles operativos de PostgreSQL no pueden modificar estructura, roles ni audi
 
 uv.lock no se modificó. uv lock --check se había ejecutado con éxito antes de la validación final; el binario uv no estaba disponible en PATH al repetirlo en esta sesión. El reporte pip-audit está en [F01-B_DEPENDENCY_AUDIT.json](evidence/F01-B_DEPENDENCY_AUDIT.json).
 
-Comandos de pruebas y operación: [INGESTION_RUNBOOK.md](../../../infrastructure/f01/INGESTION_RUNBOOK.md). Aceptación individual: [F01-B_ACCEPTANCE.md](F01-B_ACCEPTANCE.md).
+Comandos de pruebas y operación: [INGESTION_RUNBOOK.md](../../runbooks/F01/INGESTION_RUNBOOK.md). Aceptación individual: [F01-B_ACCEPTANCE.md](F01-B_ACCEPTANCE.md).
 
 ## Estado de Git y veredicto
 
@@ -65,7 +65,7 @@ Rama local main sobre el commit 8564b97 al iniciar la implementación, adelantad
 
 - API existente ampliada: config.py, database_policy.py, main.py, persistence/models.py, persistence/resources.py, persistence/work.py, resource_routes.py, security/cli.py, security/internal.py, security/operational.py y worker.py.
 - Contrato y persistencia nuevos: migrations/versions/0004_operational_ingestion.py, domain/events.py, ingestion_routes.py, persistence/ingestion.py, persistence/schema_revision.py, request_limits.py y security/limits.py.
-- Pruebas: test_ingestion_http.py y ajustes a pruebas de RBAC/migraciones; runner reproducible infrastructure/f01/run_f01b_tests.py.
+- Pruebas: test_ingestion_http.py y ajustes a pruebas de RBAC/migraciones; runner reproducible infrastructure/run_f01b_tests.py.
 - Harness/herramientas: F01-B scenarios, recuperación de worker abandonado, exportación OpenAPI, validación de migración y actualización del inventario de rutas/backup de laboratorio.
 - Documentación/evidencia: STATUS.md, F01-B plan/aceptación/informe, runbook, plan/adenda originales preservados, JUnit base/final, JSON real/dependencias/migración/recursos/OpenAPI/rutas y guías de ingesta, procesamiento, reinicio, flujo, rendimiento, seguridad y contrato web.
 - Permanecen staged únicamente F01-A_ACCEPTANCE.md, F01-A_REPORT.md y su cambio histórico en STATUS.md; la porción F01-B está unstaged.

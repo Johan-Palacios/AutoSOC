@@ -18,7 +18,7 @@ El harness HTTP inicia FastAPI HTTPS, mantiene cookies como user-agent, usa el f
 | Cuenta desactivada por CLI, sesión preexistente | 401 |
 | Nuevo login del usuario desactivado | 401 |
 
-[Resultados sanitizados](F01-A2_REAL_RESULTS.json) · [Harness](../../../../infrastructure/f01/oidc/verify_sessions.py).
+[Resultados sanitizados](F01-A2_REAL_RESULTS.json) · [Harness](../../../../infrastructure/oidc/verify_sessions.py).
 
 ## Pruebas HTTP y criptográficas
 

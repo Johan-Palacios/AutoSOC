@@ -34,4 +34,4 @@ Los 25 criterios se revalidaron mediante PostgreSQL/Keycloak reales y la suite c
 | A4-024 | Escenarios reales A.4 | API/BFF/worker/ataques/rotación | Cumplir escenarios A–F | Todos PASSED con roles reales | PASSED | [Registro](evidence/F01-A4_REAL_RESULTS.json) | El worker se ejecuta acotado y sobre fixtures. |
 | A4-025 | Docs y matriz completas | ADR/runbook/artefactos | Trazabilidad verificable | Informe, aceptación, matriz, JUnit y diagnóstico UTF-8 | PASSED | [Registro](evidence/DATABASE_PERMISSIONS.md) | Aprobación formal del mantenedor; A.5 pendiente. |
 
-[Informe](F01-A4_REPORT.md) · [ADR-017](../../adr/ADR-017-postgresql-least-privilege.md) · [Runbook](../../../infrastructure/f01/DATABASE_RUNBOOK.md).
+[Informe](F01-A4_REPORT.md) · [ADR-017](../../adr/ADR-017-postgresql-least-privilege.md) · [Runbook](../../runbooks/F01/DATABASE_RUNBOOK.md).

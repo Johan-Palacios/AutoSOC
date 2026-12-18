@@ -17,7 +17,7 @@ def test_catalog_withdrawals_and_null_role_rollback_guard(monkeypatch):
     import sys
     from pathlib import Path
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "infrastructure/f01"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "infrastructure"))
     from database import role_url
 
     admin = create_engine(URL)

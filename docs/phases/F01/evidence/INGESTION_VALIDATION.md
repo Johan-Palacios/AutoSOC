@@ -2,7 +2,7 @@
 
 ## Contrato
 
-La API expone POST /api/v1/events con el sobre canónico de V06 y la variante alert.created, schema_version 1.0. Pydantic valida campos extra, UUID, enumeraciones, fechas con zona, longitudes, referencias y prioridad. El cuerpo se limita a 64 KiB. El fixture está en infrastructure/f01/fixtures/alert_created_v1.json.
+La API expone POST /api/v1/events con el sobre canónico de V06 y la variante alert.created, schema_version 1.0. Pydantic valida campos extra, UUID, enumeraciones, fechas con zona, longitudes, referencias y prioridad. El cuerpo se limita a 64 KiB. El fixture está en infrastructure/fixtures/alert_created_v1.json.
 
 El sobre original serializado queda en security_alerts.source_event. occurred_at y received_at de la fuente permanecen en él. ingest_receipts.server_received_at registra por separado la hora de recepción asignada por PostgreSQL. La identidad interna del servicio determina la organización; una contradicción se rechaza.
 
